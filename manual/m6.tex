@@ -1,0 +1,202 @@
+%==================================================================== TEMA 6
+\tema{Autovalores, autovectores y diagonalización}\label{t6}
+
+\subsection{Definiciones}\label{autodef}
+\begin{defi}
+Sea $A$ cuadrada $n\times n$ (o un endomorfismo $f:\R^n\to\R^n$ con matriz $A$).
+\begin{itemize}
+\item $\lambda\in\R$ es un \textbf{autovalor} (valor propio o característico) si existe $v\ne0$ con $\boxed{Av=\lambda v}$.
+\item Ese $v\neq0$ es un \textbf{autovector} (vector propio) asociado a $\lambda$: $f$ no cambia su dirección, solo lo «estira» por el factor $\lambda$ (si $\lambda<0$, también le da la vuelta).
+\item \textbf{Subespacio propio} (espacio propio, característico): $\boxed{E_\lambda=V(\lambda)=S_\lambda=\{v:\ Av=\lambda v\}=N(A-\lambda I)}$. Contiene todos los autovectores de $\lambda$ y el $0$.
+\end{itemize}
+\end{defi}
+\begin{form}[: traducción de frases típicas del enunciado]
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}p{0.5\linewidth}p{0.45\linewidth}@{}}
+«Vectores que se transforman en una versión escalada de sí mismos» & autovectores; el factor de escala es $\lambda$.\\
+«Vectores cuya imagen coincide con ellos mismos», «vectores fijos» & $f(v)=v$: $E_1=N(A-I)$ (si $1$ es autovalor).\\
+«Vectores que se transforman en su opuesto» & $f(v)=-v$: $E_{-1}=N(A+I)$.\\
+«Vectores que se transforman en su triple» & $f(v)=3v$: $E_3=N(A-3I)$.\\
+«Vectores que se transforman en el nulo» & $\Ker f=N(A)=E_0$.
+\end{tabular}
+\end{form}
+\begin{proc}[: demostrar que $E_\lambda$ es un subespacio vectorial]
+$E_\lambda=N(A-\lambda I)$ es el conjunto de soluciones de un sistema homogéneo, así que es SEV. Directamente: $0\in E_\lambda$ porque $A0=\lambda0$; si $Av=\lambda v$ y $Aw=\lambda w$, entonces $A(\alpha v+\beta w)=\alpha Av+\beta Aw=\lambda(\alpha v+\beta w)$. Con la forma paramétrica también se puede comprobar la suma y el producto por un escalar.
+\end{proc}
+
+\subsection{Polinomio característico y cálculo de autovalores}\label{polcar}
+\begin{defi}
+$p(\lambda)=|A-\lambda I|$ (algunos libros usan $|\lambda I-A|$, que da las mismas raíces) es el \textbf{polinomio característico}, de grado $n$. La \textbf{ecuación característica} es $p(\lambda)=0$, y sus raíces reales son los autovalores.
+\end{defi}
+\begin{form}
+\begin{itemize}
+\item $2\times2$: \ $p(\lambda)=\lambda^2-\tr(A)\,\lambda+|A|$.
+\item $3\times3$: \ $p(\lambda)=-\lambda^3+\tr(A)\,\lambda^2-c\,\lambda+|A|$, donde $c$ = suma de los menores principales $2\times2$.
+\item Si $A$ es diagonalizable con autovalores $\lambda_i$: $p(\lambda)=(\lambda_1-\lambda)(\lambda_2-\lambda)\cdots(\lambda_n-\lambda)$.
+\item Ecuación de 2º grado $a\lambda^2+b\lambda+c=0$: \ $\lambda=\dfrac{-b\pm\sqrt{b^2-4ac}}{2a}$. Si $b^2-4ac<0$, las raíces son complejas (no son autovalores reales).
+\end{itemize}
+\end{form}
+\begin{proc}[: calcular y factorizar $|A-\lambda I|$ sin morir en el intento]
+\begin{enumerate}
+\item Resta $\lambda$ a cada elemento de la diagonal.
+\item \textbf{Triangular o diagonal:} $p(\lambda)=(a_{11}-\lambda)\cdots(a_{nn}-\lambda)$, y los autovalores se leen en la diagonal \textbf{sin calcular nada}.
+\item Si una fila o columna tiene dos ceros, desarrolla por ella: sale un factor $(a-\lambda)$ ya factorizado.
+\item \textbf{Busca un factor común:} suma todas las columnas a la primera (o todas las filas). Si en cada fila queda lo mismo, $(c-\lambda)$ sale fuera. Después resta filas para hacer ceros.
+\item Sin trucos: desarrolla (por cofactores o Sarrus) y simplifica hasta $-\lambda^3+\dots$
+\item \textbf{Ruffini:} prueba como raíces los divisores del término independiente ($\pm1,\pm2,\dots$). Si $p(r)=0$, divide por $(\lambda-r)$:
+\begin{center}\begin{tabular}{c|cccc}
+ & $a_3$ & $a_2$ & $a_1$ & $a_0$\\
+$r$ & & $r\,b_2$ & $r\,b_1$ & $r\,b_0$\\\hline
+ & $b_2=a_3$ & $b_1$ & $b_0$ & resto $=0$
+\end{tabular}\end{center}
+Se baja el primer coeficiente, se multiplica por $r$, se suma a la siguiente columna y así sucesivamente. Queda $p(\lambda)=(\lambda-r)(b_2\lambda^2+b_1\lambda+b_0)$; resuelve el de 2º grado.
+\item Escribe cada autovalor con su multiplicidad algebraica.
+\end{enumerate}
+\end{proc}
+
+\subsection{Autovectores, subespacios propios y multiplicidades}\label{autovec}
+\begin{defi}
+\textbf{Multiplicidad algebraica (aritmética)} $m_a(\lambda)$: veces que $\lambda$ es raíz de $p(\lambda)$.\\
+\textbf{Multiplicidad geométrica} $m_g(\lambda)=\dim E_\lambda=n-\rg(A-\lambda I)$ = nº de parámetros libres de $(A-\lambda I)v=0$.
+\[
+\boxed{1\le m_g(\lambda)\le m_a(\lambda)}\qquad(\text{si } m_a=1\text{, entonces } m_g=1\text{ seguro}).
+\]
+\end{defi}
+\begin{proc}[: base de cada $E_\lambda$]
+\begin{enumerate}
+\item Para cada autovalor $\lambda_i$, escribe $A-\lambda_iI$.
+\item Resuelve $(A-\lambda_iI)v=0$ por Gauss. Si $\lambda_i$ es autovalor, \textbf{tiene que} salir al menos una fila nula; si no sale, hay un error de cálculo.
+\item Las libres son parámetros $\to$ forma paramétrica $\to$ base (un vector por parámetro). Puedes multiplicar el vector para quitar fracciones.
+\item $m_g(\lambda_i)$ = nº de vectores de la base.
+\item Comprueba con $Av=\lambda_iv$.
+\end{enumerate}
+\end{proc}
+
+\subsection{Propiedades útiles (para no calcular)}\label{propauto}
+\begin{form}
+\begin{itemize}
+\item $\lambda_1+\dots+\lambda_n=\tr A$; \quad $\lambda_1\cdots\lambda_n=|A|$ (contando multiplicidades).
+\item $\lambda=0$ es autovalor $\iff|A|=0\iff A$ no invertible; y entonces $E_0=\Ker A$.
+\item Triangular o diagonal: autovalores = elementos de la diagonal.
+\item $A^k$ tiene autovalores $\lambda^k$; $A^{-1}$, $1/\lambda$; $A+cI$, $\lambda+c$; $cA$, $c\lambda$. Todas con los \textbf{mismos} autovectores. $A^T$ tiene los mismos autovalores que $A$.
+\item Si $\rg A=1$ (todas las filas proporcionales): autovalores $0$ (con multiplicidad $n-1$) y $\tr A$.
+\item Si todas las filas suman $s$, $\lambda=s$ es autovalor con autovector $(1,1,\dots,1)$.
+\item Matrices semejantes ($B=P^{-1}AP$) tienen el mismo $p(\lambda)$, los mismos autovalores, la misma traza y el mismo determinante.
+\item Si $v$ es autovector, también lo es $kv$ para todo $k\ne0$.
+\item Autovectores de autovalores distintos son LI.
+\item Para $2\times2$: $\lambda_2=\tr A-\lambda_1$ y $\lambda_1\lambda_2=|A|$.
+\end{itemize}
+\end{form}
+\begin{proc}[: ¿es $v$ un autovector? ¿es $\lambda$ un autovalor?]
+\textbf{$v$ autovector:} calcula $Av$. Si $Av=\lambda v$ para algún número $\lambda$ (todas las componentes en la misma proporción), sí lo es, y ese $\lambda$ es su autovalor.\\
+\textbf{$\lambda$ autovalor:} comprueba que $|A-\lambda I|=0$, o que $(A-\lambda I)v=0$ tiene soluciones no nulas ($\rg(A-\lambda I)<n$).\\
+\textbf{«¿Es 2 el autovalor asociado al autovector $v$?»:} calcula $Av$ y comprueba que da $2v$.
+\end{proc}
+\begin{proc}[: parámetros $a,b$ para que $v$ sea autovector de $\lambda_1$]
+Impón $Av=\lambda_1v$: componente a componente salen ecuaciones lineales en $a,b$. Resuélvelas. El otro autovalor ($2\times2$): $\lambda_2=\tr A-\lambda_1$.
+\end{proc}
+\begin{proc}[: ¿para qué valores de $a$ son reales los autovalores? ($2\times2$)]
+$p(\lambda)=\lambda^2-\tr A\,\lambda+|A|$ $\to$ discriminante $\Delta=(\tr A)^2-4|A|\ge0$ $\to$ resuelve la desigualdad en $a$.
+\end{proc}
+\begin{proc}[: un autovalor «sin cálculos»]
+Filas o columnas LD (por ejemplo, filas iguales) $\Rightarrow\lambda=0$. \quad Rango 1 $\Rightarrow\lambda=0$ y $\lambda=\tr A$. \quad Todas las filas suman $s\Rightarrow\lambda=s$. \quad Triangular $\Rightarrow$ la diagonal.
+\end{proc}
+\begin{proc}[: conocido $\lambda_1$ y una base de $E_{\lambda_1}$, hallar los demás autovalores]
+Esa base es base de $N(A-\lambda_1I)$. Los otros cumplen $\lambda_2+\lambda_3=\tr A-\lambda_1$ y $\lambda_2\lambda_3=|A|/\lambda_1$ (si $\lambda_1\ne0$); o divide $p(\lambda)$ entre $(\lambda-\lambda_1)$ por Ruffini.
+\end{proc}
+
+\subsection{Diagonalización}\label{diag}
+\begin{defi}
+$A$ es \textbf{diagonalizable} si es semejante a una matriz diagonal: existe $P$ invertible con
+\[
+\boxed{P^{-1}AP=D\quad\Longleftrightarrow\quad A=PDP^{-1}}.
+\]
+$P$ = \textbf{matriz de paso} (cambio de base): sus columnas son autovectores LI. $D$ = diagonal con los autovalores \textbf{en el mismo orden} que sus autovectores en $P$. Diagonalizar es encontrar una base de $\R^n$ formada por autovectores (la base en la que $f$ tiene matriz $D$).
+\end{defi}
+\begin{form}[: criterios]
+\begin{itemize}
+\item $A$ diagonalizable $\iff$ tiene $n$ autovectores LI $\iff$ todos sus autovalores son reales y $\boxed{m_g(\lambda)=m_a(\lambda)\ \text{para cada }\lambda}$ (equivale a $\sum m_g=n$).
+\item \textbf{Suficiente:} $n$ autovalores reales distintos $\Rightarrow$ diagonalizable (no hace falta mirar más).
+\item Solo hay que comprobar los autovalores \textbf{repetidos} ($m_a\ge2$); los simples siempre cumplen.
+\item Algún autovalor complejo (raíces no reales) $\Rightarrow$ no diagonalizable en $\R$.
+\item Un único autovalor $\lambda$ con $m_a=n$: diagonalizable $\iff A=\lambda I$.
+\item Toda matriz \textbf{simétrica} es diagonalizable \ver{simetrica}.
+\end{itemize}
+\end{form}
+\begin{proc}[: estudiar si es diagonalizable y diagonalizar]
+\begin{enumerate}
+\item Autovalores y $m_a$ \ver{polcar}.
+\item Para cada $\lambda$ repetido: $m_g=n-\rg(A-\lambda I)$. Si $m_g<m_a$ para alguno $\Rightarrow$ \textbf{no} es diagonalizable (y has terminado).
+\item Si en todos coincide: bases de todos los $E_\lambda$ \ver{autovec}.
+\item $P$ = autovectores en columnas; $D$ = autovalores en el mismo orden.
+\item Escribe la relación $D=P^{-1}AP$ (o $A=PDP^{-1}$). Comprueba $AP=PD$ (no hace falta invertir $P$).
+\item Si te piden $P^{-1}$: Gauss–Jordan o adjuntos \ver{inversa}.
+\end{enumerate}
+\end{proc}
+\begin{proc}[: leer una diagonalización dada $A=PDP^{-1}$ sin multiplicar]
+Autovalores = elementos de la diagonal de $D$. \ $E_\lambda$ = Gen(columnas de $P$ que están en las mismas posiciones que $\lambda$ en $D$). La tercera matriz es $P^{-1}$, que no se usa para leer los autovectores.
+\end{proc}
+\begin{proc}[: diagonalizable según un parámetro $b$]
+\begin{enumerate}
+\item Calcula los autovalores (a veces no dependen de $b$).
+\item Para cada autovalor repetido, $\lambda$: hace falta $\rg(A-\lambda I)=n-m_a(\lambda)$.
+\item Calcula $\rg(A-\lambda I)$ en función de $b$, por Gauss o por menores (todos los menores de orden mayor que el rango deseado deben anularse), y resuelve.
+\item Ojo: si con algún valor de $b$ cambian los autovalores (dos se juntan), estudia ese valor aparte.
+\end{enumerate}
+\end{proc}
+\begin{ojo}
+\begin{itemize}
+\item $P$ y $D$ \textbf{no son únicas}: se puede cambiar el orden (siempre el mismo en $P$ y en $D$) o los autovectores elegidos.
+\item Diagonalizable no implica invertible (puede tener $\lambda=0$). Invertible no implica diagonalizable.
+\item Que $A$ sea diagonalizable no dice nada de que sus columnas sean LI.
+\item Si $B$ es semejante a una diagonalizable, $B$ también es diagonalizable.
+\end{itemize}
+\end{ojo}
+
+\subsection{Potencias $A^n$ y comportamiento a largo plazo}\label{potdiag}
+\begin{form}
+\[
+\boxed{A=PDP^{-1}\ \Rightarrow\ A^n=PD^nP^{-1},\qquad D^n=\diag(\lambda_1^n,\dots,\lambda_k^n)}
+\]
+\begin{itemize}
+\item $1^n=1$; $(-1)^n=1$ si $n$ es par y $-1$ si es impar; $0^n=0$ ($n\ge1$).
+\item Orden de las cuentas: primero $P\cdot D^n$ (cada \textbf{columna} $j$ de $P$ se multiplica por $\lambda_j^n$) y luego por $P^{-1}$.
+\item Si los autovalores solo son $1$ y $-1$: $A^2=I$, así que $A^{\text{par}}=I$ y $A^{\text{impar}}=A$.
+\end{itemize}
+\end{form}
+\begin{form}[: qué pasa cuando $n\to\infty$]
+Para cada autovalor: $|\lambda|<1\Rightarrow\lambda^n\to0$; \ $\lambda=1\Rightarrow$ se mantiene; \ $\lambda=-1\Rightarrow$ alterna $\pm1$ (no hay límite); \ $|\lambda|>1\Rightarrow$ crece sin límite. Así, $A^n\to P\,(\lim D^n)\,P^{-1}$ si existe ese límite. Si hay $\lambda=-1$, $A^n$ alterna entre dos matrices (por ejemplo $I$ y $A$) y no tiene límite. Los vectores de $E_1$ son \textbf{estados fijos} (no cambian nunca).
+\end{form}
+
+\subsection{Construir la matriz a partir de autovalores y autovectores}\label{construirA}
+\begin{proc}
+\begin{enumerate}
+\item Si te dan los subespacios propios en forma paramétrica, por ejemplo $\{(-\alpha-4\beta,\alpha,\beta)\}$, saca una base dando a cada parámetro el valor 1 y a los demás 0.
+\item Si te los dan con ecuaciones (por ejemplo $x-z=0$), resuelve para obtener la base.
+\item $P$ = esos vectores en columnas; $D$ = sus autovalores en el mismo orden.
+\item $A=PDP^{-1}$ ($P^{-1}$ por Gauss–Jordan o adjuntos). Comprueba $Av=\lambda v$.
+\item De paso: $p(\lambda)=\prod(\lambda_i-\lambda)$ y $|A|=|D|=\prod\lambda_i$, sin multiplicar nada.
+\end{enumerate}
+\end{proc}
+\begin{proc}[: construir una matriz NO diagonalizable con un único autovalor $\lambda$]
+$A=\sm{\lambda&1\\0&\lambda}$. Es triangular, así que su único autovalor es $\lambda$ con $m_a=2$. $A-\lambda I=\sm{0&1\\0&0}$ tiene rango 1, luego $m_g=2-1=1$ y $E_\lambda=\Gen\{(1,0)\}$. Como $m_g\ne m_a$, no es diagonalizable. (En $3\times3$ se pone un 1 encima de la diagonal en el bloque del autovalor repetido.)
+\end{proc}
+
+\subsection{Matrices simétricas y diagonalización ortogonal}\label{simetrica}
+\begin{form}
+Si $A=A^T$: todos sus autovalores son \textbf{reales}; siempre es \textbf{diagonalizable}; autovectores de autovalores distintos son \textbf{ortogonales}; y existe $Q$ \textbf{ortogonal} ($Q^{-1}=Q^T$) con
+\[
+\boxed{Q^TAQ=D\quad\Longleftrightarrow\quad A=QDQ^T}.
+\]
+\end{form}
+\begin{proc}[: diagonalizar ortogonalmente]
+\begin{enumerate}
+\item Autovalores y bases de cada $E_\lambda$ (como siempre).
+\item En cada $E_\lambda$ de dimensión $\ge2$, aplica \textbf{Gram–Schmidt} para que sus vectores sean ortogonales entre sí \ver{ortog}. Los de autovalores distintos ya son ortogonales.
+\item \textbf{Normaliza} todos los vectores: $v/\|v\|$.
+\item $Q$ = esos vectores en columnas; $D$ = autovalores en el mismo orden. Como $Q^{-1}=Q^T$, no hace falta invertir.
+\end{enumerate}
+\end{proc}
+\begin{proc}[: simétrica con un subespacio propio desconocido]
+Si conoces todos los $E_\lambda$ menos uno, el que falta es el \textbf{complemento ortogonal} de los demás: los $x$ con $x\cdot u=0$ para cada vector conocido. Se resuelve como sistema homogéneo.
+\end{proc}

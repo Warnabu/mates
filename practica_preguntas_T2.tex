@@ -1,0 +1,120 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[spanish,es-noshorthands,es-nolists]{babel}
+\usepackage[a4paper,margin=16mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{pifont}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\definecolor{az}{HTML}{1D4ED8}\definecolor{ro}{HTML}{B91C1C}\definecolor{ve}{HTML}{047857}
+\newtcolorbox{chul}[1]{colback=yellow!8,colframe=orange!70!black,boxrule=0.5pt,arc=1pt,left=4pt,right=4pt,top=1pt,bottom=1pt,title={\small\bfseries Chuleta · #1},fonttitle=\sffamily,coltitle=black,colbacktitle=orange!25,before skip=3pt,after skip=3pt}
+\newtcolorbox{resp}{colback=green!5,colframe=ve,boxrule=0.6pt,arc=1pt,left=4pt,right=4pt,top=2pt,bottom=2pt,before skip=3pt,after skip=2pt}
+\newcommand{\preg}[2]{\par\medskip{\color{az}\sffamily\bfseries\large #1}\quad{\large #2}\par\smallskip}
+\newcommand{\interp}{\textbf{Cómo se interpreta:} }
+\renewcommand{\arraystretch}{1.1}
+
+\begin{document}
+{\sffamily\bfseries\LARGE Preguntas rápidas · Tema 2 (Matrices)}\\[2pt]
+{\color{gray}Resueltas buscando en la chuleta: qué apartado mirar, qué pone y cómo se usa}
+
+%------------------------------------------------------------ 1
+\preg{1}{Si $A$ es $3\times2$ y $B$ es $2\times4$, ¿qué tamaño tiene $AB$? ¿Existe $BA$?}
+\begin{chul}{Cara 1 · T2 → Operaciones}
+\textbf{Producto} $A_{m\times n}B_{n\times p}=C_{m\times p}$ \dots \ \textcolor{ro}{$\triangle$!} \textbf{No conmutativo}
+\end{chul}
+\interp el número de \textbf{columnas} de la primera tiene que ser igual al número de \textbf{filas} de la segunda (los «tamaños interiores»). El resultado tiene las filas de la primera y las columnas de la segunda.
+\[
+\underset{3\times\boxed{2}}{A}\;\underset{\boxed{2}\times4}{B}\ \Rightarrow\ 2=2\ \checkmark\ \Rightarrow\ AB\ \text{es}\ 3\times4
+\qquad\qquad
+\underset{2\times\boxed{4}}{B}\;\underset{\boxed{3}\times2}{A}\ \Rightarrow\ 4\neq3\ \text{\ding{55}}
+\]
+\begin{resp}
+$AB$ es $\mathbf{3\times4}$. \ $BA$ \textbf{no existe}: $B$ tiene 4 columnas y $A$ tiene 3 filas, así que no coinciden.
+\end{resp}
+
+%------------------------------------------------------------ 2
+\preg{2}{¿Qué se aplica a la derecha de la barra cuando operas en $(A\mid I)$?}
+\begin{chul}{Cara 1 · T2 → Inversa (recuadro) \ y \ T1 → Operaciones elementales}
+$(A\,|\,I)\xrightarrow{\text{G–J}}(I\,|\,A^{-1})$ \qquad\qquad «Se aplican a toda la fila de $(A|b)$.»
+\end{chul}
+\interp la barra solo separa visualmente. Cada operación de fila se hace sobre la \textbf{fila completa}, a los dos lados a la vez. Lo que hay a la derecha va «grabando» esas operaciones: si $E_k\cdots E_1A=I$, a la derecha queda $E_k\cdots E_1I=A^{-1}$.
+\begin{resp}
+\textbf{Las mismas operaciones elementales de fila} que haces a la izquierda, a la vez y sin separar los lados. Cuando la izquierda llega a $I$, la derecha es $A^{-1}$. Si a la izquierda aparece una fila nula, $A$ no es invertible.
+\end{resp}
+
+%------------------------------------------------------------ 3
+\preg{3}{¿Cómo se invierte $F_3\leftarrow F_3+2F_1$?}
+\begin{chul}{Cara 1 · T2 → Matrices elementales}
+$(F_i\to F_i+kF_j)^{-1}=F_i\to F_i-kF_j$
+\end{chul}
+\interp «invertir» una operación es hacer la que la \textbf{deshace}. Si a la fila 3 le has sumado $2F_1$, para volver atrás le restas $2F_1$. Aquí $i=3$, $j=1$, $k=2$. (En la chuleta la flecha $\to$ significa lo mismo que tu $\leftarrow$: «la fila pasa a ser».)
+\[
+E=\begin{pmatrix}1&0&0\\0&1&0\\\mathbf{2}&0&1\end{pmatrix}
+\qquad\Longrightarrow\qquad
+E^{-1}=\begin{pmatrix}1&0&0\\0&1&0\\\mathbf{-2}&0&1\end{pmatrix}
+\]
+\begin{resp}
+$\mathbf{F_3\leftarrow F_3-2F_1}$. En matriz es la misma elemental con el signo del 2 cambiado (sigue siendo elemental).
+\end{resp}
+
+%------------------------------------------------------------ 4
+\preg{4}{¿Qué orden tiene $(AB)^{-1}$?}
+\begin{chul}{Cara 1 · T2 → Inversa}
+$(AB)^{-1}=B^{-1}A^{-1}$
+\end{chul}
+\interp el orden \textbf{se invierte}, como al quitarse los calcetines y los zapatos: lo último que se hizo es lo primero que se deshace. Se comprueba:
+\(
+(AB)(B^{-1}A^{-1})=A\,(BB^{-1})\,A^{-1}=AIA^{-1}=AA^{-1}=I.
+\)
+Pasa lo mismo con la traspuesta: $(AB)^T=B^TA^T$.
+\begin{resp}
+$\mathbf{(AB)^{-1}=B^{-1}A^{-1}}$ (orden inverso), con $A$ y $B$ cuadradas e invertibles. \textcolor{ro}{$\triangle$!} En general $A^{-1}B^{-1}$ \textbf{no} sirve, porque el producto no es conmutativo.
+\end{resp}
+
+%------------------------------------------------------------ 5
+\preg{5}{Escalonar requirió un único intercambio y se obtuvo $\operatorname{diag}(2,3)$. ¿Cuál era el determinante?}
+\begin{chul}{Cara 1 · T2 → Determinantes}
+$F_i\leftrightarrow F_j$ \textbf{cambia el signo} · $F_i\to F_i+kF_j$ \textbf{no cambia} · triangular = producto de la diagonal\\
+Por Gauss: $|A|=(-1)^{\#\text{interc.}}\ \prod(\text{pivotes de }U)\,/\prod(k\text{ usados})$
+\end{chul}
+\interp se aplica la fórmula con los datos del enunciado. Hubo 1 intercambio; los pivotes son los de la diagonal de $U=\operatorname{diag}(2,3)$; y no se escaló ninguna fila, así que no hay factores $k$ que deshacer.
+\[
+|A|=(-1)^{1}\cdot(2\cdot3)=-6
+\]
+\begin{resp}
+$\mathbf{|A|=-6}$. El intercambio cambia el signo y las sumas de múltiplos de filas no alteran nada. (Si además hubieras hecho alguna $F_i\to kF_i$, tendrías que dividir entre esos $k$.)
+\end{resp}
+
+%------------------------------------------------------------ 6
+\preg{6}{Si $PA=LU$, ¿cuál es el término derecho del sistema para $y$?}
+\begin{chul}{Cara 1 · T2 → Factorización LU (recuadro)}
+$Ax=b$: \textcircled{\small1} $Ly=b$ \ \textcircled{\small2} $Ux=y$. \ Con intercambios: $PA=LU$, $\ \mathbf{Ly=Pb}$.
+\end{chul}
+\interp $P$ guarda los intercambios de filas. Si se los haces a $A$, también se los tienes que hacer a $b$:
+\[
+Ax=b\ \xrightarrow{\ \text{multiplicar por }P\ }\ PAx=Pb\ \Rightarrow\ L\,(Ux)=Pb\ \Rightarrow\ Ly=Pb,\ \ Ux=y
+\]
+\begin{resp}
+$\mathbf{Pb}$, es decir, $b$ con sus componentes reordenadas según los mismos intercambios. Se resuelve $Ly=Pb$ hacia delante y luego $Ux=y$ hacia atrás.
+\end{resp}
+
+%------------------------------------------------------------ 7
+\preg{7}{¿Con qué matrices conmuta $I_n$?}
+\begin{chul}{Cara 1 · T2 → Operaciones}
+Asociativo, distributivo, $\mathbf{AI=IA=A}$. \ Tipos: \dots\ escalar $kI$ \dots
+\end{chul}
+\interp «conmutar» es que $AI=IA$. Para que los dos productos existan con $I_n$, $A$ tiene que ser $n\times n$, y entonces los dos dan $A$.
+\begin{resp}
+Con \textbf{todas} las matrices cuadradas $n\times n$: $\ AI_n=I_nA=A$. (Lo mismo pasa con cualquier matriz escalar $kI_n$.) Con matrices de otro tamaño no tiene sentido, porque uno de los dos productos no existe o los resultados tienen tamaños distintos.
+\end{resp}
+
+\medskip
+\begin{tcolorbox}[colback=az!5,colframe=az,boxrule=0.5pt,arc=1pt,title={\sffamily\bfseries Truco para preguntas teóricas cortas},colbacktitle=az!20,coltitle=black,fonttitle=\small]
+Busca la \textbf{palabra clave} del enunciado (tamaño, $(A|I)$, invertir operación, inversa de producto, determinante, $PA=LU$, conmutar) en los títulos de color de la \textbf{cara 1}. Casi siempre la respuesta es una fórmula de ese apartado aplicada a los datos. Escríbela y \textbf{cítala como razón}: «porque $(AB)^{-1}=B^{-1}A^{-1}$».
+\end{tcolorbox}
+\end{document}

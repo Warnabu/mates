@@ -1,0 +1,272 @@
+%==================================================================== TEMA 4
+\tema{Espacios vectoriales}\label{t4}
+
+\subsection{Espacio vectorial}\label{ev}
+\begin{defi}
+Un \textbf{espacio vectorial} (EV) real es un conjunto $V$ con una suma $u+v$ y un producto por escalares $\alpha u$ ($\alpha\in\R$) que cumplen, para todo $u,v,w\in V$ y $\alpha,\beta\in\R$, los \textbf{10 axiomas}:
+\begin{multicols}{2}
+\begin{enumerate}
+\item $u+v\in V$ (cerrado para la suma)
+\item $u+v=v+u$
+\item $(u+v)+w=u+(v+w)$
+\item existe $0\in V$ con $u+0=u$
+\item para cada $u$ existe $-u$ con $u+(-u)=0$
+\item $\alpha u\in V$ (cerrado para el producto)
+\item $\alpha(u+v)=\alpha u+\alpha v$
+\item $(\alpha+\beta)u=\alpha u+\beta u$
+\item $\alpha(\beta u)=(\alpha\beta)u$
+\item $1\cdot u=u$
+\end{enumerate}
+\end{multicols}
+Consecuencias: $0\cdot u=0$, \ $\alpha\cdot0=0$, \ $(-1)u=-u$, \ $\alpha u=0\Rightarrow\alpha=0$ o $u=0$.
+\end{defi}
+\begin{form}[: espacios vectoriales modelo (con la suma y el producto habituales)]
+\begin{tabular}{@{}lll@{}}
+$\R^n$ & vectores de $n$ componentes & $\dim=n$\\
+$M_{m\times n}$ & matrices $m\times n$ (entrada a entrada) & $\dim=mn$\\
+$P_n$ & polinomios de grado $\le n$ (coeficiente a coeficiente) & $\dim=n+1$\\
+$C[a,b]$ & funciones continuas en $[a,b]$ (punto a punto) & dimensión infinita
+\end{tabular}
+\end{form}
+\begin{proc}[: demostrar que $V$ es un espacio vectorial]
+Si $V$ está dentro de uno de los espacios modelo con las mismas operaciones, basta probar que es un \textbf{subespacio} (\S\ref{sev}). Si no, comprueba los 10 axiomas uno a uno con elementos genéricos. Para ver que \textbf{no} lo es, basta con que falle uno (normalmente el 1, el 4 o el 6).
+\end{proc}
+
+\subsection{Subespacio vectorial (SEV)}\label{sev}
+\begin{defi}
+$H\subseteq V$ es un \textbf{subespacio vectorial} si es a su vez un espacio vectorial con las mismas operaciones. Equivale a:
+\[
+\boxed{\ \text{(i) } 0\in H;\qquad \text{(ii) } u,v\in H\Rightarrow u+v\in H;\qquad \text{(iii) } u\in H,\ \alpha\in\R\Rightarrow \alpha u\in H\ }
+\]
+(ii)+(iii) se puede comprobar de una vez: $u,v\in H\Rightarrow\alpha u+\beta v\in H$ para todo $\alpha,\beta$.
+\end{defi}
+\begin{proc}[: decidir si $H$ es SEV]
+\begin{enumerate}
+\item ¿Está el $0$ en $H$? Si no, \textbf{no} es SEV y has terminado. Por ejemplo, $2x+5z=5$ no lo contiene.
+\item ¿$H$ son las soluciones de un sistema lineal \textbf{homogéneo} (ecuaciones lineales $=0$)? Entonces \textbf{sí}: es el núcleo de una matriz.
+\item ¿$H=\{\text{todas las combinaciones lineales de unos vectores}\}$ (forma paramétrica, $\Gen\{\dots\}$)? Entonces \textbf{sí}.
+\item Caso general: toma $u,v\in H$ genéricos (que cumplan la condición), $\alpha,\beta\in\R$, y comprueba si $\alpha u+\beta v$ cumple la condición de $H$.
+\item Si hay condiciones \textbf{no lineales} ($xy=0$, $x^2$, $|x|$, $x\ge0$, \dots): busca un \textbf{contraejemplo} con vectores concretos que \emph{sí} estén en $H$ pero cuya suma (o un múltiplo) no esté.
+\end{enumerate}
+\end{proc}
+\begin{ojo}
+\begin{itemize}
+\item $0\in H$ es \textbf{necesario pero no suficiente}: $xy=0$ contiene el 0 y no es SEV.
+\item El contraejemplo tiene que partir de vectores que pertenezcan a $H$.
+\item Con un parámetro, «$=a$» es SEV $\iff a=0$; en ese caso calcula la dimensión.
+\item Las únicas formas de SEV de $\R^3$ son: $\{0\}$, rectas por el origen, planos por el origen y $\R^3$.
+\end{itemize}
+\end{ojo}
+
+\subsection{Combinación lineal}\label{cl}
+\begin{defi}
+$v$ es \textbf{combinación lineal} (C.L.) de $v_1,\dots,v_k$ si existen escalares con $v=c_1v_1+\dots+c_kv_k$.
+\end{defi}
+\begin{proc}[: ¿es $v$ C.L. de $v_1,\dots,v_k$? ¿con qué coeficientes?]
+\begin{enumerate}
+\item Pon los vectores como \textbf{columnas}: $(v_1\ v_2\ \cdots\ v_k\ |\ v)$.
+\item Escalona.
+\item Compatible $\Rightarrow$ sí es C.L., y los coeficientes son la solución $(c_1,\dots,c_k)$. SI $\Rightarrow$ no lo es.
+\item Si hay un parámetro ($k$ en $v$ o en los $v_i$): impón la condición de compatibilidad.
+\end{enumerate}
+\end{proc}
+
+\subsection{Subespacio generado y sistema generador}\label{gen}
+\begin{defi}
+$\Gen\{v_1,\dots,v_k\}=L(v_1,\dots,v_k)=\langle v_1,\dots,v_k\rangle$ = conjunto de \textbf{todas} las C.L. de $v_1,\dots,v_k$. Siempre es un SEV (el más pequeño que contiene a esos vectores).
+
+$S$ es un \textbf{sistema generador} de $V$ si $\Gen(S)=V$: todo vector de $V$ es C.L. de los de $S$.
+\end{defi}
+\begin{form}
+\begin{itemize}
+\item $S$ genera $\R^n$ $\iff$ $\rg(v_1\cdots v_k)=n$ (un pivote en cada \textbf{fila} de la matriz con los vectores en columnas). Hacen falta al menos $n$ vectores.
+\item Añadir a $S$ un vector que ya es C.L. de los demás no cambia $\Gen(S)$; quitarlo tampoco.
+\item Generadores de los modelos: $\{e_1,\dots,e_n\}$ genera $\R^n$; $\{1,x,\dots,x^n\}$ genera $P_n$; las $E_{ij}$ generan $M_{m\times n}$.
+\end{itemize}
+\end{form}
+
+\subsection{Independencia lineal}\label{li}
+\begin{defi}
+$v_1,\dots,v_k$ son \textbf{linealmente independientes} (LI) si
+$c_1v_1+\dots+c_kv_k=0\ \Rightarrow\ c_1=\dots=c_k=0$ (la única combinación que da 0 es la trivial). Si no, son \textbf{linealmente dependientes} (LD): alguno es C.L. de los demás.
+\end{defi}
+\begin{proc}[: ¿LI o LD? (sin determinantes)]
+\begin{enumerate}
+\item Vectores en \textbf{columnas} $\to$ matriz $G=(v_1\cdots v_k)$ $\to$ escalona.
+\item nº de pivotes $=k$ (uno en cada columna) $\Rightarrow$ \textbf{LI}. \quad Menos de $k$ $\Rightarrow$ \textbf{LD}.
+\item Con determinante (si $k=n$ y está permitido): $|G|\ne0\iff$ LI.
+\item Con parámetro: busca los valores que quitan un pivote (o que hacen $|G|=0$) $\to$ ahí son LD.
+\end{enumerate}
+\end{proc}
+\begin{proc}[: dar una relación de dependencia]
+Resuelve $Gc=0$ $\to$ da el valor 1 a una variable libre (y 0 al resto de libres) $\to$ obtienes $c$ $\to$ escribe $c_1v_1+\dots+c_kv_k=0$ y, si quieres, despeja un vector en función de los otros.
+\end{proc}
+\begin{form}[: atajos]
+Dos vectores son LD $\iff$ son proporcionales. Un conjunto que contiene el $0$ es LD. Más de $n$ vectores en un espacio de dimensión $n$ son LD. Un subconjunto de un conjunto LI es LI. Las filas no nulas de una escalonada son LI. Autovectores de autovalores distintos son LI.
+\end{form}
+
+\subsection{Base y dimensión}\label{base}
+\begin{defi}
+Una \textbf{base} de $V$ es un conjunto de vectores \textbf{LI} y \textbf{generador} de $V$. Cada vector de $V$ se escribe de forma \textbf{única} como C.L. de la base. La \textbf{dimensión} $\dim V$ es el número de vectores de cualquier base (todas tienen el mismo). $\dim\{0\}=0$, con base $\emptyset$.
+\end{defi}
+\begin{form}
+\begin{itemize}
+\item \textbf{Bases canónicas:} $\R^n$: $e_1=(1,0,\dots,0),\dots,e_n$; \ $P_n$: $\{1,x,x^2,\dots,x^n\}$; \ $M_{2\times2}$: $\sm{1&0\\0&0},\sm{0&1\\0&0},\sm{0&0\\1&0},\sm{0&0\\0&1}$.
+\item Si $\dim V=n$: $n$ vectores LI ya son base; $n$ vectores generadores ya son base; más de $n$ son LD; menos de $n$ no generan.
+\item $H$ SEV de $V$: $\dim H\le\dim V$, y si son iguales, $H=V$.
+\item Una base no es única (hay infinitas).
+\end{itemize}
+\end{form}
+\begin{proc}[: ¿es $B$ base de $V$?]
+\begin{enumerate}
+\item ¿Hay tantos vectores como $\dim V$? Si no, \textbf{no} es base.
+\item Si sí, comprueba que son LI (Gauss: un pivote por columna). LI $\Rightarrow$ base.
+\end{enumerate}
+\end{proc}
+\begin{proc}[: base y dimensión de $\Gen\{v_1,\dots,v_k\}$ (quitar los que sobran)]
+\textbf{Forma A:} vectores en columnas $\to$ escalona $\to$ las columnas \textbf{originales} que tienen pivote forman una base; $\dim$ = nº de pivotes.\\
+\textbf{Forma B:} vectores en filas $\to$ escalona $\to$ las filas no nulas de la escalonada forman una base (son otros vectores, pero generan lo mismo).
+\end{proc}
+\begin{proc}[: completar un conjunto LI hasta una base]
+Añade vectores canónicos $e_i$ que no estén en el generado (los de las columnas sin pivote al escalonar $(v_1\cdots v_k\,|\,I)$) hasta tener $\dim V$ vectores LI.
+\end{proc}
+
+\subsection{Ecuaciones de un subespacio: paramétricas e implícitas}\label{implicitas}
+\begin{defi}
+\textbf{Paramétricas:} $x=\lambda u+\mu w+\dots$ escrito componente a componente ($x=\dots,\ y=\dots,\ z=\dots$). \textbf{Implícitas (cartesianas):} ecuaciones lineales homogéneas que cumplen los vectores de $H$.
+\end{defi}
+\begin{form}
+\[
+\boxed{\dim H=\text{nº de parámetros (independientes)}=n-\text{nº de ecuaciones implícitas independientes}}
+\]
+En $\R^3$: un plano por el origen tiene 1 ecuación (dim 2); una recta por el origen tiene 2 ecuaciones (dim 1).
+\end{form}
+\begin{proc}[: de implícitas a paramétricas y base]
+Resuelve el sistema homogéneo por Gauss: las variables libres son los parámetros. Escribe $x=\lambda u_1+\mu u_2+\dots$ La \textbf{base} es $\{u_1,u_2,\dots\}$ (el vector que acompaña a cada parámetro). Truco: dar a un parámetro el valor 1 y a los demás 0.
+\end{proc}
+\begin{proc}[: de paramétricas (o de generadores) a implícitas]
+\textbf{Método 1, Gauss:} escribe $(u_1\ \cdots\ u_r\ |\ x_1,\dots,x_n)$ con los generadores en columnas y el vector genérico al final $\to$ escalona arrastrando las $x_i$ $\to$ cada fila en la que la parte izquierda queda nula da una ecuación «expresión en $x_i$ = 0». Salen $n-r$ ecuaciones.\\
+\textbf{Método 2, eliminar parámetros:} despeja los parámetros de unas ecuaciones y sustitúyelos en las otras.\\
+\textbf{Método 3, menores:} si $u_1,\dots,u_r$ son LI, $x\in H\iff\rg(u_1,\dots,u_r,x)=r$, y se igualan a 0 los menores de orden $r+1$.
+\end{proc}
+\begin{proc}[: subespacio dado con parámetros $a,b$ (por ejemplo, ¿para qué valores la dimensión es 2?)]
+$\dim W=n-\rg(\text{matriz de coeficientes de las ecuaciones})$. Impón el rango que hace falta (por ejemplo, rango 1 $\iff$ las filas son proporcionales) y resuelve en $a,b$.
+\end{proc}
+
+\subsection{Coordenadas de un vector en una base}\label{coord}
+\begin{defi}
+Si $B=\{b_1,\dots,b_n\}$ es una base \textbf{ordenada} y $v=c_1b_1+\dots+c_nb_n$, las \textbf{coordenadas} de $v$ en $B$ son $(v)_B=(c_1,\dots,c_n)$ (en ese orden).
+\end{defi}
+\begin{form}
+Si $B$ también denota la matriz con los vectores de la base en columnas: \quad $\boxed{B\,(v)_B=v}$ \quad (coordenadas canónicas).
+\begin{itemize}
+\item De $B$ a canónica: $v=B\,(v)_B$ (multiplicar).
+\item De canónica a $B$: resolver $B\,(v)_B=v$, es decir, $(b_1\cdots b_n\,|\,v)\xrightarrow{\text{G–J}}(I\,|\,(v)_B)$.
+\item En la base canónica, las coordenadas de $v$ son sus propias componentes.
+\end{itemize}
+\end{form}
+
+\subsection{Cambio de base}\label{cambiobase}
+\begin{defi}
+La \textbf{matriz de cambio de base} de $B_1$ a $B_2$, $\C{B_1}{B_2}$ (en el libro, $M(B_1,B_2)$, o $S$), transforma coordenadas en $B_1$ en coordenadas en $B_2$:
+\[
+\boxed{(v)_{B_2}=\C{B_1}{B_2}\,(v)_{B_1}}\qquad\text{columna } j \text{ de } \C{B_1}{B_2}=\text{coordenadas en } B_2 \text{ del vector } j \text{ de } B_1.
+\]
+\end{defi}
+\begin{form}
+\begin{itemize}
+\item $\C{B_1}{B_2}=B_2^{-1}B_1$ (con las bases como matrices de columnas en canónica).
+\item $\C{B}{\text{can}}=B$; \quad $\C{\text{can}}{B}=B^{-1}$.
+\item $\C{B_2}{B_1}=\left(\C{B_1}{B_2}\right)^{-1}$. Siempre es cuadrada e invertible.
+\item \textbf{Encadenar:} $\C{B_2}{B_3}\,\C{B_1}{B_2}=\C{B_1}{B_3}$ (se lee de derecha a izquierda).
+\end{itemize}
+\end{form}
+\begin{proc}[: calcular $\C{B_1}{B_2}$]
+\begin{enumerate}
+\item Escribe $(B_2\,|\,B_1)$: la base de \textbf{destino} a la izquierda y la de origen a la derecha (todo en canónica).
+\item Gauss–Jordan hasta $(I\,|\,\C{B_1}{B_2})$.
+\item Comprueba: $B_2\cdot\C{B_1}{B_2}=B_1$.
+\end{enumerate}
+\textbf{Si te dan relaciones entre bases abstractas} (del tipo $a_1=b_1-3b_2+4b_3$, \dots): los coeficientes de $a_j$ en la base $B$ forman la \textbf{columna $j$} de $\C{A}{B}$. La matriz contraria es la inversa. Para pasar de $A$ a $C$ pasando por $B$: $\C{A}{C}=\C{B}{C}\,\C{A}{B}$.
+\end{proc}
+
+\subsection{Espacios fila, columna y nulo de una matriz}\label{nucleo}
+\begin{defi}
+Para $A$ de tamaño $m\times n$:
+\begin{itemize}
+\item \textbf{Espacio fila} $\Fil A=F_A$ = Gen(filas de $A$) $\subseteq\R^n$.
+\item \textbf{Espacio columna} $\Col A=C_A=\Img A$ = Gen(columnas de $A$) $=\{Ax:x\in\R^n\}\subseteq\R^m$.
+\item \textbf{Espacio nulo (núcleo)} $N(A)=\Nul A=\Ker A=\{x\in\R^n:\ Ax=0\}\subseteq\R^n$. \textbf{Nulidad} $\nu(A)=\dim N(A)$.
+\end{itemize}
+\end{defi}
+\begin{form}
+\[
+\boxed{\dim\Fil A=\dim\Col A=\rg A,\qquad \rg A+\nu(A)=n\ \ (\text{teorema del rango})}
+\]
+\begin{itemize}
+\item Las operaciones de fila conservan $\Fil A$ y $N(A)$, pero \textbf{no} $\Col A$.
+\item $b\in\Col A\iff Ax=b$ es compatible. \quad $u\in N(A)\iff Au=0$.
+\item $A$ cuadrada: invertible $\iff N(A)=\{0\}\iff\Col A=\R^n$.
+\item Soluciones de $Ax=b$ (si es compatible): $x_p+N(A)$.
+\end{itemize}
+\end{form}
+\begin{proc}[: bases de los tres espacios]
+Escalona $A$ (una sola vez):
+\begin{itemize}
+\item \textbf{Base de $\Fil A$:} las filas no nulas de la escalonada.
+\item \textbf{Base de $\Col A$:} las columnas de la $A$ \textbf{original} en las posiciones de los pivotes.
+\item \textbf{Base de $N(A)$:} resuelve $Ax=0$; un vector por cada variable libre (esa libre $=1$, las otras libres $=0$). Si no hay libres, $N(A)=\{0\}$ y la base es $\emptyset$.
+\item Comprueba $\rg A+\nu(A)=n$.
+\end{itemize}
+\end{proc}
+\begin{ojo}
+\begin{itemize}
+\item Las columnas pivote de la \emph{escalonada} no son base de $\Col A$: hay que tomarlas de la $A$ original.
+\item $N(A)$ vive en $\R^n$ (tantas componentes como \textbf{columnas}), no en $\R^m$.
+\item $\Col A$ no es el conjunto de soluciones de $Ax=b$.
+\item Si te dan la matriz \textbf{ampliada} $(A|b)$ como matriz, su espacio columna tiene $n+1$ columnas y $b$ puede ser columna pivote. Su dimensión es el nº de pivotes de toda la matriz y nunca supera el nº de filas.
+\end{itemize}
+\end{ojo}
+\begin{proc}[: «¿$u$ está en el núcleo, en el espacio columna, en ambos o en ninguno?»]
+Núcleo: calcula $Au$; si da 0, sí. \quad Columna: escalona $(A\,|\,u)$; si es compatible, sí. \quad (Para el núcleo, $u$ debe tener $n$ componentes; para el espacio columna, $m$.)
+\end{proc}
+\begin{proc}[: «¿$u\in\Col C$? Si sí, coordenadas en una base de $\Col C$»]
+Base de $\Col C$ (columnas pivote) $\to$ $(\text{base}\,|\,u)$ $\to$ si es compatible, la solución son las coordenadas. Si $\Col C=\R^n$, sirve la base canónica y entonces las coordenadas son las propias componentes de $u$.
+\end{proc}
+
+\subsection{Producto escalar, ortogonalidad y Gram–Schmidt}\label{ortog}
+\begin{defi}
+\textbf{Producto escalar} en $\R^n$: $u\cdot v=u_1v_1+\dots+u_nv_n=u^Tv$. \textbf{Norma}: $\|v\|=\sqrt{v\cdot v}$. \textbf{Unitario}: $\|v\|=1$; para normalizar, $\frac{v}{\|v\|}$. \textbf{Ortogonales}: $u\cdot v=0$. \textbf{Base ortonormal}: vectores unitarios y ortogonales dos a dos. \textbf{Matriz ortogonal} $Q$: sus columnas forman una base ortonormal $\iff Q^TQ=I\iff Q^{-1}=Q^T$.
+\end{defi}
+\begin{form}
+$u\cdot v=v\cdot u$; \ $u\cdot(v+w)=u\cdot v+u\cdot w$; \ $(\alpha u)\cdot v=\alpha(u\cdot v)$; \ $v\cdot v\ge0$ (y $=0$ solo si $v=0$). Vectores no nulos ortogonales dos a dos son LI.
+\end{form}
+\begin{proc}[: Gram–Schmidt (base ortogonal a partir de una base $v_1,v_2,v_3,\dots$)]
+\[
+u_1=v_1,\qquad
+u_2=v_2-\frac{v_2\cdot u_1}{u_1\cdot u_1}\,u_1,\qquad
+u_3=v_3-\frac{v_3\cdot u_1}{u_1\cdot u_1}\,u_1-\frac{v_3\cdot u_2}{u_2\cdot u_2}\,u_2,\ \dots
+\]
+Para una base ortonormal, $w_i=\dfrac{u_i}{\|u_i\|}$. Puedes multiplicar cada $u_i$ por un número para quitar fracciones antes de seguir (no cambia la ortogonalidad).
+\end{proc}
+\begin{proc}[: complemento ortogonal / vector perpendicular a otros]
+$x\perp u_1,\dots,u_k\iff x\cdot u_i=0$ para todo $i$ $\to$ sistema homogéneo con los $u_i$ como filas $\to$ resuélvelo.
+\end{proc}
+
+\subsection{Polinomios y matrices como vectores}\label{polmat}
+\begin{form}
+Fija la base canónica y su orden. Así cada objeto pasa a ser un vector de coordenadas:
+\[
+p(x)=a_0+a_1x+\dots+a_nx^n\ \longmapsto\ (a_0,a_1,\dots,a_n)\in\R^{n+1},\qquad
+\begin{pmatrix}a&b\\c&d\end{pmatrix}\longmapsto(a,b,c,d)\in\R^4 .
+\]
+Todo lo anterior (C.L., LI, base, dimensión, ecuaciones, cambio de base) se hace con estos vectores, y al final se traduce de vuelta a polinomios o matrices.
+\end{form}
+\begin{proc}[: subespacio de polinomios con condiciones (por ejemplo $p(1)=0,\ p'(1)=0$)]
+\begin{enumerate}
+\item Escribe $p(x)=a_0+a_1x+a_2x^2+a_3x^3$ (grado según $P_n$). Derivada: $p'(x)=a_1+2a_2x+3a_3x^2$.
+\item Sustituye cada condición: queda una ecuación lineal en $a_0,\dots,a_n$.
+\item Si las condiciones son homogéneas ($=0$), es un SEV. Resuelve el sistema: los parámetros dan $p=\lambda p_1(x)+\mu p_2(x)+\dots$, base $\{p_1,p_2,\dots\}$, y $\dim$ = nº de parámetros.
+\item Para ver si unos polinomios son LI: $\sum\lambda_ip_i=0$ $\Rightarrow$ iguala a 0 el coeficiente de cada potencia de $x$ $\Rightarrow$ sistema homogéneo; si solo tiene la trivial, son LI.
+\end{enumerate}
+\end{proc}

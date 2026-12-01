@@ -1,0 +1,126 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[spanish,es-noshorthands,es-nolists]{babel}
+\usepackage[a4paper,margin=17mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[most]{tcolorbox}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\definecolor{az}{HTML}{1D4ED8}\definecolor{ro}{HTML}{B91C1C}\definecolor{ve}{HTML}{047857}
+\newtcolorbox{chul}[1]{colback=yellow!8,colframe=orange!70!black,boxrule=0.5pt,arc=1pt,left=4pt,right=4pt,top=2pt,bottom=2pt,title={\small\bfseries Lo que dice la chuleta · #1},fonttitle=\sffamily,coltitle=black,colbacktitle=orange!25}
+\newtcolorbox{bien}{colback=green!5,colframe=ve,boxrule=0.6pt,arc=1pt,left=4pt,right=4pt,top=3pt,bottom=3pt}
+\newcommand{\paso}[1]{\par\medskip{\color{az}\sffamily\bfseries\large #1}\par\smallskip}
+\newcommand{\op}[1]{\xrightarrow{\;#1\;}}
+\newcommand{\hl}[1]{\colorbox{ro!12}{$#1$}}
+\renewcommand{\arraystretch}{1.1}
+
+\begin{document}
+{\sffamily\bfseries\LARGE Ejercicio 28 f · Factorización $LU$}\\[2pt]
+{\color{gray}Tema 2 · Matrices — versión de tus apuntes: $L$ con unos en la diagonal, $U$ = escalonada sin dividir filas}
+
+\[
+A=\begin{pmatrix}2&-4&0&0\\1&2&1&0\\0&-1&0&0\\0&0&0&2\end{pmatrix},\qquad
+b=\begin{pmatrix}8\\0\\1\\0\end{pmatrix}
+\]
+
+\begin{chul}{Recetario, T2 → LU}
+$\blacktriangleright$ \textbf{LU} $\to$ Gauss sin intercambios, solo $F_i\to F_i-l_{ij}F_j$ ($j<i$: solo filas de arriba; nunca una de abajo) $\to U\to L=I+l_{ij}\to LU=A$.
+\end{chul}
+\textbf{Cómo se interpreta:} solo se hacen ceros \emph{debajo} de cada pivote restando la fila del pivote. \textbf{No se divide ninguna fila} (los pivotes se quedan en $U$). Cada multiplicador $l_{ij}$ se apunta, porque luego va a $L$.
+
+%------------------------------------------------------------
+\paso{1 · Gauss: sacar $U$ y apuntar los multiplicadores}
+\textbf{Columna 1} (pivote $2$). Para anular el $1$ de la fila 2: \ $l_{21}=\dfrac{1}{2}$.
+\[
+\begin{pmatrix}\mathbf{2}&-4&0&0\\\hl{1}&2&1&0\\0&-1&0&0\\0&0&0&2\end{pmatrix}
+\op{F_2\to F_2-\frac12F_1}
+\begin{pmatrix}2&-4&0&0\\0&4&1&0\\0&-1&0&0\\0&0&0&2\end{pmatrix}
+\qquad l_{31}=0,\ l_{41}=0 \text{ (ya son ceros)}
+\]
+\textbf{Columna 2} (pivote $4$). Para anular el $-1$ de la fila 3: \ $l_{32}=\dfrac{-1}{4}=-\dfrac14$.
+\[
+\begin{pmatrix}2&-4&0&0\\0&\mathbf{4}&1&0\\0&\hl{-1}&0&0\\0&0&0&2\end{pmatrix}
+\op{F_3\to F_3-\left(-\frac14\right)F_2\ =\ F_3+\frac14F_2}
+\begin{pmatrix}2&-4&0&0\\0&4&1&0\\0&0&\frac14&0\\0&0&0&2\end{pmatrix}
+\qquad l_{42}=0
+\]
+\textbf{Columna 3} (pivote $\tfrac14$): debajo ya hay un $0$ $\Rightarrow l_{43}=0$. Nunca ha salido un pivote $0$ $\Rightarrow$ la $LU$ existe.
+
+\begin{tcolorbox}[colback=gray!5,colframe=gray!60,boxrule=0.4pt,arc=1pt]
+\textbf{Regla rápida:} $\displaystyle l_{ij}=\frac{\text{número que quieres anular}}{\text{pivote}}$, \ y la operación es $F_i\to F_i-l_{ij}F_j$. \
+\textcolor{ro}{Ojo al signo:} si en la práctica \emph{sumas} ($F_3+\frac14F_2$), el $l$ es negativo ($-\frac14$).
+\end{tcolorbox}
+
+%------------------------------------------------------------
+\paso{2 · Construir $L$ \ («$L=I+l_{ij}$»)}
+\textbf{Cómo se interpreta:} partes de la identidad (unos en la diagonal) y cada $l_{ij}$ va en la fila $i$, columna $j$.
+
+\begin{bien}
+\[
+\underbrace{\begin{pmatrix}1&0&0&0\\\frac12&1&0&0\\0&-\frac14&1&0\\0&0&0&1\end{pmatrix}}_{L\ \text{(unos en la diagonal)}}
+\ \cdot\
+\underbrace{\begin{pmatrix}2&-4&0&0\\0&4&1&0\\0&0&\frac14&0\\0&0&0&2\end{pmatrix}}_{U\ \text{(escalonada de Gauss)}}
+\;=\;A
+\]
+\textbf{Comprobación} («$\to LU=A$»), solo las filas que cambian:\\
+fila 2: $\ \frac12(2,-4,0,0)+1\cdot(0,4,1,0)=(1,2,1,0)$ \checkmark \qquad
+fila 3: $\ -\frac14(0,4,1,0)+1\cdot(0,0,\frac14,0)=(0,-1,0,0)$ \checkmark
+\end{bien}
+
+%------------------------------------------------------------
+\paso{3 · Resolver $Ax=b$}
+\begin{chul}{Recetario, T2 → Ax = b con LU}
+$\blacktriangleright$ \textbf{$Ax=b$ con LU} $\to\ Ly=b$ (delante) $\to\ Ux=y$ (atrás).
+\end{chul}
+\textbf{Cómo se interpreta:} $Ax=b\iff L(Ux)=b$. Llamas $y=Ux$ y resuelves dos sistemas triangulares. El primero se resuelve de arriba abajo y el segundo de abajo arriba.
+
+\begin{minipage}[t]{0.47\linewidth}
+\textbf{\textcircled{\small 1} $Ly=b$ (hacia delante, de arriba abajo)}
+\[
+\begin{pmatrix}1&0&0&0\\\frac12&1&0&0\\0&-\frac14&1&0\\0&0&0&1\end{pmatrix}
+\begin{pmatrix}y_1\\y_2\\y_3\\y_4\end{pmatrix}=\begin{pmatrix}8\\0\\1\\0\end{pmatrix}
+\]
+\[
+\begin{aligned}
+y_1&=8\\
+\tfrac12y_1+y_2&=0 &&\Rightarrow\ y_2=-4\\
+-\tfrac14y_2+y_3&=1 &&\Rightarrow\ 1+y_3=1\Rightarrow y_3=0\\
+y_4&=0
+\end{aligned}
+\]
+\[ y=(8,\,-4,\,0,\,0) \]
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}
+\textbf{\textcircled{\small 2} $Ux=y$ (hacia atrás, de abajo arriba)}
+\[
+\begin{pmatrix}2&-4&0&0\\0&4&1&0\\0&0&\frac14&0\\0&0&0&2\end{pmatrix}
+\begin{pmatrix}x_1\\x_2\\x_3\\x_4\end{pmatrix}=\begin{pmatrix}8\\-4\\0\\0\end{pmatrix}
+\]
+\[
+\begin{aligned}
+2x_4&=0 &&\Rightarrow\ x_4=0\\
+\tfrac14x_3&=0 &&\Rightarrow\ x_3=0\\
+4x_2+x_3&=-4 &&\Rightarrow\ x_2=-1\\
+2x_1-4x_2&=8 &&\Rightarrow\ 2x_1+4=8\Rightarrow x_1=2
+\end{aligned}
+\]
+\end{minipage}
+
+\begin{tcolorbox}[colback=az!6,colframe=az,boxrule=0.8pt,arc=1pt,halign=center]
+\Large $x=(x_1,x_2,x_3,x_4)=(2,\,-1,\,0,\,0)$
+\end{tcolorbox}
+\textbf{Comprobación en $A$:} \ $2\cdot2-4(-1)=8$ \checkmark \quad $2+2(-1)+0=0$ \checkmark \quad $-(-1)=1$ \checkmark \quad $2\cdot0=0$ \checkmark
+
+%------------------------------------------------------------
+\paso{Cómo lo escribirías en el examen}
+\begin{enumerate}\setlength\itemsep{1pt}
+\item «Uso la factorización $LU$ normalizada ($L$ con unos en la diagonal).»
+\item Gauss indicando las operaciones: $F_2\to F_2-\frac12F_1$, \ $F_3\to F_3+\frac14F_2$. No hay intercambios, así que la $LU$ existe.
+\item Escribir $U$ (resultado) y $L$ (multiplicadores $l_{21}=\frac12$, $l_{32}=-\frac14$) y comprobar $LU=A$.
+\item $Ly=b\Rightarrow y=(8,-4,0,0)$; \ $Ux=y\Rightarrow x=(2,-1,0,0)$. El sistema es compatible determinado.
+\end{enumerate}
+\end{document}

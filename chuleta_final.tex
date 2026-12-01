@@ -1,0 +1,247 @@
+\documentclass[a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage[scaled=0.92]{helvet}
+\usepackage[a4paper,margin=3.8mm,top=3.5mm,bottom=3.5mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{multicol}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{enumitem}
+\usepackage[spanish,es-noshorthands,es-nolists]{babel}
+\usepackage{ragged2e}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6pt}
+\setlength{\columnsep}{2.4mm}
+\setlength{\columnseprule}{0.2pt}
+\setlength{\abovedisplayskip}{1pt}\setlength{\belowdisplayskip}{1pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}
+\linespread{0.93}
+\tolerance=3000\emergencystretch=6pt\hbadness=10000
+
+% ---------- colores por tema ----------
+\definecolor{c1}{HTML}{1D4ED8}\definecolor{c2}{HTML}{B91C1C}\definecolor{c3}{HTML}{047857}
+\definecolor{c4}{HTML}{7C3AED}\definecolor{c5}{HTML}{C2410C}\definecolor{c6}{HTML}{374151}
+\definecolor{cr}{HTML}{000000}
+\newcommand{\tema}[2]{\par\vspace{1.2pt}\noindent\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep}{\color{white}\bfseries\sffamily\small #2}}\par\vspace{0.6pt}\def\tc{#1}}
+\def\tc{black}
+\newcommand{\sub}[1]{\par\vspace{1pt}{\color{\tc}\bfseries\sffamily #1}\hspace{2pt}{\color{\tc}\leaders\hrule height .35pt depth 0pt\hfill}\par\vspace{0.2pt}}
+\newtcolorbox{bx}{colback=gray!8,colframe=gray!60,boxrule=0.35pt,arc=0.6pt,left=1.2pt,right=1.2pt,top=0.6pt,bottom=0.6pt,before skip=1pt,after skip=1pt,halign=left}
+\newcommand{\q}[1]{{\bfseries\color{\tc}#1}\,$\to$\ }
+\newcommand{\rr}{\par\vspace{0.7pt}\noindent\hangindent=4pt\hangafter=1$\blacktriangleright$\,}
+\newcommand{\w}{{\color{red!75!black}\boldmath$\triangle$!}\,}
+\newcommand{\rg}{\operatorname{rg}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Gen}{\operatorname{Gen}}
+\newcommand{\Ker}{\operatorname{Ker}}
+\newcommand{\Img}{\operatorname{Im}}
+\newcommand{\Col}{\operatorname{Col}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sm}[1]{\left(\begin{smallmatrix}#1\end{smallmatrix}\right)}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}[2]{C_{#1}^{#2}}
+\renewcommand{\implies}{\Rightarrow}
+\newcommand{\F}[1]{F_{#1}}
+
+\begin{document}
+\fontsize{8.6pt}{9.8pt}\selectfont\RaggedRight
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% PÁGINA 1
+\begin{multicols*}{3}
+\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-0.8pt}{\RaggedRight\textbf{Notación:} $m$ filas/ecuaciones, $n$ columnas/incógnitas, $r=\rg$ = nº pivotes, $\nu$ = nulidad $=\dim N$, $e_j$ canónicos, LI/LD, \w = trampa. \textbf{Indica SIEMPRE la operación} ($F_2\to F_2-3F_1$) y razona cada paso (sin razonar $<50\%$).}}
+
+\tema{c1}{1 · SISTEMAS LINEALES}
+\textbf{SL} $m\times n$: $Ax=b$; $A$ coeficientes ($m\times n$), $A^*=(A\,|\,b)$ ampliada $m\times(n+1)$, $x\in\R^n$.
+\textbf{Tipos:} SCD (1 sol.), SCI ($\infty$), SI (ninguna). Compatible = SCD o SCI. \w Nunca exactamente 2 soluciones.
+\sub{Operaciones elementales por filas}
+\textcircled{\scriptsize1} $F_i\leftrightarrow F_j$ \ \textcircled{\scriptsize2} $F_i\to kF_i\ (k\neq0)$ \ \textcircled{\scriptsize3} $F_i\to F_i+kF_j$. Dan sistemas \textbf{equivalentes} (mismas soluciones). Se aplican a toda la fila de $(A|b)$.
+\sub{Escalonada / reducida}
+\textbf{Escalonada:} filas nulas abajo; el pivote (1º no nulo) de cada fila más a la derecha que el de la anterior; ceros bajo cada pivote; (curso: \textbf{pivote $=1$}). \textbf{Reducida} (Gauss–Jordan): pivotes 1 y únicos no nulos de su columna. Toda matriz es equivalente a una escalonada; la reducida es única. \textbf{Gauss:} escalonar + sustitución hacia atrás. \textbf{G–J:} hasta la reducida y leer.
+\sub{Discusión (sin Rouché ni determinantes)}
+\begin{bx}Fila $(0\cdots0\,|\,c)$, $c\neq0\implies$ \textbf{SI}.\\ Sin esa fila: $r=n\implies$ \textbf{SCD}; $r<n\implies$ \textbf{SCI} con $n-r$ parámetros (variables sin pivote = libres). Fila $(0\cdots0|0)$: $0=0$, redundante.\end{bx}
+\w $(0\ 0\ 0\ 5\,|\,0)$ NO es contradicción: pivote en $x_4\Rightarrow x_4=0$.\\
+\textbf{Rouché} (solo si lo permiten): $\rg A=\rg A^*=n$ SCD; $=\rg A^*<n$ SCI; $\rg A\neq\rg A^*$ SI.\\
+\textbf{Parámetro:} no dividir por una expresión con parámetro sin anotar «$\neq0$»; los valores que anulan un pivote se estudian aparte \textbf{sustituyéndolos en la matriz} y re-escalonando. Resumen en tabla.\\
+\textbf{Dimensiones:} $m<n\implies$ nunca SCD. SCD exige $r=n\le m$. Una ecuación $ax+by=c$ con $(a,b)\neq(0,0)$ siempre es compatible.
+\sub{Homogéneos $Ax=0$}
+Siempre compatibles ($x=0$ trivial). SCD $\iff r=n$; SCI $\iff r<n$; $n>m\implies$ SCI seguro. Soluciones $=N(A)$, SEV de $\R^n$, $\dim=n-r$.\\
+\textbf{No homogéneo:} $x=x_p+x_h$. Si $Ax_1=Ax_2=b\implies A(x_1-x_2)=0$. $x_p$: libres $=0$.\\
+\textbf{Cuadrado} $n\times n$: SCD $\forall b\iff r=n\iff|A|\neq0\iff A$ invertible, $x=A^{-1}b$. Escalonada con fila nula $\implies$ para \textbf{ningún} $b$ hay solución única.\\
+\textbf{Condiciones sobre $b$:} escalonar $(A|b_1\ldots b_m)$; cada fila nula de $A$ da «expresión en $b=0$».
+
+\tema{c2}{2 · MATRICES}
+$A=(a_{ij})_{m\times n}$. Tipos: fila, columna, cuadrada, nula, diagonal, escalar $kI$, identidad, triangular sup./inf., \textbf{simétrica} $A^T=A$, antisimétrica $A^T=-A$.
+\sub{Operaciones}
+\textbf{Suma} (mismo tamaño): conmutativa, asociativa, $A+0=A$. \textbf{Escalar:} $\alpha(A+B)=\alpha A+\alpha B$, $(\alpha+\beta)A=\alpha A+\beta A$, $1A=A$.\\
+\textbf{Producto} $A_{m\times n}B_{n\times p}=C_{m\times p}$, $c_{ij}=\sum_k a_{ik}b_{kj}$. Asociativo, distributivo, $AI=IA=A$. \w \textbf{No conmutativo}; $AB=0\not\Rightarrow A=0$ o $B=0$; $AB=AC\not\Rightarrow B=C$ (salvo $A$ invertible); $(A+B)^2=A^2+AB+BA+B^2$; $(AB)^2=A^2B^2$ solo si $AB=BA$.\\
+\textbf{3 lecturas:} \textcircled{\scriptsize1} fila$\cdot$columna. \textcircled{\scriptsize2} $Ax=x_1a_1+\dots+x_na_n$ (C.L. de columnas) $\Rightarrow Ax=b$ compatible $\iff b\in\Col A$; col $j$ de $AB=A\cdot$(col $j$ de $B$). \textcircled{\scriptsize3} fila $i$ de $AB$ = (fila $i$ de $A$)$\cdot B$.\\
+\textbf{Potencias:} $A^0=I$; $D^k=\diag(d_i^k)$; $A=PDP^{-1}\Rightarrow A^k=PD^kP^{-1}$.\\
+\textbf{Traspuesta:} $(A^T)^T=A$, $(A+B)^T=A^T+B^T$, $\mathbf{(AB)^T=B^TA^T}$, $(A^{-1})^T=(A^T)^{-1}$. $AA^T$, $A^TA$, $A+A^T$ simétricas; $A$ simétrica $\Rightarrow A^k$, $2A^2-3A+I$ simétricas.\\
+\textbf{Producto escalar} $u\cdot v=\sum u_iv_i=u^Tv$; $\|v\|=\sqrt{v\cdot v}$; ortogonales $\iff u\cdot v=0$.\\
+\textbf{Conmutar:} $AX=XA$ con $X$ de incógnitas; igualar entradas $\Rightarrow$ sistema homogéneo.
+\sub{Inversa}
+$AA^{-1}=A^{-1}A=I$, única. \textbf{Existe} $\iff$ cuadrada y $\rg=n\iff|A|\neq0\iff$ reducida $=I\iff$ producto de elementales $\iff Ax=0$ solo trivial (regular/no singular).
+$(AB)^{-1}=B^{-1}A^{-1}$, $(kA)^{-1}=\tfrac1kA^{-1}$, $(A^k)^{-1}=(A^{-1})^k$.
+\begin{bx}$\boldsymbol{(A\,|\,I)\xrightarrow{\text{G–J}}(I\,|\,A^{-1})}$; fila nula a la izquierda $\Rightarrow$ no invertible.\\
+$\sm{a&b\\c&d}^{-1}=\dfrac{1}{ad-bc}\sm{d&-b\\-c&a}$, \quad $A^{-1}=\dfrac{1}{|A|}(\operatorname{Adj}A)^T$.\end{bx}
+\textbf{Ecuaciones:} $AX=B\Rightarrow X=A^{-1}B$; $XA=B\Rightarrow X=BA^{-1}$ (\w el lado importa).
+\sub{Matrices elementales}
+$E=I$ tras \textbf{una} operación de fila. Aplicarla a $A\iff \mathbf{E\cdot A}$ ($E$ a la izquierda). Inversas (elementales): $(F_i\leftrightarrow F_j)^{-1}=F_i\leftrightarrow F_j$; $(F_i\to kF_i)^{-1}=F_i\to\frac1kF_i$; $(F_i\to F_i+kF_j)^{-1}=F_i\to F_i-kF_j$.\\
+\textbf{Lectura:} $k$ en $(i,i)$: $F_i\to kF_i$; $k$ en $(i,j)$: $F_i\to F_i+kF_j$; filas de $I$ permutadas: intercambio. Varios $k$ en una misma columna $j$ bajo la diagonal: inversa = mismos sitios con signo cambiado.\\
+$E_k\cdots E_1A=U\Rightarrow \mathbf{A=E_1^{-1}\cdots E_k^{-1}U}$; si $U=I$: $A^{-1}=E_k\cdots E_1$. Deshacer: la última primero. $A\sim B$ (equivalentes por filas) $\iff A=EB$.
+\sub{Factorización LU}
+$A=LU$, $L$ triang. inferior, $U$ triang. superior (escalonada). Existe si Gauss no necesita intercambios. \textbf{Normalizada:} $L$ con \textbf{1 en la diagonal} y $l_{ij}$ = multiplicador de $F_i\to F_i-l_{ij}F_j$; $U$ sin escalar filas. (Boletines: $U$ con 1 en diagonal y $L$ con pivotes; di cuál usas.) $A$ no singular $\Rightarrow$ LU normalizada única.
+\begin{bx}$Ax=b$: \textcircled{\scriptsize1} $\mathbf{Ly=b}$ (hacia delante) \textcircled{\scriptsize2} $\mathbf{Ux=y}$ (hacia atrás). Con intercambios: $PA=LU$, $Ly=Pb$.\end{bx}
+Con $A=LU$: $\rg A=\rg U$, $N(A)=N(U)$, $F(A)=F(U)$, $|A|=|L||U|$, tamaño $A$ = filas $L\times$ cols $U$.\\
+\textbf{Rango} = filas no nulas de una escalonada = nº pivotes = nº filas (o cols) LI = orden del mayor menor $\neq0$; $\rg A=\rg A^T\le\min(m,n)$.\\
+\textbf{Nº de condición} $\kappa(A)=\|A\|\,\|A^{-1}\|\ge1$: $\approx1$ bien condicionada; $\gg1$ mal (pequeños cambios en datos $\Rightarrow$ grandes en $x$).
+\sub{Determinantes (sin Sarrus)}
+$\sm{a&b\\c&d}$: $ad-bc$. Cofactor $C_{ij}=(-1)^{i+j}M_{ij}$ (quitar fila $i$, col $j$); signos $\sm{+&-&+\\-&+&-\\+&-&+}$. $\boxed{|A|=\textstyle\sum_j a_{ij}C_{ij}}$ por la fila/col con más ceros.\\
+\textbf{Propiedades:} $|A^T|=|A|$; $F_i\leftrightarrow F_j$ cambia signo; $F_i\to kF_i$ multiplica por $k$; $\mathbf{F_i\to F_i+kF_j}$ \textbf{no cambia}; fila nula, iguales o proporcionales $\Rightarrow0$; triangular = producto diagonal; $|kA|=k^n|A|$; $|AB|=|A||B|$; $|A^{-1}|=1/|A|$; $|A^k|=|A|^k$; lineal en cada fila; factor común sale fuera.\\
+Por Gauss: $|A|=(-1)^{\#\text{interc.}}\prod(\text{pivotes de }U)\,/\prod(k\text{ usados})$. $|A|=0\iff$ filas LD $\iff\rg<n\iff$ no invertible $\iff\lambda=0$ autovalor.
+
+\tema{c3}{3 · ESPACIOS VECTORIALES}
+\textbf{EV} $(V,+,\cdot)$, 10 axiomas: \textcircled{\scriptsize1} $u+v\in V$ \textcircled{\scriptsize2} $u+v=v+u$ \textcircled{\scriptsize3} asociativa \textcircled{\scriptsize4} $\exists0$ \textcircled{\scriptsize5} $\exists-u$ \textcircled{\scriptsize6} $\alpha u\in V$ \textcircled{\scriptsize7} $\alpha(u+v)=\alpha u+\alpha v$ \textcircled{\scriptsize8} $(\alpha+\beta)u=\alpha u+\beta u$ \textcircled{\scriptsize9} $\alpha(\beta u)=(\alpha\beta)u$ \textcircled{\tiny10} $1u=u$. Además $0u=0$, $\alpha0=0$, $(-1)u=-u$. \textbf{Ejemplos:} $\R^n$, $M_{m\times n}$, $P_n$ (grado $\le n$), $C[a,b]$.
+\sub{Subespacio (SEV)}
+\begin{bx}$H\subseteq V$ SEV $\iff \mathbf{0\in H}$ y $\boldsymbol{\alpha u+\beta v\in H}$ $\forall u,v\in H,\ \forall\alpha,\beta$.\end{bx}
+Atajos: soluciones de sistema \textbf{homogéneo} $\Rightarrow$ SEV (núcleo); $\Gen\{v_i\}\Rightarrow$ SEV; ecuación lineal con término $\neq0$ $\Rightarrow 0\notin H\Rightarrow$ NO; no lineal ($xy=0$, $x^2$, $|x|$) $\Rightarrow$ contraejemplo con vectores \textbf{de $H$}. \w $0\in H$ es necesario, no suficiente.
+\sub{Combinación lineal, generador, independencia}
+$v$ C.L. de $v_1..v_k\iff(v_1\cdots v_k\,|\,v)$ \textbf{compatible} (vectores en columnas); solución = coeficientes.
+$\Gen\{v_i\}=L(S)$ = todas sus C.L. \textbf{Generador} de $V\iff\rg(v_1..v_k)=\dim V$ (pivote en cada fila).
+\textbf{LI} $\iff\sum c_iv_i=0$ solo con $c=0\iff\rg(v_1..v_k)=k$ (pivote en cada columna) $\iff$ ($k=n$) $|v_1\cdots v_n|\neq0$. \textbf{LD} $\iff$ uno es C.L. de otros. 2 vectores LD $\iff$ proporcionales. Contiene $0\Rightarrow$ LD. $k>n$ en $\R^n\Rightarrow$ LD.
+\sub{Base y dimensión}
+\textbf{Base} = LI + generador (coordenadas únicas); no es única. \textbf{dim} = nº vectores de una base: $\dim\R^n=n$, $\dim P_n=n+1$, $\dim M_{m\times n}=mn$, $\dim\{0\}=0$. Canónicas: $e_i$; $\{1,x,..,x^n\}$; $E_{ij}$. En $\dim V=n$: $n$ LI $\Rightarrow$ base; $n$ generadores $\Rightarrow$ base. $H\subseteq V$: $\dim H\le\dim V$, igual $\Rightarrow H=V$.\\
+\textbf{Polinomios/matrices:} vector de coeficientes/entradas en la base canónica (orden fijo). $(a_0+a_1x+a_2x^2+a_3x^3)'=a_1+2a_2x+3a_3x^2$.
+\sub{Ecuaciones de un SEV}
+Paramétricas $\leftrightarrow$ implícitas (homogéneas). $\mathbf{\dim=}$ \textbf{nº parámetros} $\mathbf{=n-}$\textbf{nº ec. implícitas indep.} (plano de $\R^3$: 1 ec.; recta: 2 ec.).
+\textbf{Implícitas de $\Gen$:} $(v_1\cdots v_k\,|\,x)$ $\to$ escalonar $\to$ filas con izquierda nula dan «expresión en $x=0$» (o menores de orden $r{+}1$ de $(v_1..v_r,x)$ nulos). \textbf{Base de implícitas:} resolver; vector de cada parámetro.
+\sub{Coordenadas y cambio de base}
+$(v)_B=(c_i)\iff v=\sum c_ib_i\iff \mathbf{B\,(v)_B=v}$ ($B$ = vectores en columnas).
+\begin{bx}$\boldsymbol{\C{B_1}{B_2}=B_2^{-1}B_1}$: col $j$ = coordenadas de $b_{1j}$ en $B_2$; \ $(v)_{B_2}=\C{B_1}{B_2}(v)_{B_1}$.\\
+Cálculo: $\boldsymbol{(B_2\,|\,B_1)\xrightarrow{\text{G–J}}(I\,|\,\C{B_1}{B_2})}$ (destino a la izquierda).\\
+$\C{B_2}{B_1}=(\C{B_1}{B_2})^{-1}$; $B\to$can.: $B$; can.$\to B$: $B^{-1}$; $\boldsymbol{\C{B_2}{B_3}\C{B_1}{B_2}=\C{B_1}{B_3}}$.\end{bx}
+Libro: $M(B_1,B_2)=\C{B_1}{B_2}$. Si dan $a_j=\sum c_{ij}b_i$: coeficientes de $a_j$ en la \textbf{columna $j$} = paso $A\to B$. Siempre invertible.
+\sub{Espacios de una matriz $A_{m\times n}$}
+$F(A)=\Gen(\text{filas})\subseteq\R^n$; $C(A)=\Col A=\Img A\subseteq\R^m$; $N(A)=\{x:Ax=0\}\subseteq\R^n$ (\w no $\R^m$).
+\begin{bx}Base $F$: filas no nulas de la escalonada. Base $C$: columnas de $A$ \textbf{original} en posición pivote (\w no las de la escalonada). Base $N$: resolver $Ax=0$, un vector por libre.\\
+$\mathbf{\dim F=\dim C=\rg A}$; \ $\boldsymbol{\rg A+\nu(A)=n}$ (teorema del rango).\end{bx}
+Gauss conserva $F$ y $N$, no $C$. $b\in C(A)\iff Ax=b$ compatible (\w $C(A)$ no es el conjunto solución). $u\in N(A)\iff Au=0$. Ampliada como matriz: $b$ puede ser columna pivote.
+\sub{Ortogonalidad}
+\textbf{Gram–Schmidt:} $u_1=v_1$, $u_2=v_2-\frac{v_2\cdot u_1}{u_1\cdot u_1}u_1$, $u_3=v_3-\frac{v_3\cdot u_1}{u_1\cdot u_1}u_1-\frac{v_3\cdot u_2}{u_2\cdot u_2}u_2$; $w_i=u_i/\|u_i\|$. $Q$ \textbf{ortogonal} $\iff Q^TQ=I\iff Q^{-1}=Q^T$. Complemento ortogonal: $\{x: x\cdot u_i=0\}$.
+
+\tema{c4}{4 · TRANSFORMACIONES LINEALES}
+\begin{bx}$T:V\to W$ lineal $\iff \mathbf{T(u+v)=T(u)+T(v)}$ y $\mathbf{T(\alpha u)=\alpha T(u)}$. Consecuencias: $\mathbf{T(0)=0}$, $T(\sum\alpha_iv_i)=\sum\alpha_iT(v_i)$.\end{bx}
+$T(0)\neq0\Rightarrow$ NO lineal ($ax+b$, $b\neq0$). $xy$, $x^2$, $\cos$, $e^x$, $|x|\Rightarrow$ NO (contraejemplo). Todo $T(x)=Ax$ es lineal.\\
+\textbf{Matriz canónica} $A_{m\times n}$ ($\R^n\to\R^m$): \textbf{columna $j=T(e_j)$}; fila $i$ = coeficientes de la componente $i$; $T(v)=Av$. $n$ = cols = dim partida; $m$ = filas = dim llegada. Imágenes de otra base $\{u_j\}$: $e_j$ como C.L. + linealidad, o $\mathbf{A=YX^{-1}}$ ($X$: $u_j$, $Y$: $T(u_j)$ en columnas).
+\sub{Núcleo, imagen, dimensiones}
+$\Ker T=\{v:T(v)=0\}=N(A)\subseteq V$; $\Img T=C(A)=\Gen\{T(b_1),..,T(b_n)\}\subseteq W$.
+\begin{bx}\centering$\boldsymbol{\dim V=\dim\Ker T+\dim\Img T}$ \quad ($n=\nu+\rg A$)\end{bx}
+\textbf{Inyectiva} (mono) $\iff\Ker=\{0\}\iff\rg A=n$ (pivote en cada col); imposible si $n>m$.
+\textbf{Sobreyectiva} (epi) $\iff\Img=W\iff\rg A=m$ (pivote en cada fila); imposible si $n<m$.
+\textbf{Biyectiva} (iso) $\iff n=m=\rg A\iff A$ invertible ($T^{-1}\leftrightarrow A^{-1}$). Si $n=m$: iny $\iff$ sobre. \textbf{Endomorfismo} $V\to V$; \textbf{automorfismo} = endo biyectivo. $V\cong W\iff\dim V=\dim W$.\\
+$Ax=b$ compatible $\iff\mathbf{b\in\Img T}$ (cumple sus implícitas); soluciones $v_p+\Ker T$. $x\in\Ker\Rightarrow T(x+v)=T(v)$. \textbf{Rango $r$:} $I_r$ en una esquina + ceros.
+\sub{Matriz en otras bases}
+\begin{bx}$A_{B_1}^{B_2}=M(T,B_1,B_2)$: \textbf{col $j$ = $(T(b_{1j}))_{B_2}$}; \ $(T(v))_{B_2}=A_{B_1}^{B_2}(v)_{B_1}$.\\
+$\boldsymbol{A_{B_1}^{B_2}=B_2^{-1}AB_1}$ \ $\iff\ A=B_2A_{B_1}^{B_2}B_1^{-1}$.\\
+$\boldsymbol{A_{D_1}^{D_2}=\C{B_2}{D_2}\,A_{B_1}^{B_2}\,\C{D_1}{B_1}}$ (partida dcha., llegada izda.).\end{bx}
+Cálculo: $(B_2\,|\,T(b_1)\cdots T(b_n))\xrightarrow{\text{G–J}}(I\,|\,A_{B_1}^{B_2})$. Tamaño y rango no cambian. Endo con misma base: $A_B=B^{-1}AB$.\\
+\textbf{Equivalentes} $B=Q^{-1}AP$ (mismo tamaño y rango). \textbf{Semejantes} $B=P^{-1}AP$ (mismo endo): mismo det, traza, rango, polinomio característico, autovalores; autovectores $v\mapsto P^{-1}v$ (\w no los mismos). \textbf{Congruentes} $B=P^TAP$.
+% ---- continúa en la cara 2 ----
+\tema{c5}{5 · AUTOVALORES Y DIAGONALIZACIÓN}
+\begin{bx}$\mathbf{Av=\lambda v,\ v\neq0}\iff(A-\lambda I)v=0$. $\boldsymbol{E_\lambda=V(\lambda)=N(A-\lambda I)}$ = subespacio propio (SEV). «Vectores que se transforman en una versión escalada de sí mismos» $=E_\lambda$; factor de escala $=\lambda$.\end{bx}
+\textbf{Polinomio característico} $p(\lambda)=|A-\lambda I|$; autovalores = raíces. $2\times2$: $\boldsymbol{\lambda^2-\tr(A)\lambda+|A|}$. $3\times3$: $-\lambda^3+\tr\lambda^2-(\Sigma\text{ menores princ. }2{\times}2)\lambda+|A|$. Factorizar: desarrollar por fila con ceros, sacar $(\lambda-c)$ común, Ruffini con divisores de $|A|$.\\
+$\boldsymbol{\sum\lambda_i=\tr A,\ \prod\lambda_i=|A|}$; $\lambda=0\iff|A|=0$; triangular/diagonal: $\lambda$ = diagonal (sin det); $A^k\!:\lambda^k$, $A^{-1}\!:1/\lambda$, $A{+}cI\!:\lambda{+}c$ (mismos autovectores); $A^T$ mismos $\lambda$; $\rg A=1\Rightarrow\lambda=0$ (mult. $n{-}1$) y $\lambda=\tr A$; filas suman $s\Rightarrow\lambda=s$, $v=(1,..,1)$; $kv$ ($k\neq0$) también autovector.\\
+$2\times2$ reales $\iff\boldsymbol{\tr^2-4|A|\ge0}$; complejas $\Rightarrow$ no diagonalizable en $\R$.\\
+$\mathbf{m_a(\lambda)}$ = multiplicidad como raíz; $\mathbf{m_g(\lambda)=\dim E_\lambda=n-\rg(A-\lambda I)}$; $\boldsymbol{1\le m_g\le m_a}$ ($m_a=1\Rightarrow m_g=1$).
+\sub{Diagonalización}
+\begin{bx}\textbf{Diagonalizable} $\iff\exists P$: $\boldsymbol{P^{-1}AP=D}\iff n$ autovectores LI $\iff$ $\lambda$ reales y $\boldsymbol{m_g=m_a\ \forall\lambda}$.\\
+$P=(v_1|\cdots|v_n)$ autovectores en columnas; $D=\diag(\lambda_1..\lambda_n)$ \textbf{mismo orden}; $A=PDP^{-1}$; $A^k=PD^kP^{-1}$. Comprobar $AP=PD$.\end{bx}
+$n$ autovalores distintos $\Rightarrow$ diagonalizable (no necesario). Autovectores de $\lambda$ distintos son LI. Solo mirar los $\lambda$ repetidos. Único $\lambda$ con $m_a=n$: diag. $\iff A=\lambda I$. \w $P$, $D$ no únicas; diag. $\not\Rightarrow$ invertible ni columnas LI; semejante a diag. $\Rightarrow$ diag.; semejantes: mismo det (singular $\Leftrightarrow$ singular), \emph{no} mismos autovectores.\\
+\textbf{Simétrica:} $\lambda$ reales, \textbf{siempre} diagonalizable, autovectores de $\lambda$ distintos \textbf{ortogonales}; $\mathbf{Q^TAQ=D}$, $A=QDQ^T$, $Q$ = autovectores ortonormales (G–S en $E_\lambda$ de dim $>1$, normalizar). $E_\lambda$ que falta = complemento ortogonal de los demás.\\
+No diag. $2\times2$ con $\lambda$ único: $\sm{\lambda&1\\0&\lambda}$ ($m_a=2$, $m_g=1$, $E_\lambda=\Gen\{(1,0)\}$).
+
+\tema{c6}{6 · JUEGOS Y MARKOV (cap. 9 libro)}
+\textbf{Vector de probabilidad:} fila, componentes $\ge0$, suma 1. \textbf{Juego suma cero}, pagos $A_{m\times n}$ (R filas, C columnas).
+\textbf{Punto de silla:} $a_{ij}$ mínimo de su fila y máximo de su columna $\Rightarrow$ estrictamente determinado, $v=a_{ij}$, puras. \textbf{Dominancia:} quitar filas $\le$ otra fila y columnas $\ge$ otra.
+\textbf{Mixta:} $E=pAq$. $2\times2$ sin silla, $\Delta=a_{11}+a_{22}-a_{12}-a_{21}$:
+$p_0=\big(\tfrac{a_{22}-a_{21}}{\Delta},\tfrac{a_{11}-a_{12}}{\Delta}\big)$, $q_0=\big(\tfrac{a_{22}-a_{12}}{\Delta},\tfrac{a_{11}-a_{21}}{\Delta}\big)^T$, $v=\tfrac{a_{11}a_{22}-a_{12}a_{21}}{\Delta}$. Sumar $k$ a $A\Rightarrow v+k$.\\
+\textbf{Markov:} $T=(p_{ij})$ prob. de $i$ a $j$, filas suman 1; $\mathbf{p_n=p_0T^n}$. \textbf{Regular} (alguna $T^k>0$): único $t$ con $\mathbf{tT=t,\ \sum t_i=1}$; $T^n\to$ filas $=t$.
+\textbf{Absorbente} ($p_{ii}=1$): quitar filas absorbentes; columnas $S$ (absorb.) y $R$ (transit.); $\mathbf{Q=(I-R)^{-1}}$: $q_{ij}$ = visitas esperadas a $j$ desde $i$ (suma fila = pasos hasta absorción); $\mathbf{QS}$ = prob. de acabar en cada absorbente.
+
+\tema{cr}{$\bigstar$ RECETARIO: SI ME PIDEN… $\to$ HAGO}
+{\itshape Pasos en orden; fórmulas en el formulario. Justifica cada paso.}
+\def\tc{c1}\sub{T1 Sistemas}
+\rr\q{Resolver (Gauss)}$(A|b)\to$ ceros bajo pivotes (anotar op.) $\to$ escalonada $\to$ ¿$(0..0|c{\neq}0)$? SI $\to$ $r$ vs $n$ $\to$ libres $=t,s\in\R$ $\to$ sustitución atrás $\to$ comprobar.
+\rr\q{Gauss–Jordan}escalonada $\to$ pivotes a 1 $\to$ ceros encima (de abajo arriba) $\to$ leer $x_i$.
+\rr\q{Discutir con parámetro}$(A|b)\to$ pivote sin parámetro arriba $\to$ escalonar sin dividir por parámetro $\to$ factorizar pivotes $\to$ valores críticos $\to$ general: $r=n$ SCD $\to$ cada crítico: sustituir, re-escalonar $\to$ $(0..0|{\neq}0)$ SI / $0=0$ y $r<n$ SCI $\to$ tabla. (Infinitas imposibles si anular pivote y término exige valores distintos.)
+\rr\q{Condiciones sobre $b$}$(A|b_1..b_m)\to$ escalonar $\to$ filas nulas de $A\Rightarrow$ «expr$(b)=0$»; sin filas nulas: compatible $\forall b$.
+\rr\q{Construir escalonada ampliada ($m$ ec., $n$ inc.)}tamaño $m\times(n{+}1)\to$ SCD: $n$ pivotes + filas nulas ($m\ge n$) $\to$ SCI: $<n$ pivotes sin contradicción $\to$ SI: fila $(0..0|1)$ $\to$ explicar $r$ vs $n$.
+\rr\q{¿Escalonada/reducida? ¿podría ser ampliada/coef.?}filas nulas abajo, escalera, pivote 1, ceros encima (reducida) $\to$ ampliada: última col $=b$, $(0..0|{\neq}0)\Rightarrow$ SI $\to$ coeficientes $n{\times}n$ con fila nula: según $b$ SI o SCI $\to$ cuadrar ecuaciones/incógnitas.
+\rr\q{Escalonada de $A_{n\times n}$ con $k$ filas nulas}$\rg=n{-}k\to|U|=0\Rightarrow|A|=0\to$ no invertible, filas/cols LD $\to Ax=b$: SI o SCI, nunca única. Sin filas nulas: $\rg=n$, $|A|\neq0$, invertible, LI, SCD $\forall b$.
+\rr\q{Homogéneo $A\in\R^{m\times n}$, rango $r$}$m$ ec., $n$ inc. $\to$ solución $=N(A)$ SEV de $\R^n$ $\to\dim=n-r\to$ ejemplo con $k=r$ ceros exactos: $I_r$ en las $r$ primeras cols, resto 0, filas extra = sumas de otras $\to x_1..x_r=0$, libres $=1$ $\to$ resolver y mostrar.
+\def\tc{c2}\sub{T2 Matrices y determinantes}
+\rr\q{Operar}tamaños $\to$ fila$\cdot$columna $\to(AB)^T=B^TA^T$.
+\rr\q{Matrices que conmutan con $A$}$X=\sm{a&b\\c&d}\to AX,XA\to$ igualar $\to$ sistema homogéneo $\to X$ general.
+\rr\q{Inversa}$(A|I)\to$ G–J $\to(I|A^{-1})\to$ comprobar $AA^{-1}=I$ ($2{\times}2$: fórmula).
+\rr\q{Inversa de elemental sin cálculos}comparar con $I\to$ qué operación $\to$ la contraria $\to$ aplicarla a $I$.
+\rr\q{Qué transformaciones representa $A$ / $A^{-1}$}leer entradas $\neq I\to$ listar ops $\to A^{-1}$: ops contrarias en orden inverso sobre $I$.
+\rr\q{$E$ con $EB=A$ ($E_0E_1B=A$)}comparar filas de $B$ y $A$ $\to$ ¿intercambio? ¿fila$+k\cdot$otra? $\to E_1$ actúa primero $\to E$ = op. sobre $I\to$ comprobar.
+\rr\q{Producto de elementales / $A=EFGR$}reducir anotando $E_1..E_k\to A=E_1^{-1}\cdots E_k^{-1}(I\text{ o }R)\to A^{-1}=E_k\cdots E_1$.
+\rr\q{LU}Gauss sin intercambios, solo $F_i\to F_i-l_{ij}F_j$ ($j<i$: solo filas de arriba; nunca una de abajo) $\to U\to L=I+l_{ij}\to LU=A$. Pivote 0 (parámetro) $\Rightarrow$ no hay LU (sería $PA=LU$).
+\rr\q{$Ax=b$ con LU}$Ly=b$ (delante) $\to Ux=y$ (atrás).
+\rr\q{Dada $A=LU$ sin multiplicar}tamaño $\to\rg$ = pivotes de $U\to F(A)$: filas no nulas de $U\to N(A)$: $Ux=0\to|A|=|L||U|\to$ clasificar $Ax=b$.
+\rr\q{Determinante}ceros con $F_i+kF_j\to$ desarrollar por la línea con más ceros $\to$ o triangular (intercambios/factores) $\to$ literal: restar líneas, sacar factor.
+\rr\q{$|\cdot|=0$ sin desarrollar}sumar líneas $\to$ dos iguales/proporcionales o nula.
+\rr\q{Parámetro: no invertible / simétrica}pivote nulo o $|A|=0$ / $a_{ij}=a_{ji}\to$ resolver.
+\rr\q{$Ax=\lambda x$}$(A-\lambda I)x=0\to$ homogéneo.
+\rr\q{Demostrar ($A^2$ simétrica, $(AB)^2\ne A^2B^2$)}$(A^2)^T=(A^T)^2$ / $ABAB$ y no conmutatividad.
+\def\tc{c3}\sub{T3 Espacios vectoriales}
+\rr\q{¿$H$ es SEV?}¿$0\in H$? (no: NO) $\to$ homogéneo o $\Gen$: SÍ $\to$ general: $\alpha u+\beta v$ cumple? $\to$ no lineal: contraejemplo $u,v\in H$, $u+v\notin H$ $\to$ «$0\in H$ no basta».
+\rr\q{Dim/base de $H$ por ecuaciones}coeficientes $\to\rg r\to\dim=n-r\to$ resolver $\to$ base. Parámetros: $\dim=n-\rg$ (rg 1 $\iff$ filas proporcionales). «$=a$»: SEV $\iff a=0$.
+\rr\q{¿$v$ C.L.? coeficientes / valor de $k$}$(v_1..v_k|v)\to$ compatible: sí (solución = coef.) / SI: no $\to$ parámetro: condición de compatibilidad.
+\rr\q{¿LI/LD? (sin det)}columnas $\to$ Gauss $\to$ pivotes = nº vectores: LI $\to$ parámetro LD: pivote nulo.
+\rr\q{Relación de dependencia}$(v_1..v_k)c=0\to$ libre $=1\to\sum c_iv_i=0$.
+\rr\q{¿Base de $V$?}nº vectores $=\dim V$? $\to$ LI (Gauss) $\Rightarrow$ base.
+\rr\q{Coordenadas de $u$ en $B$}$(b_1..b_n|u)\to$ G–J $\to(I|(u)_B)\to$ comprobar.
+\rr\q{Base/dim de $\Gen$ ($L(S)$ con parámetro)}columnas $\to$ Gauss $\to$ cols pivote originales, $\dim=\rg\to$ casos del parámetro.
+\rr\q{Implícitas de $\Gen$}$(v_1..v_k|x)\to$ escalonar $\to$ filas izq. nula $\Rightarrow$ ecuaciones ($n-\dim$).
+\rr\q{SEV de polinomios ($p(1)=p'(1)=0$…)}$p=\sum a_ix^i\to$ imponer $\to$ sistema en $a_i\to$ base de polinomios, $\dim$ = parámetros $\to$ LI: coeficientes de cada potencia $=0$.
+\rr\q{Cambio $B_1\to B_2$}$(B_2|B_1)\to$ G–J $\to\C{B_1}{B_2}$; inversa para volver; compuesta $\C{B}{C}\C{A}{B}$; relaciones dadas: coeficientes en columnas.
+\rr\q{Vector en otra base}$(v)_{B_2}=\C{B_1}{B_2}(v)_{B_1}$; a canónica $B(v)_B$.
+\rr\q{¿$u\in N(A)$? ¿$u\in C(A)$?}$Au=0$? $\to(A|u)$ compatible? $\to$ ambos/uno/ninguno.
+\rr\q{Base/dim de $F,C,N$}Gauss $\to F$: filas no nulas; $C$: cols pivote de $A$; $N$: resolver $\to\rg+\nu=n$.
+\rr\q{Dim de Col de la ampliada con parámetro (1,2,3,4)}escalonar $(A|b)$ entera $\to$ casos $\to\dim$ = pivotes ($\le m$) $\to$ base: cols originales pivote $\to$ dims imposibles y por qué.
+\rr\q{$u\in\Col C$ y coordenadas}base de $\Col C\to(\text{base}|u)\to$ compatible $\Rightarrow$ coordenadas; si $\Col=\R^n$, la canónica sirve.
+\def\tc{c4}\sub{T4 Transformaciones lineales}
+\rr\q{¿Lineal?}$T(0)=0$? (no: NO) $\to$ combinaciones lineales sin constantes $\Rightarrow T(v)=Av$, SÍ $\to$ si no: contraejemplo.
+\rr\q{Matriz canónica}$T(e_j)$ en columnas $\to$ datos de otros vectores: $e_j$ como C.L. $\to$ linealidad (o $A=YX^{-1}$) $\to T(v)=Av$.
+\rr\q{Núcleo}$Ax=0\to$ Gauss $\to$ paramétricas $\to$ base, $\nu$.
+\rr\q{Imagen}columnas $\to$ Gauss $\to$ cols pivote originales, $\dim=\rg\to$ implícitas: $(\text{base}|y)$.
+\rr\q{Iny/sobre/biy}$\rg A\to$ iny $\rg=n$; sobre $\rg=m$; biy ambas $\to n=\nu+\rg$. Ampliada $m\times(n{+}1)$ como TL: $\R^{n+1}\to\R^m$.
+\rr\q{Construir iny/sobre/biy (sin det)}$m\times n$ (filas = llegada) $\to$ iny: $n$ pivotes ($I_n$ + filas 0) $\to$ sobre: $m$ pivotes $(I_m|\ast)\to$ biy (no $I$): triangular con diagonal $\ne0\to\nu=n-\rg$.
+\rr\q{Clasificar $Ax=b$ conociendo $\Img$}$\dim\Img=n-$nº ec. $=\rg A\to$ ¿$b$ cumple? no: SI $\to$ sí: $\rg=n$? SCD : SCI.
+\rr\q{Matriz en $B_1,B_2$}$T(b_j)\to(B_2|T(b_1)..T(b_n))\to$ G–J (o $B_2^{-1}AB_1$) $\to$ comprobar una columna.
+\rr\q{Cambiar bases de una matriz}(cambio llegada vieja$\to$nueva)$\cdot A\cdot$(cambio partida nueva$\to$vieja).
+\rr\q{TL en $M_{2\times2}$, $P_n$}coordenadas canónicas $\to$ matriz $\to$ como $\R^n$ $\to$ devolver como matrices/polinomios.
+\def\tc{c5}\sub{T5 Autovalores}
+\rr\q{Autovalores y $m_a$}triangular: diagonal $\to$ si no $|A-\lambda I|\to$ factorizar $\to$ comprobar $\sum\lambda=\tr$.
+\rr\q{Base de $E_\lambda$}$(A-\lambda I)v=0\to$ Gauss $\to$ libres $\to$ base $\to m_g=n-\rg\to Av=\lambda v$.
+\rr\q{¿Diagonalizable?}reales? $\to$ simples OK $\to$ repetidos: $m_g$ vs $m_a\to$ iguales: SÍ ($P,D$) / no: NO.
+\rr\q{Diagonalizar / $A^k$}$P$ autovectores, $D$ mismo orden $\to P^{-1}$ (G–J) $\to A^k=PD^kP^{-1}$.
+\rr\q{Ortogonalmente (simétrica)}$\lambda\to E_\lambda\to$ G–S si dim $>1\to$ normalizar $\to Q\to Q^TAQ=D$.
+\rr\q{Construir $A$ con $\lambda$, $E_\lambda$ dados}$P,D\to A=PDP^{-1}\to$ comprobar.
+\rr\q{$2\times2$ no diag. con $\lambda$ único}$\sm{\lambda&1\\0&\lambda}\to$ triangular: $m_a=2\to A-\lambda I=\sm{0&1\\0&0}$, rg 1, $m_g=1$, base $\{(1,0)\}\to m_g\ne m_a$.
+\rr\q{Triangular $3\times3$}$\lambda$ = diagonal $\to E$ del simple $\to\rg(A-\lambda I)$ del doble $\to m_g$ vs 2.
+\rr\q{¿$v$ autovector?}$Av\to$ ¿$=\lambda v$? $\to\lambda$.
+\rr\q{$a,b$ con autovector dado}$Av=\lambda_1v\to a,b\to\lambda_2=\tr A-\lambda_1$.
+\rr\q{$\lambda$ reales con parámetro}$\tr^2-4|A|\ge0\to$ desigualdad.
+\rr\q{$\lambda$ sin cálculos}LD: $\lambda=0$; rg 1: $\lambda=\tr$; filas suman $s$: $\lambda=s$.
+\rr\q{Leer $A=PDP^{-1}$}$\lambda$ = diag $D\to E_\lambda$ = cols de $P$.
+\rr\q{Dado $\lambda_1$ y su base}es base de $N(A-\lambda_1I)\to\lambda_2+\lambda_3=\tr-\lambda_1$, $\lambda_2\lambda_3=|A|/\lambda_1$.
+\rr\q{«Vectores que se escalan»}matriz canónica $\to\lambda\to E_\lambda$: SEV, factor $\lambda$.
+\def\tc{c6}\sub{Cap. 9}
+\rr\q{Juego}¿punto de silla? $\to$ dominancia $\to2\times2$: $p_0,q_0,v\to E=pAq$.
+\rr\q{Markov}$p_n=p_0T^n\to$ regular: $tT=t$, $\sum t=1\to$ absorbente: $R,S\to Q=(I-R)^{-1}\to QS$.
+\end{multicols*}
+\end{document}

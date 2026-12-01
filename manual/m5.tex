@@ -1,0 +1,159 @@
+%==================================================================== TEMA 5
+\tema{Transformaciones (aplicaciones) lineales}\label{t5}
+
+\subsection{Definición y cómo comprobar si es lineal}\label{tl}
+\begin{defi}
+$T:V\to W$ ($V$ = espacio de \textbf{partida} o dominio, $W$ = espacio de \textbf{llegada}) es \textbf{lineal} si, para todo $u,v\in V$ y $\alpha\in\R$:
+\[
+\boxed{T(u+v)=T(u)+T(v)\qquad\text{y}\qquad T(\alpha u)=\alpha\,T(u)}
+\]
+(equivale a $T(\alpha u+\beta v)=\alpha T(u)+\beta T(v)$). También se llama aplicación lineal u homomorfismo.
+\end{defi}
+\begin{form}[: consecuencias]
+$T(0_V)=0_W$; \ $T(-v)=-T(v)$; \ $T(\alpha_1v_1+\dots+\alpha_kv_k)=\alpha_1T(v_1)+\dots+\alpha_kT(v_k)$; \ la imagen de un SEV es un SEV. \textbf{Una TL queda totalmente determinada por las imágenes de una base}.
+\end{form}
+\begin{proc}[: ¿es lineal?]
+\begin{enumerate}
+\item Calcula $T(0)$. Si no da $0$, \textbf{no es lineal} (pasa con términos constantes, como $x+1$ o $x_2-1$).
+\item Mira la fórmula: si cada componente es una combinación lineal de las variables (sin constantes, sin productos $xy$, sin potencias, sin $\cos$, $e^x$, $|x|$\dots), entonces $T(x)=Ax$ y \textbf{es lineal}. Justifícalo escribiendo $A$, o comprobando las dos propiedades con vectores genéricos $u=(x_1,\dots)$, $v=(y_1,\dots)$.
+\item Si hay algo no lineal: \textbf{contraejemplo} numérico con $u,v$ concretos en los que $T(u+v)\ne T(u)+T(v)$, o con un $\alpha$ en el que $T(\alpha u)\ne\alpha T(u)$.
+\end{enumerate}
+\end{proc}
+\begin{ojo}
+$f(x)=ax+b$ solo es lineal si $b=0$. Que $T(0)=0$ no basta para que sea lineal: es necesario, pero no suficiente.
+\end{ojo}
+
+\subsection{Matriz asociada (en las bases canónicas)}\label{matcan}
+\begin{defi}
+Si $T:\R^n\to\R^m$ es lineal, existe una única matriz $A$ ($m\times n$) con $T(x)=Ax$:
+\[
+\boxed{A=\big(\,T(e_1)\ \big|\ T(e_2)\ \big|\ \cdots\ \big|\ T(e_n)\,\big)}\qquad\text{(columna } j\text{ = imagen del } j\text{-ésimo vector canónico).}
+\]
+Si $T$ viene dada por una fórmula, la fila $i$ de $A$ son los coeficientes de la componente $i$. Se escribe $A$, $M(f)$, $A_T$ o $M(f,B_c,B'_c)$.
+\end{defi}
+\begin{form}
+$n$ = nº de columnas = $\dim$ del espacio de \textbf{partida}; \quad $m$ = nº de filas = $\dim$ del espacio de \textbf{llegada}. Una matriz $m\times n$ define $T:\R^n\to\R^m$. Imagen de un vector: $T(v)=Av$.
+\end{form}
+\begin{proc}[: matriz cuando te dan imágenes de vectores NO canónicos $u_1,\dots,u_n$ (que forman base)]
+\textbf{Método 1 (linealidad):} escribe cada $e_j$ como C.L. de los $u_i$ (resuelve un sistema o hazlo a ojo) y aplica $T$: $T(e_j)=\sum c_iT(u_i)$. Pon los $T(e_j)$ en columnas.\\
+\textbf{Método 2 (despejar):} escribe cada $u_i$ en función de los $e_j$, aplica $T$ y despeja los $T(e_j)$ como en un sistema.\\
+\textbf{Método 3 (matrices):} $X=(u_1\cdots u_n)$, $Y=(T(u_1)\cdots T(u_n))$; entonces $AX=Y\Rightarrow\boxed{A=YX^{-1}}$.\\
+Comprueba siempre que $A\,u_i=T(u_i)$.
+\end{proc}
+\begin{ojo}
+Si los vectores dados no forman base, solo determinan $T$ en su generado, y sus imágenes tienen que respetar las relaciones de dependencia entre ellos.
+\end{ojo}
+
+\subsection{Núcleo e imagen}\label{kerim}
+\begin{defi}
+\textbf{Núcleo:} $\Ker T=\operatorname{nu}(T)=\{v\in V:\ T(v)=0\}=N(A)\subseteq V$ (vectores que se transforman en el nulo).\\
+\textbf{Imagen:} $\Img T=\{T(v):v\in V\}=\Col A=\Gen\{T(b_1),\dots,T(b_n)\}\subseteq W$, con $\{b_i\}$ cualquier base de $V$.\\
+Los dos son subespacios vectoriales.
+\end{defi}
+\begin{form}
+\[
+\boxed{\dim V=\dim\Ker T+\dim\Img T}\qquad(n=\nu+\rg A),\qquad \dim\Img T=\rg A .
+\]
+\end{form}
+\begin{proc}[: núcleo (base, dimensión, ecuaciones)]
+\begin{enumerate}
+\item Resuelve $Ax=0$ por Gauss.
+\item \textbf{Cartesianas (implícitas):} las ecuaciones independientes que quedan en la escalonada (hay $\rg A$ de ellas).
+\item \textbf{Paramétricas:} la solución con las libres como parámetros.
+\item \textbf{Base:} el vector de cada parámetro. $\dim\Ker=n-\rg A$. Si $\rg A=n$: $\Ker=\{0\}$, base $\emptyset$, $\dim 0$.
+\end{enumerate}
+\end{proc}
+\begin{proc}[: imagen (base, dimensión, ecuaciones)]
+\begin{enumerate}
+\item Las columnas de $A$ generan $\Img T$. Escalona $A$: las columnas \textbf{originales} con pivote forman una \textbf{base}; $\dim\Img=\rg A$.
+\item \textbf{Paramétricas:} $y=\alpha c_1+\beta c_2+\dots$ con los vectores de la base.
+\item \textbf{Cartesianas:} $(c_1\cdots c_r\,|\,y_1,\dots,y_m)$ $\to$ escalona $\to$ las filas con la izquierda nula dan las ecuaciones. Hay $m-\rg A$. También se pueden eliminar los parámetros a mano.
+\item Si $\rg A=m$: $\Img T=W$ (por ejemplo $\R^m$) y sirve la base canónica.
+\end{enumerate}
+\end{proc}
+
+\subsection{Clasificación: inyectiva, sobreyectiva, biyectiva}\label{clasiftl}
+\begin{form}
+Para $T:\R^n\to\R^m$ con matriz $A$ ($m\times n$):\\[2pt]
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}p{0.2\linewidth}p{0.42\linewidth}p{0.32\linewidth}@{}}
+\textbf{Inyectiva} (monomorfismo) & $\Ker T=\{0\}\iff\nu=0\iff\rg A=n$ (pivote en cada \textbf{columna}) & imposible si $n>m$\\
+\textbf{Sobreyectiva} (epimorfismo) & $\Img T=W\iff\rg A=m$ (pivote en cada \textbf{fila}) & imposible si $n<m$\\
+\textbf{Biyectiva} (isomorfismo) & inyectiva y sobreyectiva $\iff n=m=\rg A\iff|A|\ne0$ & $T^{-1}$ tiene matriz $A^{-1}$
+\end{tabular}\\[3pt]
+\textbf{Endomorfismo}: TL de $V$ en sí mismo ($n=m$). \textbf{Automorfismo}: endomorfismo biyectivo. Si $n=m$: inyectiva $\iff$ sobreyectiva $\iff$ biyectiva. Dos espacios son \textbf{isomorfos} $\iff$ tienen la misma dimensión.
+\end{form}
+\begin{proc}[: clasificar una TL]
+Calcula $\rg A$ (Gauss, o $|A|$ si es cuadrada) $\to$ compáralo con $n$ (inyectiva) y con $m$ (sobreyectiva) $\to$ justifica con el teorema de dimensiones $n=\nu+\rg$ $\to$ ponle nombre (mono/epi/iso/endo/automorfismo).
+\end{proc}
+
+\subsection{Preimágenes y el sistema $Ax=b$ visto con la imagen}\label{preimagen}
+\begin{proc}[: «obtener un vector que se transforme en $w$»]
+Resuelve $Av=w$ (Gauss; o Cramer si $A$ es cuadrada con $|A|\ne0$). Si es SI, ningún vector va a $w$ ($w\notin\Img T$). Si es SCI, todas las soluciones son $v_p+\Ker T$.
+\end{proc}
+\begin{proc}[: clasificar $Ax=b$ conociendo la imagen (sin calcular $A$)]
+\begin{enumerate}
+\item $\rg A=\dim\Img T=m-\text{nº de ecuaciones implícitas de }\Img T$.
+\item ¿Cumple $b$ las ecuaciones de $\Img T$? Si no, \textbf{SI}.
+\item Si sí, es compatible: SCD si $\rg A=n$; SCI si $\rg A<n$ (con $n-\rg A$ parámetros).
+\end{enumerate}
+\end{proc}
+
+\subsection{Construir una TL con una propiedad}\label{construirtl}
+\begin{proc}
+La matriz es $m\times n$ (filas = dimensión de llegada, columnas = dimensión de partida). Elige una escalonada con el nº de pivotes adecuado:
+\begin{itemize}
+\item \textbf{Inyectiva} ($n\le m$): $n$ pivotes, por ejemplo $I_n$ arriba y filas de ceros abajo.
+\item \textbf{Sobreyectiva} ($n\ge m$): $m$ pivotes, por ejemplo $(I_m\,|\,\text{columnas cualesquiera})$.
+\item \textbf{Sobreyectiva y no inyectiva}: $m$ pivotes con $n>m$.
+\item \textbf{Biyectiva (no la identidad)}: cuadrada triangular con la diagonal sin ceros.
+\item Justifica \textbf{sin determinantes}: cuenta los pivotes $\Rightarrow\rg A$, y $\nu=n-\rg A$.
+\end{itemize}
+Si no es posible (por ejemplo, inyectiva de $\R^4$ en $\R^3$), explícalo con $\rg A\le\min(m,n)$.
+\end{proc}
+
+\subsection{Matriz de una TL en otras bases y cambio de base}\label{tlbases}
+\begin{defi}
+Sean $B_1=\{b_1,\dots,b_n\}$ una base de $V$ y $B_2$ una base de $W$. La matriz de $T$ en esas bases, $A_{B_1}^{B_2}=M(T,B_1,B_2)$, cumple
+\[
+\big(T(v)\big)_{B_2}=A_{B_1}^{B_2}\,(v)_{B_1},\qquad\boxed{\text{columna } j=\text{coordenadas en } B_2 \text{ de } T(b_j)}.
+\]
+\end{defi}
+\begin{form}
+Con $A$ la matriz canónica y $B_1,B_2$ las bases como matrices de columnas:
+\[
+\boxed{A_{B_1}^{B_2}=B_2^{-1}\,A\,B_1}\qquad\Longleftrightarrow\qquad A=B_2\,A_{B_1}^{B_2}\,B_1^{-1}.
+\]
+General (de las bases $B_1,B_2$ a las bases $D_1,D_2$): $\quad A_{D_1}^{D_2}=\C{B_2}{D_2}\cdot A_{B_1}^{B_2}\cdot\C{D_1}{B_1}$.\\
+El cambio en la base de \textbf{partida} multiplica por la \textbf{derecha} (convierte primero la entrada); el de \textbf{llegada}, por la \textbf{izquierda} (convierte al final la salida). Endomorfismo con la misma base $B$ en los dos lados: $A_B=B^{-1}AB$.
+\end{form}
+\begin{proc}[: calcular $A_{B_1}^{B_2}$]
+\begin{enumerate}
+\item Calcula $T(b_1),\dots,T(b_n)$ (con $A$ o con la fórmula).
+\item Exprésalos en $B_2$: $(B_2\,|\,T(b_1)\cdots T(b_n))\xrightarrow{\text{G–J}}(I\,|\,A_{B_1}^{B_2})$.
+\item Comprueba una columna.
+\end{enumerate}
+\textbf{Bases abstractas} (por ejemplo, $f(e_2)=-e'_1+e'_2-e'_4$ con $B=\{e_i\}$, $B'=\{e'_j\}$): los coeficientes de $f(e_j)$ en $B'$ forman la columna $j$. «$e_1\in\Ker f$» significa que la columna 1 es nula. Los vectores de núcleo e imagen se dan en coordenadas, y al final se traducen: $(1,0,0)_B=e_1$.
+\end{proc}
+\begin{form}[: núcleo e imagen trabajando en otras bases]
+El rango y las dimensiones no dependen de las bases. Un vector del núcleo calculado con $A_{B_1}^{B_2}$ sale en coordenadas de $B_1$; uno de la imagen, en coordenadas de $B_2$. Para pasarlos a canónica se multiplica por $B_1$ o por $B_2$.
+\end{form}
+
+\subsection{Matrices equivalentes, semejantes y congruentes}\label{semejantes}
+\begin{defi}
+\begin{itemize}
+\item \textbf{Equivalentes:} $B=Q^{-1}AP$ con $P,Q$ invertibles. Son la misma TL $V\to W$ vista en distintas bases de $V$ y de $W$. Dos matrices del mismo tamaño son equivalentes $\iff$ tienen el mismo rango.
+\item \textbf{Semejantes:} $B=P^{-1}AP$. Son el mismo \textbf{endomorfismo} con la misma base en partida y llegada. Tienen el mismo determinante, traza, rango, polinomio característico y autovalores. Los autovectores \textbf{no} son los mismos: si $Av=\lambda v$, entonces $B(P^{-1}v)=\lambda(P^{-1}v)$.
+\item \textbf{Congruentes:} $B=P^TAP$ (formas bilineales y cuadráticas).
+\end{itemize}
+\end{defi}
+
+\subsection{TL entre espacios de polinomios o de matrices}\label{tlpol}
+\begin{proc}
+\begin{enumerate}
+\item Pasa cada elemento a sus coordenadas en la base canónica (\S\ref{polmat}).
+\item Calcula la imagen de cada vector de la base canónica de partida y escríbela en coordenadas de la base de llegada: esas son las columnas de la matriz.
+\item Trabaja con la matriz como en $\R^n$ (núcleo, imagen, rango, clasificación).
+\item Devuelve el resultado como polinomios o matrices.
+\end{enumerate}
+\end{proc}

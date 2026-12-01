@@ -1,0 +1,97 @@
+%==================================================================== TEMA 3
+\tema{Determinantes}\label{t3}
+
+\subsection{Qué es y fórmulas de cálculo directo}\label{det}
+\begin{defi}
+El \textbf{determinante} $|A|=\det A$ es un número asociado a cada matriz \textbf{cuadrada}. Es distinto de 0 exactamente cuando $A$ es invertible (sus filas son LI).
+\end{defi}
+\begin{form}[: orden 1, 2 y 3]
+\[
+|a|=a,\qquad
+\begin{vmatrix}a&b\\c&d\end{vmatrix}=ad-bc,
+\]
+\[
+\textbf{Sarrus (solo }3\times3\textbf{):}\quad
+\begin{vmatrix}a_{11}&a_{12}&a_{13}\\a_{21}&a_{22}&a_{23}\\a_{31}&a_{32}&a_{33}\end{vmatrix}
+= a_{11}a_{22}a_{33}+a_{12}a_{23}a_{31}+a_{13}a_{21}a_{32}-a_{13}a_{22}a_{31}-a_{11}a_{23}a_{32}-a_{12}a_{21}a_{33}.
+\]
+Las tres diagonales «hacia abajo-derecha» suman y las tres «hacia abajo-izquierda» restan.
+\end{form}
+\begin{ojo}
+El documento «Qué hay que saber» pide calcularlo \textbf{sin Sarrus} (por cofactores o por propiedades). Usa Sarrus solo para comprobar, o cuando no lo prohíban. No sirve para $4\times4$.
+\end{ojo}
+
+\subsection{Menores, cofactores y desarrollo de Laplace}\label{cofactores}
+\begin{defi}
+\begin{itemize}
+\item \textbf{Menor} $M_{ij}$: determinante de la matriz que queda al quitar la fila $i$ y la columna $j$.
+\item \textbf{Cofactor (adjunto)} $C_{ij}=(-1)^{i+j}M_{ij}$. Tabla de signos:
+$\sm{+&-&+&\cdots\\-&+&-&\\+&-&+&\\\vdots&&&\ddots}$
+\item \textbf{Menor de orden $k$}: determinante de una submatriz $k\times k$ (eligiendo $k$ filas y $k$ columnas). \textbf{Menores principales}: los que usan las mismas filas que columnas.
+\end{itemize}
+\end{defi}
+\begin{form}[: desarrollo por una fila o una columna]
+\[
+|A|=\sum_{j=1}^n a_{ij}C_{ij}\ \ (\text{fila } i)\qquad=\qquad\sum_{i=1}^n a_{ij}C_{ij}\ \ (\text{columna } j).
+\]
+Cada elemento de la fila (o columna) elegida se multiplica por su signo y por su menor, y se suma todo.
+\end{form}
+\begin{proc}
+\begin{enumerate}
+\item Elige la fila o columna con \textbf{más ceros} (los términos con $a_{ij}=0$ desaparecen).
+\item Si no hay ceros, créalos antes con $F_i\to F_i+kF_j$ (no cambia el determinante).
+\item Desarrolla: $a_{ij}\cdot(\pm)\cdot M_{ij}$ para cada elemento no nulo.
+\item Repite en los menores hasta llegar a $2\times2$.
+\end{enumerate}
+\end{proc}
+
+\subsection{Propiedades}\label{propdet}
+\begin{form}
+\begin{enumerate}
+\item $|A^T|=|A|$: todo lo que se dice de filas vale para columnas.
+\item Intercambiar dos filas \textbf{cambia el signo}.
+\item Multiplicar una fila por $k$ \textbf{multiplica} el determinante por $k$. Un factor común de una fila puede salir fuera.
+\item $F_i\to F_i+kF_j$ \textbf{no cambia} el determinante (la propiedad más útil).
+\item Si hay una fila de ceros, dos filas iguales o dos filas proporcionales, el determinante es $0$.
+\item Si una fila es combinación lineal de otras, el determinante es $0$.
+\item Triangular o diagonal: $|A|$ = \textbf{producto de la diagonal}.
+\item Es lineal en cada fila: si una fila es suma $u+v$, el determinante se separa en dos (uno con $u$ y otro con $v$).
+\item $|AB|=|A|\,|B|$; \ $|A^k|=|A|^k$; \ $|A^{-1}|=\dfrac1{|A|}$; \ $|kA|=k^n|A|$ ($n$ = orden); \ $|PAP^{-1}|=|A|$.
+\item ¡Ojo!: $|A+B|\ne|A|+|B|$ en general.
+\item $|I|=1$; \ elementales: $|P_{ij}|=-1$, $|E_i(k)|=k$, $|E_{ij}(k)|=1$.
+\end{enumerate}
+\end{form}
+
+\subsection{Cálculo por triangulación (Gauss)}\label{dettri}
+\begin{proc}
+\begin{enumerate}
+\item Escalona $A$ hasta una triangular $U$ y anota: el nº de intercambios $s$ y los factores $k$ de cada escalado $F_i\to kF_i$.
+\item $|A|=(-1)^{s}\cdot\dfrac{\text{producto de la diagonal de }U}{\text{producto de los }k\text{ usados}}$.
+\item Si solo has usado $F_i\to F_i+cF_j$, entonces $|A|=|U|$ directamente.
+\item Si $U$ tiene una fila nula, $|A|=0$.
+\end{enumerate}
+\end{proc}
+\begin{proc}[: determinantes con letras (tipo Vandermonde, «sin desarrollar, probar que vale 0»)]
+Resta filas o columnas para crear ceros $\to$ saca factores comunes como $(a-b)$ $\to$ desarrolla lo que quede. Para probar que vale 0, suma columnas (o filas) hasta obtener dos iguales o proporcionales, o una nula.
+\end{proc}
+
+\subsection{Matriz adjunta y matriz inversa}\label{adjunta}
+\begin{form}
+$\Adj(A)=(C_{ij})$ es la matriz de cofactores.
+\[
+A^{-1}=\frac{1}{|A|}\,\Adj(A)^T\qquad\text{(equivalente: }\tfrac{1}{|A|}\Adj(A^T)\text{)}\qquad(|A|\ne0).
+\]
+\end{form}
+
+\subsection{Para qué sirve el determinante}\label{usodet}
+\begin{uso}
+\begin{itemize}
+\item \textbf{Invertibilidad:} $|A|\ne0\iff A$ invertible $\iff\rg A=n$.
+\item \textbf{Independencia lineal} de $n$ vectores de $\R^n$: en columnas, $|v_1\cdots v_n|\ne0\iff$ son LI $\iff$ son base.
+\item \textbf{Rango por menores} \ver{rango}.
+\item \textbf{Parámetros:} valores que hacen $|A|=0$ (son los candidatos a SI/SCI, a LD o a no invertible).
+\item \textbf{Sistemas cuadrados:} $|A|\ne0\Rightarrow$ SCD; regla de Cramer \ver{cramer}.
+\item \textbf{Polinomio característico} $p(\lambda)=|A-\lambda I|$ \ver{polcar}.
+\item \textbf{Sistema homogéneo cuadrado:} soluciones no triviales $\iff|A|=0$.
+\end{itemize}
+\end{uso}

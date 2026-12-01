@@ -1,0 +1,224 @@
+%==================================================================== TEMA 2
+\tema{Matrices}\label{t2}
+
+\subsection{Qué es una matriz y tipos}\label{tipos}
+\begin{defi}
+Una \textbf{matriz} $m\times n$ es una tabla $A=(a_{ij})$ de $m$ filas y $n$ columnas; $a_{ij}$ está en la fila $i$ y la columna $j$. $M_{m\times n}$ es el conjunto de todas las matrices $m\times n$. Dos matrices son \textbf{iguales} si tienen el mismo tamaño y las mismas entradas una a una. Si te dan la matriz con una fórmula ($a_{ij}=i+j$, $a_{ij}=i^{j-1}$, «$1$ si $|i-j|>1$\dots»), sustituye en cada posición $i$ = nº de fila y $j$ = nº de columna.
+\end{defi}
+\begin{form}[: tipos]
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}p{0.27\linewidth}p{0.66\linewidth}@{}}
+Fila / columna & $1\times n$ / $m\times1$ (vectores).\\
+Cuadrada de orden $n$ & $n\times n$. \textbf{Diagonal principal}: $a_{11},\dots,a_{nn}$. \textbf{Traza}: $\tr A=a_{11}+\dots+a_{nn}$.\\
+Nula $0$ & todas las entradas 0.\\
+Diagonal $\diag(d_1,\dots,d_n)$ & cuadrada, ceros fuera de la diagonal.\\
+Escalar $kI$ & diagonal con todos los $d_i=k$.\\
+Identidad $I_n$ & diagonal con unos: $AI=IA=A$.\\
+Triangular superior / inferior & ceros debajo / encima de la diagonal.\\
+Simétrica & $A^T=A$, es decir $a_{ij}=a_{ji}$ (espejo respecto a la diagonal).\\
+Antisimétrica & $A^T=-A$ (diagonal de ceros).\\
+Ortogonal & $Q^TQ=I$, es decir $Q^{-1}=Q^T$ \ver{ortog}.\\
+Regular / singular & invertible / no invertible \ver{inversa}.
+\end{tabular}
+\end{form}
+
+\subsection{Suma y producto por un escalar}\label{suma}
+\begin{form}
+$A+B=(a_{ij}+b_{ij})$, solo si tienen el \textbf{mismo tamaño}. \quad $\alpha A=(\alpha a_{ij})$.
+\begin{itemize}
+\item $A+B=B+A$; \ $(A+B)+C=A+(B+C)$; \ $A+0=A$; \ $A+(-A)=0$.
+\item $\alpha(A+B)=\alpha A+\alpha B$; \ $(\alpha+\beta)A=\alpha A+\beta A$; \ $\alpha(\beta A)=(\alpha\beta)A$; \ $1A=A$; \ $0A=0$.
+\end{itemize}
+\end{form}
+
+\subsection{Producto de matrices}\label{producto}
+\begin{defi}
+Si $A$ es $m\times n$ y $B$ es $n\times p$ (columnas de $A$ = filas de $B$), $AB=C$ es $m\times p$ con
+\[
+c_{ij}=\sum_{k=1}^n a_{ik}b_{kj}=(\text{fila } i \text{ de } A)\cdot(\text{columna } j \text{ de } B).
+\]
+Si las columnas de $A$ no coinciden con las filas de $B$, \textbf{$AB$ no existe}.
+\end{defi}
+\begin{form}[: propiedades]
+\begin{itemize}
+\item Asociativa $(AB)C=A(BC)$; distributiva $A(B+C)=AB+AC$, $(A+B)C=AC+BC$; $\alpha(AB)=(\alpha A)B=A(\alpha B)$; $AI=IA=A$.
+\item \textbf{No es conmutativa}: en general $AB\ne BA$ (puede que una exista y la otra no, o que tengan distinto tamaño).
+\item $AB=0$ \textbf{no} implica $A=0$ o $B=0$. \ $AB=AC$ \textbf{no} implica $B=C$ (sí si $A$ es invertible).
+\item $(A+B)^2=A^2+AB+BA+B^2$. Solo si $AB=BA$: $(A+B)^2=A^2+2AB+B^2$ y $(AB)^2=A^2B^2$.
+\end{itemize}
+\end{form}
+\begin{form}[: tres formas de ver el producto]
+\begin{enumerate}
+\item \textbf{Entrada a entrada:} $c_{ij}$ = fila $i$ de $A$ por columna $j$ de $B$.
+\item \textbf{Por columnas:} la columna $j$ de $AB$ es $A\cdot(\text{columna } j \text{ de } B)$. Y $Ax=x_1a_1+x_2a_2+\dots+x_na_n$ es una \textbf{combinación lineal de las columnas} $a_j$ de $A$. Por eso $Ax=b$ tiene solución $\iff$ $b$ es combinación lineal de las columnas de $A$.
+\item \textbf{Por filas:} la fila $i$ de $AB$ es $(\text{fila } i \text{ de } A)\cdot B$, una combinación lineal de las filas de $B$.
+\end{enumerate}
+\end{form}
+\begin{proc}[: una columna o fila de un producto sin hacerlo entero]
+Columna $j$ de $AB$ $=A\cdot(\text{col } j \text{ de } B)$. \quad Fila $i$ de $AB=(\text{fila } i \text{ de } A)\cdot B$.
+\end{proc}
+
+\subsection{Potencias}\label{potencias}
+\begin{form}
+$A^k=A\cdot A\cdots A$ ($k$ veces, $A$ cuadrada), $A^0=I$, $A^{k}A^{l}=A^{k+l}$, $(A^k)^l=A^{kl}$.
+\begin{itemize}
+\item Diagonal: $D^k=\diag(d_1^k,\dots,d_n^k)$.
+\item Si $A=PDP^{-1}$: $A^k=PD^kP^{-1}$ \ver{potdiag}.
+\item Para una potencia alta sin diagonalizar, calcula $A^2,A^3,\dots$ hasta ver un patrón (por ejemplo $A^2=I$ implica que $A^{\text{par}}=I$ y $A^{\text{impar}}=A$).
+\end{itemize}
+\end{form}
+
+\subsection{Traspuesta, matrices simétricas}\label{traspuesta}
+\begin{defi}
+$A^T$ (también $A^t$): se cambian filas por columnas, $(A^T)_{ij}=a_{ji}$. Si $A$ es $m\times n$, $A^T$ es $n\times m$.
+\end{defi}
+\begin{form}
+$(A^T)^T=A$; \ $(A+B)^T=A^T+B^T$; \ $(\alpha A)^T=\alpha A^T$; \ $\boxed{(AB)^T=B^TA^T}$ (orden al revés); \ $(A^{-1})^T=(A^T)^{-1}$; \ $|A^T|=|A|$; \ $\rg A^T=\rg A$.
+\begin{itemize}
+\item $AA^T$, $A^TA$ y $A+A^T$ son siempre simétricas; $A-A^T$ es antisimétrica.
+\item Si $A$ es simétrica: $A^k$ y cualquier polinomio en $A$ (por ejemplo $2A^2-3A+I$) son simétricos. Se demuestra con $(A^2)^T=(AA)^T=A^TA^T=AA=A^2$.
+\end{itemize}
+\end{form}
+\begin{proc}[: valores de parámetros para que $A$ sea simétrica]
+Iguala $a_{ij}=a_{ji}$ para cada par por encima de la diagonal $\to$ sistema lineal en los parámetros $\to$ resuélvelo por Gauss.
+\end{proc}
+
+\subsection{Matrices que conmutan}\label{conmutan}
+\begin{defi}$A$ y $B$ \textbf{conmutan} si $AB=BA$ (las dos han de ser cuadradas del mismo orden).\end{defi}
+\begin{proc}[: todas las matrices que conmutan con $A$]
+\begin{enumerate}
+\item Escribe una matriz genérica $X$ del mismo tamaño con incógnitas, por ejemplo $X=\sm{a&b\\c&d}$.
+\item Calcula $AX$ y $XA$ e iguala entrada a entrada $\to$ sistema lineal homogéneo en $a,b,c,\dots$
+\item Resuélvelo por Gauss $\to$ escribe $X$ en función de los parámetros libres («$\forall c,d\in\R$»).
+\end{enumerate}
+\end{proc}
+\begin{form}
+$I_n$ (y cualquier $kI_n$) conmuta con \textbf{todas} las matrices $n\times n$. Toda matriz conmuta con sus potencias y con su inversa.
+\end{form}
+
+\subsection{Matriz inversa}\label{inversa}
+\begin{defi}
+$A$ cuadrada es \textbf{invertible} (regular, no singular) si existe $A^{-1}$ con $AA^{-1}=A^{-1}A=I$. Si existe, es única. En cuadradas basta comprobar uno de los dos productos.
+\end{defi}
+\begin{form}[: cuándo existe (todas equivalentes, $A$ de orden $n$)]
+$A$ invertible $\iff$ $\rg A=n$ $\iff$ $|A|\ne0$ $\iff$ su escalonada reducida es $I$ $\iff$ $A$ es producto de matrices elementales $\iff$ $Ax=0$ solo tiene la solución trivial $\iff$ $Ax=b$ es SCD para todo $b$ $\iff$ sus columnas (y filas) son LI $\iff$ $0$ no es autovalor.
+\end{form}
+\begin{form}[: propiedades]
+$(A^{-1})^{-1}=A$; \ $\boxed{(AB)^{-1}=B^{-1}A^{-1}}$ (orden al revés); \ $(kA)^{-1}=\frac1kA^{-1}$; \ $(A^k)^{-1}=(A^{-1})^k$; \ $(A^T)^{-1}=(A^{-1})^T$; \ $|A^{-1}|=1/|A|$. \ Diagonal: $\diag(d_i)^{-1}=\diag(1/d_i)$ si todos los $d_i\neq0$.
+\end{form}
+\begin{proc}[: método 1, Gauss–Jordan (el principal)]
+\begin{enumerate}
+\item Escribe $(A\,|\,I)$.
+\item Haz operaciones elementales de fila sobre la fila \textbf{entera} (las mismas a los dos lados) hasta que la izquierda sea $I$.
+\item Lo que queda a la derecha es $A^{-1}$: $(A|I)\to(I|A^{-1})$.
+\item Si a la izquierda sale una fila de ceros, $A$ \textbf{no es invertible}.
+\item Comprueba con $AA^{-1}=I$.
+\end{enumerate}
+\end{proc}
+\begin{proc}[: método 2, fórmula $2\times2$]
+\[\begin{pmatrix}a&b\\c&d\end{pmatrix}^{-1}=\frac1{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}\qquad(ad-bc\ne0)\]
+Intercambias la diagonal principal, cambias el signo a la otra y divides por el determinante.
+\end{proc}
+\begin{proc}[: método 3, adjuntos (útil si $|A|$ es sencillo, por ejemplo para $P^{-1}$)]
+\[A^{-1}=\frac{1}{|A|}\Adj(A)^T=\frac1{|A|}\Adj(A^T)\]
+$\Adj(A)$ es la matriz de cofactores: en la posición $(i,j)$ va $C_{ij}=(-1)^{i+j}M_{ij}$ \ver{cofactores}. Después se traspone y se divide por $|A|$.
+\end{proc}
+\begin{proc}[: demostrar que $\sm{a&b\\c&d}$ tiene reducida $I$ si $ad-bc\ne0$]
+Caso $a\ne0$: $F_1\to\frac1aF_1$, $F_2\to F_2-cF_1$, y queda el pivote $\frac{ad-bc}{a}\ne0$; a partir de ahí, Gauss–Jordan hasta $I$. Caso $a=0$: entonces $bc\ne0$, así que $c\ne0$; intercambia las filas y repite. En los dos casos hay 2 pivotes, luego la reducida es $I$.
+\end{proc}
+\begin{proc}[: ecuaciones matriciales]
+Despeja como con números, pero respetando el lado: $AX=B\Rightarrow X=A^{-1}B$ (multiplicas por la izquierda); $XA=B\Rightarrow X=BA^{-1}$ (por la derecha); $AXB=C\Rightarrow X=A^{-1}CB^{-1}$. Antes comprueba que la matriz que inviertes es invertible.
+\end{proc}
+
+\subsection{Matrices elementales}\label{elementales}
+\begin{defi}
+Una \textbf{matriz elemental} $E$ es la que se obtiene al hacer \textbf{una sola} operación elemental de fila a la identidad $I$. Hay tres tipos: $P_{ij}$ (intercambio), $E_i(k)$ (escalado, $k\ne0$), $E_{ij}(k)$ ($F_i\to F_i+kF_j$).
+\end{defi}
+\begin{form}
+\begin{itemize}
+\item Hacer una operación de fila a $A$ es lo mismo que multiplicar \textbf{por la izquierda}: $EA$.
+\item Todas son invertibles y su inversa es elemental del mismo tipo:
+\[
+(F_i\leftrightarrow F_j)^{-1}=F_i\leftrightarrow F_j,\qquad (F_i\to kF_i)^{-1}=F_i\to\tfrac1kF_i,\qquad (F_i\to F_i+kF_j)^{-1}=F_i\to F_i-kF_j.
+\]
+\item Si $E_k\cdots E_2E_1A=U$, entonces $A=E_1^{-1}E_2^{-1}\cdots E_k^{-1}U$ (las inversas en orden contrario).
+\item Si $E_k\cdots E_1A=I$, entonces $A^{-1}=E_k\cdots E_1$ y $A=E_1^{-1}\cdots E_k^{-1}$ (producto de elementales).
+\item $|P_{ij}|=-1$, \ $|E_i(k)|=k$, \ $|E_{ij}(k)|=1$.
+\end{itemize}
+\end{form}
+\begin{proc}[: leer qué operación representa una matriz parecida a $I$]
+Compara con $I$:
+\begin{itemize}
+\item un número $k$ en la diagonal, posición $(i,i)$ $\Rightarrow$ $F_i\to kF_i$;
+\item un número $k$ fuera de la diagonal, posición $(i,j)$ $\Rightarrow$ $F_i\to F_i+kF_j$;
+\item filas de $I$ cambiadas de orden $\Rightarrow$ intercambio.
+\end{itemize}
+Si hay varios números fuera de la diagonal \textbf{en la misma columna $j$} (debajo de la diagonal), son varias operaciones $F_i\to F_i+k_iF_j$, y su inversa es la misma matriz con esos números \textbf{cambiados de signo}. Si no es tan simple, calcula la inversa por Gauss–Jordan.
+\end{proc}
+\begin{proc}[: encontrar $E$ (o $E_0E_1$) con $EB=A$]
+Compara las filas de $B$ y de $A$: ¿hay filas intercambiadas? ¿alguna fila de $A$ es (fila de $B$) $+k\cdot$(otra fila de $B$)? ¿alguna está multiplicada? Cada cambio es una operación; $E$ = esa operación aplicada a $I$. En $E_0E_1B=A$, $E_1$ actúa \textbf{primero}. Comprueba multiplicando.
+\end{proc}
+\begin{proc}[: escribir $A$ (o $A^{-1}$) como producto de elementales, $A=EFGR$]
+Reduce $A$ (a $I$ o a una escalonada $R$) anotando cada operación $E_1,E_2,\dots$ Entonces $A=E_1^{-1}E_2^{-1}\cdots E_k^{-1}R$ y, si $R=I$, $A^{-1}=E_k\cdots E_1$.
+\end{proc}
+\begin{defi}[: matrices equivalentes por filas]
+$A\sim B$ si una se obtiene de la otra con operaciones de fila, es decir $A=EB$ con $E$ producto de elementales (invertible). Tienen el mismo rango, el mismo espacio fila y el mismo núcleo.
+\end{defi}
+
+\subsection{Rango de una matriz}\label{rango}
+\begin{defi}
+$\rg A$ = número de pivotes (filas no nulas) de cualquier escalonada de $A$. También es igual a: nº máximo de filas LI = nº máximo de columnas LI = orden del mayor menor no nulo = $\dim\Col A=\dim\Fil A$ = $\dim\Img$ de la aplicación $x\mapsto Ax$.
+\end{defi}
+\begin{form}
+$0\le\rg A\le\min(m,n)$; \ $\rg A^T=\rg A$; \ las operaciones de fila (y de columna) no cambian el rango; \ $\rg(PAQ)=\rg A$ si $P,Q$ son invertibles. \ \textbf{Teorema del rango}: $\rg A+\dim N(A)=n$ (nº de columnas).
+\end{form}
+\begin{proc}[: calcular el rango]
+\textbf{Por Gauss:} escalona y cuenta los pivotes. \textbf{Por menores} (si se permiten determinantes): busca un menor de orden $r$ no nulo y comprueba que todos los de orden $r+1$ que lo contienen («orlados») son 0. Con parámetro: valores que anulan pivotes (o menores) $\to$ estudia cada caso.
+\end{proc}
+
+\subsection{Factorización LU}\label{lu}
+\begin{defi}
+$A=LU$ con $L$ triangular \textbf{inferior} y $U$ triangular \textbf{superior} (una escalonada de $A$).
+\begin{itemize}
+\item \textbf{LU normalizada (Doolittle; la de tus apuntes y del banco de exámenes):} $L$ con \textbf{unos en la diagonal}; $U$ = escalonada de Gauss \textbf{sin dividir} filas (los pivotes quedan en $U$).
+\item \textbf{Variante de los boletines (Crout):} $U$ con unos en la diagonal (se divide cada fila por su pivote) y $L$ guarda los pivotes en su diagonal.
+\end{itemize}
+Las dos son correctas y dan la misma solución. Si $D=$ diagonal de pivotes: Doolittle es $L\cdot(DU')$ y Crout es $(LD)\cdot U'$. Indica cuál usas.
+\end{defi}
+\begin{proc}[: calcular la LU normalizada]
+\begin{enumerate}
+\item Aplica Gauss \textbf{sin intercambios y sin dividir}, usando solo $F_i\to F_i-l_{ij}F_j$ con $j<i$ (a una fila solo le restas múltiplos de filas \textbf{de arriba}).
+\item El multiplicador es $l_{ij}=\dfrac{\text{elemento que quieres anular}}{\text{pivote}}$. \textbf{Signo:} si en la práctica haces $F_i\to F_i+cF_j$, entonces $l_{ij}=-c$.
+\item $U$ = la escalonada final.
+\item $L$ = identidad con cada $l_{ij}$ en la posición $(i,j)$ (debajo de la diagonal). Si una fila ya tenía 0, $l_{ij}=0$.
+\item Comprueba $LU=A$ (al menos las filas que cambiaron).
+\end{enumerate}
+Para la variante de Crout: divide cada fila por su pivote; la diagonal de $L$ son los números por los que dividiste y debajo va el elemento que había antes de anularlo.
+\end{proc}
+\begin{proc}[: resolver $Ax=b$ con $A=LU$]
+$Ax=b\iff L(Ux)=b$. Llama $y=Ux$:
+\begin{enumerate}
+\item $\mathbf{Ly=b}$ \textbf{hacia delante} (primera ecuación $\to y_1$, sustituye y baja).
+\item $\mathbf{Ux=y}$ \textbf{hacia atrás} (última ecuación $\to x_n$, sustituye y sube).
+\end{enumerate}
+\end{proc}
+\begin{form}[: existencia, unicidad y $PA=LU$]
+\begin{itemize}
+\item Existe LU sin intercambios si en Gauss nunca aparece un pivote 0 que obligue a intercambiar. Con parámetro: LU existe para los valores que no anulan ningún pivote antes de terminar.
+\item Si hace falta intercambiar: $\mathbf{PA=LU}$, con $P$ la matriz de permutación (los intercambios aplicados a $I$). Entonces $Ly=\mathbf{Pb}$ y $Ux=y$.
+\item Si $A$ es invertible y la LU es normalizada, $L$ y $U$ son \textbf{únicas}.
+\end{itemize}
+\end{form}
+\begin{form}[: información que da $A=LU$ sin multiplicar ($L$ invertible)]
+Tamaño de $A$ = (filas de $L$)$\times$(columnas de $U$) \quad·\quad $\rg A=\rg U$ = nº de pivotes de $U$ \quad·\quad $N(A)=N(U)$ (resolver $Ux=0$) \quad·\quad $\Fil A=\Fil U$ (base: filas no nulas de $U$) \quad·\quad $|A|=|L|\,|U|$ = producto de las diagonales.
+
+\emph{Por qué:} $L$ es triangular con diagonal no nula, así que $|L|\ne0$ y $L$ es invertible; por tanto $A$ y $U$ son equivalentes por filas.
+\end{form}
+\begin{ojo}
+$F_2\to F_2+3F_3$ (usar una fila de \emph{abajo}) estropea la LU: la $L$ deja de ser triangular inferior. Para poner un pivote a 1 se divide su propia fila.
+\end{ojo}
+
+\subsection{Número de condición}\label{condicion}
+\begin{defi}
+$\kappa(A)=\|A\|\cdot\|A^{-1}\|\ge1$. Mide cuánto amplifica $A$ los errores al resolver $Ax=b$. Si $\kappa\approx1$, $A$ está \textbf{bien condicionada}; si $\kappa\gg1$, está \textbf{mal condicionada} (un pequeño cambio en $A$ o en $b$ cambia mucho $x$). Un determinante casi 0 (rectas casi paralelas) suele indicar mal condicionamiento.
+\end{defi}
