@@ -97,7 +97,9 @@ Juegos (punto de silla, $2\times2$) \dotfill \S\ref{juegos}, \pg{juegos}\\
 Markov, vector estacionario \dotfill \S\ref{markov}, \pg{markov}\\
 Markov absorbente \dotfill \S\ref{absorb}, \pg{absorb}\\
 Cómo justificar (frases tipo) \dotfill \pg{justif}\\
-Verdadero / falso \dotfill \pg{vf}
+Verdadero / falso \dotfill \pg{vf}\\
+Notación (equivalencias) \dotfill \pg{notacion}\\
+«$A$ es invertible» (equivalencias) \dotfill \pg{tmi}
 \end{multicols}
 \normalsize
 
@@ -133,4 +135,30 @@ Transformaciones elementales de una matriz e inversa & \S\ref{elementales}\\
 \bottomrule
 \end{longtable}
 
-
+\subsection*{Fórmulas clave de un vistazo}
+\begin{multicols}{2}
+\small\raggedright
+\textbf{Sistemas.} Fila $(0\cdots0\,|\,c\ne0)\Rightarrow$ SI. \ $r=n\Rightarrow$ SCD; \ $r<n\Rightarrow$ SCI con $n-r$ parámetros.\\[2pt]
+\textbf{Producto.} $A_{m\times n}B_{n\times p}=C_{m\times p}$, \ $c_{ij}$ = fila $i\cdot$ columna $j$. \ $AB\ne BA$.\\[2pt]
+\textbf{Traspuesta e inversa.} $(AB)^T=B^TA^T$, \ $(AB)^{-1}=B^{-1}A^{-1}$.\\[2pt]
+\textbf{Inversa.} $(A|I)\to(I|A^{-1})$; \ $\sm{a&b\\c&d}^{-1}=\frac{1}{ad-bc}\sm{d&-b\\-c&a}$; \ $A^{-1}=\frac{1}{|A|}\Adj(A)^T$.\\[2pt]
+\textbf{Elementales.} Operación de fila $=EA$; \ $(F_i\to F_i+kF_j)^{-1}=F_i\to F_i-kF_j$.\\[2pt]
+\textbf{LU.} $Ly=b$ (delante), \ $Ux=y$ (atrás); \ $PA=LU\Rightarrow Ly=Pb$.\\[2pt]
+\textbf{Determinante.} $|A|=\sum_j a_{ij}(-1)^{i+j}M_{ij}$; \ $|AB|=|A||B|$; \ $|kA|=k^n|A|$; \ $|A^{-1}|=1/|A|$; \ $F_i\leftrightarrow F_j$ cambia el signo; \ $F_i+kF_j$ no cambia nada.\\[2pt]
+\textbf{Cramer.} $x_j=|A_j|/|A|$.\\[2pt]
+\textbf{Subespacio.} $0\in H$ y $\alpha u+\beta v\in H$.\\[2pt]
+\textbf{LI / base.} Vectores en columnas: pivote en cada columna $\Rightarrow$ LI; en cada fila $\Rightarrow$ generan.\\[2pt]
+\textbf{Dimensión.} $\dim H$ = nº de parámetros $=n-$nº de ecuaciones implícitas.\\[2pt]
+\textbf{Coordenadas.} $B\,(v)_B=v$.\\[2pt]
+\textbf{Cambio de base.} $\C{B_1}{B_2}=B_2^{-1}B_1$: \ $(B_2|B_1)\to(I|\C{B_1}{B_2})$.\\[2pt]
+\textbf{Teorema del rango.} $\rg A+\dim N(A)=n$ (nº de columnas).\\[2pt]
+\textbf{Bases de los espacios de $A$.} $\Col A$: columnas pivote de la $A$ original; \ $\Fil A$: filas no nulas de la escalonada; \ $N(A)$: resolver $Ax=0$.\\[2pt]
+\textbf{TL.} Columna $j$ de $A$ $=T(e_j)$; \ $A=YX^{-1}$; \ $\dim V=\dim\Ker+\dim\Img$.\\[2pt]
+\textbf{Inyectiva} $\iff\rg A=n$; \ \textbf{sobreyectiva} $\iff\rg A=m$.\\[2pt]
+\textbf{Otras bases.} $A_{B_1}^{B_2}=B_2^{-1}AB_1$.\\[2pt]
+\textbf{Autovalores.} $|A-\lambda I|=0$; \ $E_\lambda=N(A-\lambda I)$; \ $m_g=n-\rg(A-\lambda I)$; \ $\sum\lambda=\tr A$, \ $\prod\lambda=|A|$.\\[2pt]
+\textbf{Diagonalizar.} Diagonalizable $\iff m_g=m_a$ para todo $\lambda$; \ $A=PDP^{-1}$; \ $A^n=PD^nP^{-1}$.\\[2pt]
+\textbf{Simétrica.} $Q^TAQ=D$ (Gram–Schmidt y normalizar).\\[2pt]
+\textbf{Gram–Schmidt.} $u_2=v_2-\frac{v_2\cdot u_1}{u_1\cdot u_1}u_1$.\\[2pt]
+\textbf{Markov.} $p_n=p_0T^n$; \ $tT=t$, \ $\sum t_i=1$; \ $Q=(I-R)^{-1}$; \ probabilidades de absorción $QS$.
+\end{multicols}

@@ -67,7 +67,7 @@ El estado $i$ es \textbf{absorbente} si $p_{ii}=1$ (una vez allí no se sale). L
 \end{proc}
 
 %==================================================================== JUSTIFICAR
-\needspace{10\baselineskip}
+\needspace{6\baselineskip}
 \section*{Cómo justificar en el examen (frases tipo)}\label{justif}
 \addcontentsline{toc}{section}{Cómo justificar en el examen}
 El examen pide razonar cada respuesta. Estas son las justificaciones estándar; completa los huecos con tus datos.
@@ -112,7 +112,7 @@ El examen pide razonar cada respuesta. Estas son las justificaciones estándar; 
 \end{form}
 
 %==================================================================== HECHOS V/F
-\needspace{14\baselineskip}
+\needspace{6\baselineskip}
 \section*{Hechos teóricos para preguntas de verdadero/falso}\label{vf}
 \markboth{Verdadero / falso}{}
 \addcontentsline{toc}{section}{Hechos teóricos (verdadero/falso)}
@@ -153,3 +153,55 @@ El examen pide razonar cada respuesta. Estas son las justificaciones estándar; 
 \item Si $A$ es diagonalizable, sus columnas son LI.
 \end{itemize}
 \end{ojo}
+
+\needspace{6\baselineskip}
+\section*{Notación: lo mismo escrito de formas distintas}\label{notacion}
+\addcontentsline{toc}{section}{Notación}
+Los apuntes, los boletines, el libro y los exámenes no usan siempre la misma notación. Todo lo que va en la misma línea significa lo mismo:
+\begin{multicols}{2}
+\small\raggedright
+\begin{itemize}
+\item $F_i\to F_i+kF_j$ \ = \ $F_i\leftarrow F_i+kF_j$ \ = \ $F_{ij}(k)$ \ = \ $f_i\to f_i+kf_j$.
+\item $F_i\to kF_i$ \ = \ $F_i(k)$; \quad $F_i\leftrightarrow F_j$ \ = \ $P_{ij}$.
+\item $|A|$ \ = \ $\det A$; \quad $A^T$ \ = \ $A^t$; \quad $\rg A$ \ = \ $r(A)$ \ = \ $\rho$.
+\item $(A|b)$ \ = \ $A^*$ \ = \ $A^+$ \ = \ $\overline{A}$ (ampliada).
+\item $\Ker f$ \ = \ $\operatorname{nu}(f)$ \ = \ $N(A)$ \ = \ $\Nul A$ \ = \ $N_A$ (núcleo).
+\item $\Img f$ \ = \ $\operatorname{im}(f)$ \ = \ $\Col A$ \ = \ $C_A$ (imagen / espacio columna).
+\item $\Fil A$ \ = \ $F_A$ (espacio fila); \quad $\nu(A)=\dim N(A)$ (nulidad).
+\item $\Gen\{v_i\}$ \ = \ $L(v_i)$ \ = \ $\langle v_i\rangle$ \ = \ $\operatorname{lin}\{v_i\}$ (subespacio generado).
+\item $\C{B_1}{B_2}$ \ = \ $M(B_1,B_2)$ \ = \ $S$ (cambio de base de $B_1$ a $B_2$).
+\item $A_{B_1}^{B_2}$ \ = \ $M(f,B_1,B_2)$; \quad $A$ \ = \ $M(f)$ \ = \ $A_T$ (canónica).
+\item $(v)_B$ \ = \ $[v]_B$ \ = \ $X_B$ (coordenadas en $B$).
+\item $E_\lambda$ \ = \ $V(\lambda)$ \ = \ $S_\lambda$ \ = \ $E_\lambda(f)$ (subespacio propio).
+\item $m_a$ (algebraica) \ = \ multiplicidad aritmética; \quad $m_g$ (geométrica) $=\mu$.
+\item Autovalor \ = \ valor propio \ = \ valor característico; \ autovector \ = \ vector propio.
+\item Regular \ = \ invertible \ = \ no singular; \quad singular \ = \ no invertible.
+\item Aplicación lineal \ = \ transformación lineal (TL) \ = \ homomorfismo.
+\item SCD / SCI / SI \ = \ C.D. / C.I. / incompatible.
+\item Implícitas \ = \ cartesianas; \quad matriz de paso \ = \ matriz de cambio de base.
+\end{itemize}
+\end{multicols}
+
+\needspace{6\baselineskip}
+\section*{Todo lo que equivale a «$A$ ($n\times n$) es invertible»}\label{tmi}
+\addcontentsline{toc}{section}{Teorema de la matriz invertible}
+Si se cumple una de estas afirmaciones, se cumplen todas (y si falla una, fallan todas). Sirve para justificar en una línea.
+\begin{multicols}{2}
+\small\raggedright
+\begin{enumerate}
+\item $A$ es invertible (regular, no singular).
+\item $|A|\ne0$.
+\item $\rg A=n$ (una escalonada tiene $n$ pivotes, sin filas nulas).
+\item La escalonada reducida de $A$ es $I_n$.
+\item $A$ es producto de matrices elementales.
+\item $Ax=0$ solo tiene la solución trivial: $N(A)=\{0\}$, $\nu(A)=0$.
+\item $Ax=b$ es SCD para todo $b\in\R^n$.
+\item Las columnas de $A$ son LI y forman una base de $\R^n$: $\Col A=\R^n$.
+\item Las filas de $A$ son LI: $\Fil A=\R^n$.
+\item La TL $x\mapsto Ax$ es inyectiva, sobreyectiva y biyectiva (automorfismo).
+\item $\lambda=0$ no es autovalor de $A$.
+\item $A^T$ es invertible.
+\item $A$ admite una LU con todos los pivotes de $U$ no nulos (tras permutar filas si hace falta).
+\end{enumerate}
+\end{multicols}
+
