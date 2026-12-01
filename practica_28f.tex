@@ -1,0 +1,140 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[spanish,es-noshorthands,es-nolists]{babel}
+\usepackage[a4paper,margin=17mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[most]{tcolorbox}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\definecolor{az}{HTML}{1D4ED8}\definecolor{ro}{HTML}{B91C1C}\definecolor{ve}{HTML}{047857}
+\newtcolorbox{chul}[1]{colback=yellow!8,colframe=orange!70!black,boxrule=0.5pt,arc=1pt,left=4pt,right=4pt,top=2pt,bottom=2pt,title={\small\bfseries Lo que dice la chuleta · #1},fonttitle=\sffamily,coltitle=black,colbacktitle=orange!25}
+\newtcolorbox{mal}{colback=red!5,colframe=ro,boxrule=0.6pt,arc=1pt,left=4pt,right=4pt,top=3pt,bottom=3pt}
+\newtcolorbox{bien}{colback=green!5,colframe=ve,boxrule=0.6pt,arc=1pt,left=4pt,right=4pt,top=3pt,bottom=3pt}
+\newcommand{\paso}[1]{\par\medskip{\color{az}\sffamily\bfseries\large #1}\par\smallskip}
+\newcommand{\op}[1]{\xrightarrow{\;#1\;}}
+\renewcommand{\arraystretch}{1.1}
+
+\begin{document}
+{\sffamily\bfseries\LARGE Ejercicio 28 f · Factorización $LU$}\\[2pt]
+{\color{gray}Tema 2 · Matrices — resuelto con tus operaciones y la chuleta}
+
+\[
+A=\begin{pmatrix}2&-4&0&0\\1&2&1&0\\0&-1&0&0\\0&0&0&2\end{pmatrix},\qquad
+b=\begin{pmatrix}8\\0\\1\\0\end{pmatrix}
+\]
+
+%------------------------------------------------------------
+\paso{1 · Tus operaciones, una a una}
+\[
+\begin{pmatrix}2&-4&0&0\\1&2&1&0\\0&-1&0&0\\0&0&0&2\end{pmatrix}
+\op{F_1\to\frac12F_1}
+\begin{pmatrix}1&-2&0&0\\1&2&1&0\\0&-1&0&0\\0&0&0&2\end{pmatrix}
+\op{F_2\to F_2-F_1}
+\begin{pmatrix}1&-2&0&0\\0&4&1&0\\0&-1&0&0\\0&0&0&2\end{pmatrix}
+\]
+\[
+\op{\color{ro}F_2\to F_2+3F_3}
+\begin{pmatrix}1&-2&0&0\\0&1&1&0\\0&-1&0&0\\0&0&0&2\end{pmatrix}
+\op{F_3\to F_3+F_2}
+\begin{pmatrix}1&-2&0&0\\0&1&1&0\\0&0&1&0\\0&0&0&2\end{pmatrix}
+\op{F_4\to\frac12F_4}
+\underbrace{\begin{pmatrix}1&-2&0&0\\0&1&1&0\\0&0&1&0\\0&0&0&1\end{pmatrix}}_{U}
+\]
+Las cuentas están bien y $U$ es triangular superior. \textbf{Pero hay un problema con la operación en rojo.}
+
+%------------------------------------------------------------
+\paso{2 · Dónde está el fallo}
+\begin{chul}{Recetario, T2 → LU}
+$\blacktriangleright$ \textbf{LU} $\to$ Gauss sin intercambios, solo $F_i\to F_i-l_{ij}F_j$ \ \boldmath$(j<i)$ $\to U\to L=I+l_{ij}$ \dots
+\end{chul}
+\textbf{Cómo se interpreta:} $j<i$ significa que a una fila \emph{solo} se le pueden sumar múltiplos de filas \textbf{de arriba}. Así cada operación es una matriz elemental triangular inferior, y $L$ (que las deshace todas) sale triangular inferior.
+
+\begin{mal}
+$F_2\to F_2+3F_3$ suma a la fila 2 la fila 3, que está \textbf{debajo} ($j=3>i=2$). Su matriz elemental tiene el 3 \textbf{encima} de la diagonal. Al deshacer las operaciones
+($A=E_1^{-1}E_2^{-1}E_3^{-1}E_4^{-1}E_5^{-1}\,U$, chuleta T2 → «Matrices elementales») sale
+\[
+M=\begin{pmatrix}2&0&0&0\\1&4&\color{ro}\mathbf{-3}&0\\0&-1&1&0\\0&0&0&2\end{pmatrix},\qquad A=M\,U\ \ \checkmark
+\]
+Se cumple $A=MU$, pero $M$ \textbf{no es triangular inferior} (el $-3$). Por tanto \textbf{esto no es una factorización $LU$}, y en el examen te lo darían por malo.
+\end{mal}
+
+\textbf{Por qué lo hiciste (y cómo arreglarlo):} querías pasar el pivote 4 a 1. Para eso basta con \textbf{escalar la propia fila}, $F_2\to\frac14F_2$, que sí está permitido en esta versión.
+
+%------------------------------------------------------------
+\paso{3 · Tus pasos corregidos (solo cambia el tercero)}
+\[
+\begin{pmatrix}1&-2&0&0\\0&4&1&0\\0&-1&0&0\\0&0&0&2\end{pmatrix}
+\op{\color{ve}F_2\to\frac14F_2}
+\begin{pmatrix}1&-2&0&0\\0&1&\frac14&0\\0&-1&0&0\\0&0&0&2\end{pmatrix}
+\op{F_3\to F_3+F_2}
+\begin{pmatrix}1&-2&0&0\\0&1&\frac14&0\\0&0&\frac14&0\\0&0&0&2\end{pmatrix}
+\op{\substack{F_3\to 4F_3\\[1pt] F_4\to\frac12F_4}}
+\underbrace{\begin{pmatrix}1&-2&0&0\\0&1&\frac14&0\\0&0&1&0\\0&0&0&1\end{pmatrix}}_{U}
+\]
+
+\begin{chul}{Formulario, T2 → Factorización LU}
+(Boletines: $U$ con 1 en la diagonal y $L$ con pivotes; di cuál usas.)
+\end{chul}
+\textbf{Cómo se interpreta:} como has dividido cada fila por su pivote, estás en esta variante. Entonces $L$ se construye así:
+\begin{itemize}\setlength\itemsep{1pt}
+\item \textbf{Diagonal de $L$} = el número por el que \emph{dividiste} cada fila (su pivote): $2,\ 4,\ \tfrac14,\ 2$.
+\item \textbf{Debajo de la diagonal} = lo que había en esa posición justo antes de hacerle el cero, es decir, el multiplicador con signo: $l_{21}=1$ (por $F_2-1\cdot F_1$), $l_{32}=-1$ (por $F_3-(-1)F_2$).
+\end{itemize}
+
+\begin{bien}
+\[
+A=LU=
+\underbrace{\begin{pmatrix}2&0&0&0\\1&4&0&0\\0&-1&\frac14&0\\0&0&0&2\end{pmatrix}}_{L\ \text{(triangular inferior)}}
+\underbrace{\begin{pmatrix}1&-2&0&0\\0&1&\frac14&0\\0&0&1&0\\0&0&0&1\end{pmatrix}}_{U\ \text{(triangular superior)}}
+\]
+\textbf{Comprobación} (receta: «$\to LU=A$»), fila 3 de $LU$: $\;-1\cdot(0,1,\tfrac14,0)+\tfrac14\cdot(0,0,1,0)=(0,-1,0,0)$ \checkmark
+\end{bien}
+
+%------------------------------------------------------------
+\paso{4 · Resolver $Ax=b$ con la $LU$}
+\begin{chul}{Recetario, T2 → Ax = b con LU}
+$\blacktriangleright$ \textbf{$Ax=b$ con LU} $\to\ Ly=b$ (delante) $\to\ Ux=y$ (atrás).
+\end{chul}
+\textbf{Cómo se interpreta:} «delante» quiere decir que empiezas por la primera ecuación y bajas ($L$ es triangular inferior). «Atrás» quiere decir que empiezas por la última y subes ($U$ es triangular superior).
+
+\begin{minipage}[t]{0.48\linewidth}
+\textbf{\textcircled{\small 1} $Ly=b$ (hacia delante)}
+\[
+\begin{aligned}
+2y_1&=8 &&\Rightarrow\ y_1=4\\
+y_1+4y_2&=0 &&\Rightarrow\ y_2=-1\\
+-y_2+\tfrac14y_3&=1 &&\Rightarrow\ y_3=0\\
+2y_4&=0 &&\Rightarrow\ y_4=0
+\end{aligned}
+\]
+\[ y=(4,\,-1,\,0,\,0) \]
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}
+\textbf{\textcircled{\small 2} $Ux=y$ (hacia atrás)}
+\[
+\begin{aligned}
+x_4&=0\\
+x_3&=0\\
+x_2+\tfrac14x_3&=-1 &&\Rightarrow\ x_2=-1\\
+x_1-2x_2&=4 &&\Rightarrow\ x_1=2
+\end{aligned}
+\]
+\end{minipage}
+
+\begin{tcolorbox}[colback=az!6,colframe=az,boxrule=0.8pt,arc=1pt,halign=center]
+\Large $x=(x_1,x_2,x_3,x_4)=(2,\,-1,\,0,\,0)$
+\end{tcolorbox}
+\textbf{Comprobación en $A$:} $\;2\cdot2-4(-1)=8$ \checkmark \quad $2+2(-1)+0=0$ \checkmark \quad $-(-1)=1$ \checkmark \quad $2\cdot0=0$ \checkmark
+
+%------------------------------------------------------------
+\paso{Resumen para recordar}
+\begin{itemize}\setlength\itemsep{1pt}
+\item En $LU$ solo vale \textbf{fila de abajo $-$ múltiplo de fila de arriba} (y escalar la propia fila si usas la variante con 1 en $U$). Nunca uses una fila de abajo para cambiar una de arriba, ni intercambies filas.
+\item ¿Quieres un pivote $=1$? Divide \emph{esa} fila ($F_i\to\frac1kF_i$), no le sumes otra fila.
+\item Con tu $U$ original sí sale la $x$ correcta resolviendo $My=b$ y luego $Ux=y$ (dan $y=(4,-1,0,0)$ y la misma $x$). Pero $My=b$ no es triangular y no cuenta como método $LU$.
+\end{itemize}
+\end{document}

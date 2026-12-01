@@ -1,0 +1,108 @@
+%==================================================================== TEMA 7
+\tema{Juegos y cadenas de Markov (capítulo 9 del libro)}\label{t7}
+
+\subsection{Vectores y matrices de probabilidad}\label{probvec}
+\begin{defi}
+\textbf{Vector de probabilidad}: vector fila $p=(p_1,\dots,p_n)$ con todas sus componentes $\ge0$ y que suman 1. \textbf{Matriz de probabilidad} (estocástica): cuadrada, entradas $\ge0$ y cada \textbf{fila} suma 1. El producto de un vector de probabilidad por una matriz de probabilidad es un vector de probabilidad, y el producto de dos matrices de probabilidad es una matriz de probabilidad.
+\end{defi}
+
+\subsection{Juegos de dos personas de suma cero}\label{juegos}
+\begin{defi}
+Matriz de pagos $A=(a_{ij})$, $m\times n$: el jugador R elige una fila, C elige una columna, y R gana $a_{ij}$ (C pierde $a_{ij}$). Una \textbf{estrategia} de R es un vector de probabilidad fila $p$ ($m$ componentes); la de C, un vector columna $q$ ($n$ componentes). \textbf{Pago esperado}: $E(p,q)=p\,A\,q$.
+\end{defi}
+\begin{form}
+\begin{itemize}
+\item \textbf{Punto de silla}: $a_{ij}$ que es el \textbf{mínimo de su fila} y el \textbf{máximo de su columna}. Si existe, el juego está \textbf{estrictamente determinado}: R juega siempre la fila $i$, C la columna $j$ (estrategias puras) y el \textbf{valor} del juego es $v=a_{ij}$.
+\item \textbf{Dominancia}: una fila cuyas entradas son todas $\le$ que las de otra fila se puede eliminar (R nunca la jugará). Una columna cuyas entradas son todas $\ge$ que las de otra columna se puede eliminar.
+\item \textbf{Juego $2\times2$ sin punto de silla}, con $\Delta=a_{11}+a_{22}-a_{12}-a_{21}$:
+\[
+p_0=\Big(\tfrac{a_{22}-a_{21}}{\Delta},\ \tfrac{a_{11}-a_{12}}{\Delta}\Big),\qquad
+q_0=\begin{pmatrix}\frac{a_{22}-a_{12}}{\Delta}\\[2pt]\frac{a_{11}-a_{21}}{\Delta}\end{pmatrix},\qquad
+v=\frac{a_{11}a_{22}-a_{12}a_{21}}{\Delta}.
+\]
+\item Sumar $k$ a todas las entradas de $A$ suma $k$ al valor del juego y no cambia las estrategias óptimas. Si todas las entradas son positivas, $v>0$.
+\item \textbf{Teorema de von Neumann}: siempre existen estrategias óptimas $p_0,q_0$ y un valor $v$ con $p_0Aq\ge v\ge pAq_0$ para todos $p,q$.
+\end{itemize}
+\end{form}
+\begin{proc}
+\begin{enumerate}
+\item Busca un punto de silla (mínimo de cada fila; ¿alguno es el máximo de su columna?). Si lo hay: estrategias puras y $v=a_{ij}$.
+\item Si no lo hay: elimina filas y columnas dominadas hasta quedarte con un $2\times2$.
+\item Aplica las fórmulas de $p_0$, $q_0$ y $v$. Rellena con 0 las filas y columnas eliminadas.
+\end{enumerate}
+\end{proc}
+
+\subsection{Cadenas de Markov}\label{markov}
+\begin{defi}
+Hay $n$ estados. $p_{ij}$ = probabilidad de pasar del estado $i$ al $j$ en un paso. La \textbf{matriz de transición} es $T=(p_{ij})$ (cada fila suma 1). $p_0$ = vector de probabilidad inicial (fila).
+\end{defi}
+\begin{form}
+\begin{itemize}
+\item Tras $n$ pasos: $\boxed{p_n=p_0\,T^n}$. La entrada $(T^n)_{ij}$ es la probabilidad de ir de $i$ a $j$ en $n$ pasos.
+\item $T$ es \textbf{regular} si alguna potencia $T^k$ tiene \textbf{todas} sus entradas $>0$. Entonces existe un único \textbf{vector fijo (estacionario)} $t$ con
+\[
+\boxed{t\,T=t,\qquad t_1+\dots+t_n=1}
+\]
+y $T^n$ tiende a la matriz cuyas filas son todas $t$: a largo plazo el sistema está en el estado $j$ con probabilidad $t_j$, sea cual sea el inicio.
+\item $t\,T=t\iff t(T-I)=0\iff(T^T-I)\,t^T=0$, es decir, $t^T$ es autovector de $T^T$ para $\lambda=1$.
+\end{itemize}
+\end{form}
+\begin{proc}[: vector estacionario]
+Escribe las ecuaciones de $t(T-I)=0$ (una de ellas sobra) y añade $t_1+\dots+t_n=1$ $\to$ resuelve por Gauss.
+\end{proc}
+
+\subsection{Cadenas de Markov absorbentes}\label{absorb}
+\begin{defi}
+El estado $i$ es \textbf{absorbente} si $p_{ii}=1$ (una vez allí no se sale). La cadena es absorbente si tiene algún estado absorbente y desde cualquier estado se puede llegar a uno absorbente. Los demás estados se llaman \textbf{transitorios}.
+\end{defi}
+\begin{proc}
+\begin{enumerate}
+\item Quita de $T$ las \textbf{filas} de los estados absorbentes (queda $T'$).
+\item Separa las columnas de $T'$: $S$ = columnas de los estados absorbentes, $R$ = columnas de los transitorios.
+\item \textbf{Matriz fundamental}: $Q=(I-R)^{-1}$. La entrada $q_{ij}$ es el nº esperado de veces que se pasa por el transitorio $j$ empezando en el transitorio $i$, antes de ser absorbido. La \textbf{suma de la fila $i$} es el nº esperado de pasos antes de la absorción.
+\item $A=Q\,S$: la entrada $a_{ij}$ es la probabilidad de acabar en el absorbente $j$ empezando en el transitorio $i$ (cada fila suma 1).
+\end{enumerate}
+\end{proc}
+
+%==================================================================== HECHOS V/F
+\needspace{14\baselineskip}
+\section*{Hechos teóricos para preguntas de verdadero/falso}\label{vf}
+\markboth{Verdadero / falso}{}
+\addcontentsline{toc}{section}{Hechos teóricos (verdadero/falso)}
+\begin{form}[: siempre VERDADERO]
+\begin{itemize}
+\item Todo sistema homogéneo es compatible.
+\item Toda matriz es equivalente por filas a una matriz escalonada.
+\item Si la matriz de coeficientes de un sistema $3\times3$ tiene un pivote en cada columna, el sistema tiene solución única.
+\item Una ecuación $ax+by=c$ con $(a,b)\ne(0,0)$ es siempre compatible.
+\item La suma de matrices es conmutativa.
+\item Todas las matrices elementales son invertibles, y su inversa es elemental.
+\item $A$ es no singular $\iff$ es producto de matrices elementales.
+\item Si $A$ es no singular y tiene LU (normalizada), $L$ y $U$ son únicas.
+\item Cualesquiera $n$ vectores LI de $\R^n$ forman una base de $\R^n$.
+\item Una matriz de cambio de base siempre es invertible.
+\item Espacios isomorfos de dimensión finita tienen bases con el mismo número de vectores.
+\item Si $f:\R^4\to\R^3$ es lineal, es posible que $\dim\Ker f=1$ y $\rg f=3$ (pero no $\dim\Ker f=1$ y $\rg f=2$, porque $1+2\ne4$).
+\item Si $v$ es autovector de $\lambda$, todo $kv$ con $k\ne0$ también lo es.
+\item Si $A$ es semejante a una matriz diagonalizable, $A$ es diagonalizable.
+\item Si $A$ y $B$ son semejantes y $B$ es singular, $A$ también es singular (mismo determinante).
+\end{itemize}
+\end{form}
+\begin{ojo}[: siempre FALSO (en general)]
+\begin{itemize}
+\item Un sistema lineal puede tener exactamente dos soluciones.
+\item Una fila $(0\ 0\ 0\ 5\ |\ 0)$ hace incompatible el sistema (dice $x_4=0$).
+\item $AB=0\Rightarrow A=0$ o $B=0$.
+\item El producto de matrices es conmutativo.
+\item Una base de un espacio vectorial es única.
+\item El núcleo de una matriz $m\times n$ es un subespacio de $\R^m$ (es de $\R^n$).
+\item El espacio columna de $A$ es el conjunto de soluciones de $Ax=b$.
+\item Las columnas pivote de una escalonada $B$ de $A$ son base de $\Col A$ (hay que tomar las de $A$).
+\item Toda función $f(x)=ax+b$ es lineal (solo si $b=0$).
+\item Si $x\in\Ker f$, entonces $f(x+v)=v$ (lo correcto es $f(x+v)=f(v)$).
+\item La matriz $P$ que diagonaliza $A$ es única.
+\item Si una matriz es diagonalizable, es regular.
+\item Matrices semejantes tienen los mismos autovectores (tienen los mismos autovalores).
+\item Si $A$ es diagonalizable, sus columnas son LI.
+\end{itemize}
+\end{ojo}

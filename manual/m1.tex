@@ -1,0 +1,219 @@
+%==================================================================== TEMA 1
+\tema{Sistemas de ecuaciones lineales}\label{t1}
+
+\subsection{Sistema lineal: qué es y cómo se escribe}\label{sl}
+\begin{defi}
+Una \textbf{ecuación lineal} en las incógnitas $x_1,\dots,x_n$ es $a_1x_1+a_2x_2+\dots+a_nx_n=b$, con $a_i,b\in\R$. Las incógnitas solo aparecen sumadas y multiplicadas por números: no hay productos $x_ix_j$, ni potencias, ni funciones.
+
+Un \textbf{sistema lineal} (SL) de $m$ ecuaciones y $n$ incógnitas es
+\[
+\left\{\begin{aligned}
+a_{11}x_1+a_{12}x_2+\dots+a_{1n}x_n&=b_1\\
+&\ \,\vdots\\
+a_{m1}x_1+a_{m2}x_2+\dots+a_{mn}x_n&=b_m
+\end{aligned}\right.
+\qquad\Longleftrightarrow\qquad A\,x=b
+\]
+\begin{itemize}
+\item $A=(a_{ij})$, de tamaño $m\times n$: \textbf{matriz de coeficientes}. La fila $i$ es la ecuación $i$; la columna $j$ son los coeficientes de $x_j$.
+\item $b=(b_1,\dots,b_m)^T$: \textbf{vector de términos independientes}. $x=(x_1,\dots,x_n)^T\in\R^n$: vector de incógnitas.
+\item $A^*=(A\,|\,b)$, de tamaño $m\times(n+1)$: \textbf{matriz ampliada}.
+\end{itemize}
+Una \textbf{solución} es un vector $x\in\R^n$ que cumple todas las ecuaciones a la vez. Dos sistemas son \textbf{equivalentes} si tienen exactamente las mismas soluciones.
+\end{defi}
+
+\subsection{Clasificación de un sistema según sus soluciones}\label{clasif}
+\begin{defi}
+\begin{tabular}{@{}lll@{}}
+\textbf{SCD} & Sistema Compatible Determinado & una única solución\\
+\textbf{SCI} & Sistema Compatible Indeterminado & infinitas soluciones (dependen de parámetros)\\
+\textbf{SI}  & Sistema Incompatible & ninguna solución
+\end{tabular}\\[2pt]
+«Compatible» = tiene solución (SCD o SCI).
+\end{defi}
+\begin{ojo}
+\begin{itemize}
+\item Un sistema lineal \textbf{nunca} tiene exactamente 2 (ni 3, ni $k$) soluciones: o 0, o 1, o infinitas. Si $x_1\ne x_2$ son soluciones, entonces $x_1+t(x_2-x_1)$ también lo es para todo $t$.
+\item Una sola ecuación $ax+by=c$ con $(a,b)\ne(0,0)$ siempre es compatible.
+\end{itemize}
+\end{ojo}
+
+\subsection{Operaciones elementales por filas}\label{opel}
+\begin{defi}
+Hay tres operaciones elementales que se pueden hacer sobre las filas de una matriz:
+\begin{enumerate}
+\item \textbf{Intercambio:} $F_i\leftrightarrow F_j$.
+\item \textbf{Escalado:} $F_i\to k\,F_i$ con $k\neq0$.
+\item \textbf{Reemplazo (suma):} $F_i\to F_i+k\,F_j$ ($i\ne j$, $k$ cualquier número).
+\end{enumerate}
+Notaciones equivalentes: $F_i\leftarrow F_i+kF_j$, \ $F_{ij}(k)$, \ $f_i\to f_i+kf_j$.
+\end{defi}
+\begin{form}
+\begin{itemize}
+\item Al aplicarlas a la matriz ampliada se obtiene un \textbf{sistema equivalente} (mismas soluciones).
+\item Se aplican a la fila \textbf{completa}, incluida la columna de $b$ (o la parte derecha de $(A|I)$).
+\item Cada operación se deshace con otra del mismo tipo: $F_i\leftrightarrow F_j$ se deshace consigo misma; $F_i\to kF_i$ con $F_i\to\frac1kF_i$; $F_i\to F_i+kF_j$ con $F_i\to F_i-kF_j$.
+\end{itemize}
+\end{form}
+\begin{ojo}
+En el examen hay que \textbf{indicar siempre} la operación de cada paso (por ejemplo, $F_2\to F_2-3F_1$). No multipliques una fila por una expresión que pueda valer $0$ (por ejemplo $a-1$) sin decir aparte qué pasa cuando vale $0$.
+\end{ojo}
+
+\subsection{Matriz escalonada y escalonada reducida}\label{escal}
+\begin{defi}
+\textbf{Pivote} de una fila: su primer elemento no nulo empezando por la izquierda.
+
+Una matriz es \textbf{escalonada} (por filas) si:
+\begin{enumerate}
+\item las filas nulas (todo ceros) están abajo del todo;
+\item el pivote de cada fila está estrictamente a la derecha del pivote de la fila de arriba;
+\item debajo de cada pivote solo hay ceros (es consecuencia de 2);
+\item \textit{(convención del curso)} cada pivote vale $1$.
+\end{enumerate}
+Es \textbf{escalonada reducida} si además cada pivote vale 1 y es el \textbf{único} elemento no nulo de su columna (hay ceros también \emph{encima}).
+\end{defi}
+\begin{form}
+\begin{itemize}
+\item Toda matriz es equivalente por filas a alguna escalonada (no única) y a una única escalonada reducida.
+\item El \textbf{número de pivotes} de cualquier escalonada de $A$ es siempre el mismo: es el \textbf{rango} de $A$ \ver{rango}.
+\item \textbf{Columnas pivote}: las que contienen un pivote. Variables \textbf{básicas} = las de las columnas pivote; variables \textbf{libres} = las demás.
+\end{itemize}
+\end{form}
+\begin{proc}[: comprobar si una matriz es escalonada/reducida]
+Recorre las filas de arriba abajo: ¿filas nulas solo al final? ¿el pivote de cada fila está más a la derecha que el anterior? ¿ceros debajo de cada pivote? Para la versión del curso, ¿pivotes iguales a 1? Para la reducida, ¿ceros también encima de cada pivote? Si falla una sola condición, no lo es: di cuál.
+\end{proc}
+
+\subsection{Método de Gauss}\label{gauss}
+\begin{proc}
+\begin{enumerate}
+\item Escribe la matriz ampliada $(A|b)$.
+\item Elige el pivote de la columna 1. Si el elemento $(1,1)$ es 0, intercambia con una fila que tenga un número no nulo ahí; conviene que sea un 1 o un número sencillo.
+\item Haz ceros debajo del pivote con $F_i\to F_i-\dfrac{a_{i1}}{a_{11}}F_1$.
+\item Repite con la submatriz que queda (columna 2 desde la fila 2, etc.) hasta que la matriz sea escalonada.
+\item Lee la escalonada \ver{discusion}.
+\item Si es compatible, \textbf{sustitución hacia atrás}: despeja la última incógnita básica de la última ecuación no nula, sustitúyela en la de arriba y sigue subiendo. Las variables libres se convierten en parámetros $\lambda,\mu,t,s\in\R$.
+\item Comprueba la solución en una ecuación original.
+\end{enumerate}
+\end{proc}
+
+\subsection{Método de Gauss–Jordan}\label{gj}
+\begin{proc}
+\begin{enumerate}
+\item Haz Gauss hasta obtener una escalonada.
+\item Pon cada pivote a $1$ ($F_i\to\frac1{p}F_i$).
+\item De abajo arriba, haz ceros \textbf{encima} de cada pivote ($F_j\to F_j-kF_i$).
+\item Cuando la matriz es escalonada reducida, cada ecuación da una incógnita básica despejada en función de las libres: se lee la solución sin sustituir.
+\end{enumerate}
+\end{proc}
+\begin{uso}
+Gauss–Jordan se usa para calcular la inversa $(A|I)\to(I|A^{-1})$, matrices de cambio de base $(B_2|B_1)\to(I|\C{B_1}{B_2})$, coordenadas, y siempre que quieras leer la solución directamente.
+\end{uso}
+
+\subsection{Discutir / clasificar un sistema (sin Rouché ni determinantes)}\label{discusion}
+\begin{form}[: lectura de la escalonada de $(A|b)$]
+Sean $r$ = nº de pivotes en la parte de coeficientes $A$ y $n$ = nº de incógnitas.
+\begin{itemize}
+\item Si aparece una fila $(0\ 0\ \cdots\ 0\ |\ c)$ con $c\ne0$ (es decir, la ecuación $0=c$): \textbf{SI}.
+\item Si no aparece: el sistema es compatible y
+  \begin{itemize}
+  \item $r=n$ $\Rightarrow$ \textbf{SCD} (todas las incógnitas tienen pivote);
+  \item $r<n$ $\Rightarrow$ \textbf{SCI} con $n-r$ parámetros (uno por cada variable libre).
+  \end{itemize}
+\item Una fila $(0\cdots0\,|\,0)$ es la ecuación $0=0$: no aporta nada y no impide nada.
+\end{itemize}
+\end{form}
+\begin{form}[: teorema de Rouché–Frobenius (solo si te dejan usarlo)]
+$\rg A=\rg A^*=n\Rightarrow$ SCD; \quad $\rg A=\rg A^*<n\Rightarrow$ SCI ($n-\rg A$ parámetros); \quad $\rg A\ne\rg A^*\Rightarrow$ SI.
+\end{form}
+\begin{form}[: consecuencias del tamaño]
+\begin{itemize}
+\item SCD necesita $r=n$, y como $r\le m$, necesita $n\le m$. Con más incógnitas que ecuaciones ($n>m$) \textbf{nunca} es SCD: es SCI o SI.
+\item Matriz cuadrada $n\times n$: SCD para todo $b$ $\iff$ $r=n$ $\iff$ $|A|\ne0$ $\iff$ $A$ invertible, y entonces $x=A^{-1}b$.
+\item Si una escalonada de $A$ (cuadrada) tiene alguna fila nula, para \textbf{ningún} $b$ hay solución única: según $b$, SI o SCI.
+\end{itemize}
+\end{form}
+\begin{ojo}
+La fila $(0\ 0\ 0\ 5\ |\ 0)$ \textbf{no} es contradictoria: dice $5x_4=0$, es decir, $x_4=0$ (el pivote está en $x_4$). Solo es contradictoria $(0\cdots0\,|\,c\ne0)$.
+\end{ojo}
+
+\subsection{Discusión de un sistema con parámetro}\label{param}
+\begin{proc}
+\begin{enumerate}
+\item Escribe $(A|b)$. Si puedes, reordena filas para que el primer pivote \textbf{no} dependa del parámetro.
+\item Escalona haciendo solo $F_i\to F_i+kF_j$ con $k$ que \textbf{no} dependa del parámetro siempre que se pueda. Si tienes que dividir o multiplicar por una expresión $E(a)$, escribe «$E(a)\ne0$» y apunta los valores donde $E(a)=0$ para estudiarlos aparte.
+\item Factoriza los elementos de la diagonal que contienen el parámetro, por ejemplo $(a-1)(a+2)$.
+\item \textbf{Valores críticos} = los que anulan algún pivote.
+\item \textbf{Caso general} (parámetro distinto de todos los críticos): todos los pivotes $\ne0$, y se clasifica con \S\ref{discusion}.
+\item \textbf{Cada valor crítico}: sustitúyelo en la matriz (en la original o en la última válida), vuelve a escalonar y clasifica.
+\item Resume en una tabla: valores $\to$ SCD / SCI / SI.
+\end{enumerate}
+\end{proc}
+\begin{ojo}
+Si para que haya infinitas soluciones tendría que anularse a la vez un pivote (para $a=a_1$) y el término independiente de esa fila (para $a=a_2\ne a_1$), entonces \textbf{nunca} hay infinitas soluciones. Hay que justificarlo así en el examen.
+\end{ojo}
+
+\subsection{Sistemas homogéneos}\label{homog}
+\begin{defi}
+Un sistema es \textbf{homogéneo} si todos los términos independientes son 0: $Ax=0$. La solución $x=0$ se llama \textbf{trivial}.
+\end{defi}
+\begin{form}
+\begin{itemize}
+\item Siempre es compatible (al menos tiene la trivial). Nunca es SI.
+\item Solo la trivial (SCD) $\iff$ $\rg A=n$. Tiene soluciones \textbf{no triviales} (SCI) $\iff$ $\rg A<n$.
+\item Si $n>m$ (más incógnitas que ecuaciones) $\Rightarrow$ seguro que hay soluciones no triviales.
+\item Cuadrado: soluciones no triviales $\iff$ $|A|=0$.
+\item El conjunto de soluciones es un \textbf{subespacio vectorial} de $\R^n$: el \textbf{núcleo} $N(A)$ \ver{nucleo}, de dimensión $n-\rg A$.
+\item Al trabajar con $(A|0)$ la última columna siempre es 0: puedes escalonar solo $A$.
+\item $Ax=x$, $Ax=4x$, $Ax=\lambda x$ $\iff(A-\lambda I)x=0$: es un sistema homogéneo (resta $\lambda$ en la diagonal) \ver{autodef}.
+\end{itemize}
+\end{form}
+\begin{proc}[: «¿para qué valores del parámetro hay soluciones no triviales?»]
+Escalona $A$ (o calcula $|A|$ si es cuadrada y está permitido) $\to$ busca los valores que hacen $\rg A<n$ (o $|A|=0$) $\to$ esos valores dan soluciones no triviales; para los demás solo existe la trivial.
+\end{proc}
+
+\subsection{Estructura de la solución: particular + homogénea}\label{xpxh}
+\begin{form}
+\begin{itemize}
+\item Si $x_p$ es una solución de $Ax=b$, entonces \textbf{todas} las soluciones son $x=x_p+x_h$, con $x_h$ solución de $Ax=0$. Es decir, el conjunto de soluciones es $x_p+N(A)$.
+\item Si $x_1,x_2$ son soluciones de $Ax=b$, entonces $x_1-x_2$ es solución de $Ax=0$, porque $A(x_1-x_2)=b-b=0$.
+\item Una $x_p$ se obtiene dando el valor 0 a todos los parámetros de la solución general. Lo que acompaña a los parámetros es $x_h$.
+\end{itemize}
+\end{form}
+
+\subsection{Sistemas con términos independientes literales (condiciones sobre $b$)}\label{condb}
+\begin{proc}
+\begin{enumerate}
+\item Escribe $(A\,|\,b_1,\dots,b_m)$ con los $b_i$ como letras (o $a,b,c$).
+\item Escalona \textbf{arrastrando} las letras en la última columna: quedan expresiones como $b_2-3b_1$.
+\item Cada fila que se anula en la parte $A$ da una \textbf{condición} «expresión en $b$ = 0» para que el sistema sea compatible.
+\item Si no se anula ninguna fila de $A$ $\Rightarrow$ es compatible para cualquier $b$.
+\item Si te piden resolverlo, despeja como siempre: la solución queda en función de las letras.
+\end{enumerate}
+\end{proc}
+\begin{uso}
+Así se calculan las ecuaciones implícitas del espacio columna o de la imagen: $b\in\Col A\iff Ax=b$ compatible \ver{implicitas}.
+\end{uso}
+
+\subsection{Construir sistemas o escalonadas con unas propiedades}\label{construir}
+\begin{proc}
+Para $m$ ecuaciones y $n$ incógnitas, la ampliada mide $m\times(n+1)$.
+\begin{itemize}
+\item \textbf{SCD:} $n$ pivotes en la parte de coeficientes (escalera completa, por ejemplo $I_n$ arriba) y, si $m>n$, el resto filas nulas. Solo es posible si $m\ge n$.
+\item \textbf{SCI:} menos de $n$ pivotes en los coeficientes y ninguna fila $(0\cdots0|c\neq0)$.
+\item \textbf{SI:} una fila $(0\cdots0\,|\,1)$.
+\item Explica siempre por qué: «hay $r$ pivotes y $n$ incógnitas…» o «la fila $k$ dice $0=1$».
+\item \textbf{Homogéneo con $\rg A=r$ y una solución no nula con exactamente $k$ componentes nulas:} pon $I_r$ en las primeras $r$ columnas, el resto de columnas a 0 y las filas extra como filas nulas o como suma de otras (para no subir el rango). Así salen $x_1=\dots=x_r=0$ y las demás libres; dando valor 1 a las libres se obtiene una solución con exactamente $r$ ceros. Si te piden $k\ne r$ ceros, ajusta qué columnas llevan pivote.
+\end{itemize}
+\end{proc}
+
+\subsection{Regla de Cramer}\label{cramer}
+\begin{form}
+Si $A$ es cuadrada $n\times n$ y $|A|\ne0$ (SCD), la incógnita $j$ es
+\[
+x_j=\frac{|A_j|}{|A|},
+\]
+donde $A_j$ es $A$ con la \textbf{columna $j$ sustituida por $b$}.
+\end{form}
+\begin{uso}
+Sirve para sistemas $2\times2$ o $3\times3$ con $|A|\ne0$ cuando te piden un vector concreto, por ejemplo «obtener un vector que se transforme en $w$»: resolver $Ax=w$. Si el enunciado prohíbe usar determinantes, usa Gauss.
+\end{uso}

@@ -1,0 +1,82 @@
+\documentclass[8pt,a4paper]{extarticle}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[spanish,es-noshorthands,es-nolists,es-tabla]{babel}
+\usepackage[a4paper,margin=11mm,top=12mm,bottom=13mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[dvipsnames,table]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{array,booktabs,longtable}
+\usepackage[explicit]{titlesec}
+\usepackage{fancyhdr}
+\usepackage{needspace}
+\usepackage[hidelinks]{hyperref}
+\setlist{nosep,leftmargin=1.4em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1.5pt}
+\allowdisplaybreaks
+
+% ---------- colores ----------
+\definecolor{cdef}{HTML}{1D4ED8}
+\definecolor{cfor}{HTML}{047857}
+\definecolor{cpro}{HTML}{C2410C}
+\definecolor{cuso}{HTML}{4B5563}
+\definecolor{cojo}{HTML}{B91C1C}
+\definecolor{ctema}{HTML}{111827}
+
+% ---------- apartados (sin recuadros) ----------
+\newcommand{\apt}[2]{\par\vspace{2.5pt}\noindent{\color{#1}\sffamily\bfseries #2.}\ \ignorespaces}
+\newenvironment{defi}[1][]{\apt{cdef}{Definición#1}}{\par}
+\newenvironment{form}[1][]{\apt{cfor}{Fórmulas y propiedades#1}}{\par}
+\newenvironment{proc}[1][]{\apt{cpro}{Cómo se hace#1}}{\par}
+\newenvironment{uso}[1][]{\apt{cuso}{Para qué sirve#1}}{\par}
+\newenvironment{ojo}[1][]{\apt{cojo}{Cuidado#1}}{\par}
+
+% ---------- títulos ----------
+\titleformat{\section}[block]{\sffamily\bfseries\LARGE}{}{0pt}{\colorbox{ctema}{\parbox{\dimexpr\textwidth-2\fboxsep}{\color{white}\strut TEMA \thesection\quad #1}}}
+\titleformat{name=\section,numberless}[block]{\sffamily\bfseries\LARGE}{}{0pt}{\colorbox{ctema}{\parbox{\dimexpr\textwidth-2\fboxsep}{\color{white}\strut #1}}}
+\titleformat{\subsection}{\needspace{6\baselineskip}\sffamily\bfseries\large\color{cdef}}{\thesubsection}{0.6em}{#1}[\vspace{-2pt}{\color{cdef}\titlerule[0.6pt]}]
+\titleformat{\subsubsection}{\sffamily\bfseries\normalsize}{\thesubsubsection}{0.5em}{#1}
+\titlespacing*{\subsection}{0pt}{7pt}{2pt}
+\titlespacing*{\section}{0pt}{10pt}{5pt}
+\titlespacing*{\subsubsection}{0pt}{6pt}{2pt}
+\newcommand{\tema}[1]{\needspace{14\baselineskip}\section{#1}}
+
+% ---------- cabecera ----------
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily Manual-chuleta · Álgebra MPI1}
+\fancyhead[R]{\small\sffamily\leftmark}
+\fancyfoot[C]{\sffamily\thepage}
+\renewcommand{\sectionmark}[1]{\markboth{Tema \thesection: #1}{}}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ---------- macros ----------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\rg}{\operatorname{rg}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Gen}{\operatorname{Gen}}
+\newcommand{\Ker}{\operatorname{Ker}}
+\newcommand{\Img}{\operatorname{Im}}
+\newcommand{\Col}{\operatorname{Col}}
+\newcommand{\Fil}{\operatorname{Fil}}
+\newcommand{\Nul}{\operatorname{Nul}}
+\newcommand{\Adj}{\operatorname{Adj}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sm}[1]{\left(\begin{smallmatrix}#1\end{smallmatrix}\right)}
+\newcommand{\C}[2]{C_{#1}^{#2}}
+\newcommand{\pg}[1]{p.\,\pageref{#1}}
+\newcommand{\ver}[1]{$\to$ ver \S\ref{#1} (\pg{#1})}
+
+\begin{document}
+\input{m0}
+\input{m1}
+\input{m2}
+\input{m3}
+\input{m4}
+\input{m5}
+\input{m6}
+\input{m7}
+\end{document}

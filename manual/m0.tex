@@ -1,0 +1,137 @@
+%==================================================================== PORTADA E ÍNDICES
+\thispagestyle{empty}
+\begin{center}
+{\sffamily\bfseries\Huge Manual-chuleta de Álgebra}\\[4pt]
+{\sffamily\Large Matemáticas para la Ingeniería I · UFV · Ingeniería Informática}\\[2pt]
+{\color{gray}Definiciones, fórmulas, procedimientos y para qué sirve cada cosa, por temas}
+\end{center}
+
+\subsection*{Cómo usar este manual}
+\begin{enumerate}
+\item Busca la \textbf{palabra clave} de lo que te piden (inversa, determinante, núcleo, base, diagonalizar\dots) en el \textbf{índice de búsqueda} de abajo: te dice la sección y la página.
+\item En cada sección los apartados (título en color) siempre van en el mismo orden:\\
+{\color{cdef}\textbf{Definición}} (qué es) \ · \ {\color{cfor}\textbf{Fórmulas y propiedades}} \ · \ {\color{cpro}\textbf{Cómo se hace}} (pasos numerados) \ · \ {\color{cuso}\textbf{Para qué sirve}} \ · \ {\color{cojo}\textbf{Cuidado}} (trampas).
+\item Muchos ejercicios combinan varias cosas (por ejemplo, para diagonalizar hace falta un determinante, resolver un sistema y una inversa). Sigue los «$\to$ ver \S\dots» que llevan de una sección a otra.
+\item En el examen: escribe las operaciones de Gauss que haces ($F_2\to F_2-3F_1$) y justifica cada conclusión con la propiedad que usas.
+\end{enumerate}
+
+
+\subsection*{Índice de búsqueda: si necesito\dots\ $\to$ voy a}
+\small
+\renewcommand{\arraystretch}{1.12}
+\begin{multicols}{2}
+\raggedright
+\textbf{\color{cdef}Sistemas}\\
+Resolver un sistema (Gauss) \dotfill \S\ref{gauss}, \pg{gauss}\\
+Gauss–Jordan \dotfill \S\ref{gj}, \pg{gj}\\
+Clasificar SCD/SCI/SI \dotfill \S\ref{discusion}, \pg{discusion}\\
+Sistema con parámetro \dotfill \S\ref{param}, \pg{param}\\
+Homogéneo / soluciones no triviales \dotfill \S\ref{homog}, \pg{homog}\\
+Solución particular + homogénea \dotfill \S\ref{xpxh}, \pg{xpxh}\\
+Condiciones sobre $b$ / términos literales \dotfill \S\ref{condb}, \pg{condb}\\
+Construir sistema o escalonada de un tipo \dotfill \S\ref{construir}, \pg{construir}\\
+¿Es escalonada / reducida? \dotfill \S\ref{escal}, \pg{escal}\\
+Operaciones elementales \dotfill \S\ref{opel}, \pg{opel}\\
+Regla de Cramer \dotfill \S\ref{cramer}, \pg{cramer}\\[3pt]
+\textbf{\color{cdef}Matrices}\\
+Tipos de matrices, traza \dotfill \S\ref{tipos}, \pg{tipos}\\
+Producto / columna de un producto \dotfill \S\ref{producto}, \pg{producto}\\
+Potencias $A^k$ \dotfill \S\ref{potencias}, \pg{potencias}\\
+Traspuesta, simétrica \dotfill \S\ref{traspuesta}, \pg{traspuesta}\\
+Matrices que conmutan \dotfill \S\ref{conmutan}, \pg{conmutan}\\
+\textbf{Inversa} (G–J, $2\times2$, adjuntos) \dotfill \S\ref{inversa}, \pg{inversa}\\
+Ecuaciones matriciales $AX=B$ \dotfill \S\ref{inversa}, \pg{inversa}\\
+Matrices elementales, $EB=A$, $A=EFGR$ \dotfill \S\ref{elementales}, \pg{elementales}\\
+Rango \dotfill \S\ref{rango}, \pg{rango}\\
+Factorización LU, $PA=LU$ \dotfill \S\ref{lu}, \pg{lu}\\
+Información de $A=LU$ sin multiplicar \dotfill \S\ref{lu}, \pg{lu}\\
+Número de condición \dotfill \S\ref{condicion}, \pg{condicion}\\[3pt]
+\textbf{\color{cdef}Determinantes}\\
+\textbf{Determinante} $2\times2$, $3\times3$ \dotfill \S\ref{det}, \pg{det}\\
+Cofactores / desarrollo por fila \dotfill \S\ref{cofactores}, \pg{cofactores}\\
+Propiedades del determinante \dotfill \S\ref{propdet}, \pg{propdet}\\
+Determinante por Gauss \dotfill \S\ref{dettri}, \pg{dettri}\\
+Matriz adjunta \dotfill \S\ref{adjunta}, \pg{adjunta}\\
+Usos del determinante \dotfill \S\ref{usodet}, \pg{usodet}\\[3pt]
+\textbf{\color{cdef}Espacios vectoriales}\\
+¿Es espacio vectorial? (10 axiomas) \dotfill \S\ref{ev}, \pg{ev}\\
+\textbf{¿Es subespacio?} \dotfill \S\ref{sev}, \pg{sev}\\
+Combinación lineal \dotfill \S\ref{cl}, \pg{cl}\\
+Generado, sistema generador \dotfill \S\ref{gen}, \pg{gen}\\
+\textbf{Independencia lineal} / dependencia \dotfill \S\ref{li}, \pg{li}\\
+\textbf{Base y dimensión} \dotfill \S\ref{base}, \pg{base}\\
+Ecuaciones paramétricas e implícitas \dotfill \S\ref{implicitas}, \pg{implicitas}\\
+Coordenadas en una base \dotfill \S\ref{coord}, \pg{coord}\\
+\textbf{Cambio de base} \dotfill \S\ref{cambiobase}, \pg{cambiobase}\\
+Espacio fila, columna, nulo \dotfill \S\ref{nucleo}, \pg{nucleo}\\
+Teorema del rango \dotfill \S\ref{nucleo}, \pg{nucleo}\\
+Producto escalar, Gram–Schmidt \dotfill \S\ref{ortog}, \pg{ortog}\\
+Polinomios y matrices como vectores \dotfill \S\ref{polmat}, \pg{polmat}\\[3pt]
+\textbf{\color{cdef}Transformaciones lineales}\\
+\textbf{¿Es lineal?} \dotfill \S\ref{tl}, \pg{tl}\\
+\textbf{Matriz asociada} (canónica) \dotfill \S\ref{matcan}, \pg{matcan}\\
+Matriz con imágenes de otros vectores \dotfill \S\ref{matcan}, \pg{matcan}\\
+\textbf{Núcleo e imagen} \dotfill \S\ref{kerim}, \pg{kerim}\\
+Inyectiva / sobreyectiva / biyectiva \dotfill \S\ref{clasiftl}, \pg{clasiftl}\\
+Vector que se transforma en $w$ \dotfill \S\ref{preimagen}, \pg{preimagen}\\
+Clasificar $Ax=b$ con la imagen \dotfill \S\ref{preimagen}, \pg{preimagen}\\
+Construir TL con una propiedad \dotfill \S\ref{construirtl}, \pg{construirtl}\\
+Matriz de TL en otras bases \dotfill \S\ref{tlbases}, \pg{tlbases}\\
+Semejantes, equivalentes, congruentes \dotfill \S\ref{semejantes}, \pg{semejantes}\\
+TL con polinomios o matrices \dotfill \S\ref{tlpol}, \pg{tlpol}\\[3pt]
+\textbf{\color{cdef}Autovalores}\\
+Autovalor, autovector, $E_\lambda$ \dotfill \S\ref{autodef}, \pg{autodef}\\
+Vectores fijos / opuestos / triple / escalados \dotfill \S\ref{autodef}, \pg{autodef}\\
+\textbf{Polinomio característico}, Ruffini \dotfill \S\ref{polcar}, \pg{polcar}\\
+Autovectores, $m_a$, $m_g$ \dotfill \S\ref{autovec}, \pg{autovec}\\
+Propiedades (traza, det, triangular\dots) \dotfill \S\ref{propauto}, \pg{propauto}\\
+¿Es $v$ autovector? parámetros \dotfill \S\ref{propauto}, \pg{propauto}\\
+\textbf{¿Diagonalizable? Diagonalizar} \dotfill \S\ref{diag}, \pg{diag}\\
+Diagonalizable según parámetro \dotfill \S\ref{diag}, \pg{diag}\\
+\textbf{Potencia $A^n$}, límite \dotfill \S\ref{potdiag}, \pg{potdiag}\\
+Matriz a partir de autovalores/vectores \dotfill \S\ref{construirA}, \pg{construirA}\\
+Matriz no diagonalizable \dotfill \S\ref{construirA}, \pg{construirA}\\
+Simétricas, diagonalización ortogonal \dotfill \S\ref{simetrica}, \pg{simetrica}\\[3pt]
+\textbf{\color{cdef}Otros}\\
+Juegos (punto de silla, $2\times2$) \dotfill \S\ref{juegos}, \pg{juegos}\\
+Markov, vector estacionario \dotfill \S\ref{markov}, \pg{markov}\\
+Markov absorbente \dotfill \S\ref{absorb}, \pg{absorb}\\
+Verdadero / falso \dotfill \pg{vf}
+\end{multicols}
+\normalsize
+
+\subsection*{¿Qué me piden? $\to$ qué secciones combino}
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.42\textwidth}>{\raggedright\arraybackslash}p{0.54\textwidth}@{}}
+\toprule
+\textbf{Tipo de ejercicio} & \textbf{Secciones, en orden}\\\midrule
+\endhead
+Discutir un sistema con parámetro (sin Rouché) & \S\ref{gauss} Gauss $\to$ \S\ref{param} parámetro $\to$ \S\ref{discusion} lectura\\
+Resolver $Ax=b$ con LU & \S\ref{lu} (calcular LU, $Ly=b$, $Ux=y$)\\
+Dim. del espacio columna de una ampliada con parámetro & \S\ref{param} $\to$ \S\ref{nucleo} (base de $\Col$)\\
+Ampliada vista como TL (iny/sobre, núcleo, imagen) & \S\ref{matcan} ($n$, $m$) $\to$ \S\ref{clasiftl} $\to$ \S\ref{kerim}\\
+$Ax=b$ homogéneo, $\rg$ dado, construir ejemplo & \S\ref{homog} $\to$ \S\ref{nucleo} (teorema del rango) $\to$ \S\ref{construir}\\
+Escalonada con $k$ filas nulas: det, inversa, $Ax=b$ & \S\ref{rango} $\to$ \S\ref{propdet} $\to$ \S\ref{inversa} $\to$ \S\ref{discusion}\\
+¿$B$ es base? coordenadas / dependencia & \S\ref{base} $\to$ \S\ref{coord} (o \S\ref{li} relación)\\
+¿$u$ en el núcleo o en el espacio columna? & \S\ref{nucleo}\\
+¿$H$ es subespacio? dimensión & \S\ref{sev} $\to$ \S\ref{implicitas}\\
+Cambio de base entre bases & \S\ref{cambiobase} (+ \S\ref{inversa} si hay que invertir)\\
+Matriz de $T$ dadas imágenes & \S\ref{matcan} $\to$ \S\ref{clasiftl}\\
+Núcleo e imagen (cartesianas, paramétricas, base) & \S\ref{kerim} $\to$ \S\ref{implicitas}\\
+Clasificar $Ax=b$ conociendo $\Img f$ & \S\ref{preimagen}\\
+Matriz de $T$ en otras bases & \S\ref{tlbases} $\to$ \S\ref{cambiobase}\\
+Autovalores y autovectores de una TL & \S\ref{matcan} $\to$ \S\ref{polcar} $\to$ \S\ref{autovec}\\
+¿Diagonalizable? Diagonalizar, relación $A=PDP^{-1}$ & \S\ref{polcar} $\to$ \S\ref{autovec} $\to$ \S\ref{diag}\\
+Calcular $A^n$ ($A^{73}$, límite cuando $n\to\infty$) & \S\ref{diag} $\to$ \S\ref{inversa} ($P^{-1}$) $\to$ \S\ref{potdiag}\\
+Matriz con autovalores y autovectores dados; $p(\lambda)$, $\det$ & \S\ref{construirA} $\to$ \S\ref{inversa}\\
+Vectores fijos, opuestos, triples & \S\ref{autodef} $\to$ \S\ref{autovec}\\
+Diagonalizar ortogonalmente & \S\ref{simetrica} $\to$ \S\ref{ortog}\\
+Matriz $2\times2$ no diagonalizable & \S\ref{construirA}\\
+Matrices que conmutan con $A$ & \S\ref{conmutan} $\to$ \S\ref{gauss}\\
+Transformaciones elementales de una matriz e inversa & \S\ref{elementales}\\
+\bottomrule
+\end{longtable}
+
+\begin{multicols}{2}\small
+\tableofcontents
+\end{multicols}

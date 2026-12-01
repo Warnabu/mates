@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Chuleta MPI1 Álgebra</title>
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+body{margin:0;font-family:"DejaVu Sans Condensed","Arial Narrow",Arial,sans-serif;color:#000;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:210mm;height:297mm;padding:4mm 4mm 3.5mm;overflow:hidden;page-break-after:always;position:relative}
+.cols{column-count:3;column-gap:2.6mm;column-rule:0.3px solid #999;height:100%;column-fill:auto}
+.p1{font-size:var(--f1,7.0pt)}.p2{font-size:var(--f2,6.75pt)}
+.cols{line-height:1.2}
+h1{font-size:1.18em;margin:.35em 0 .15em;padding:.05em .3em;color:#fff;break-after:avoid}
+h2{font-size:1.02em;margin:.25em 0 .05em;border-bottom:.6px solid currentColor;break-after:avoid}
+.t1 h1{background:#1d4ed8}.t1 h2{color:#1d4ed8}
+.t2 h1{background:#b91c1c}.t2 h2{color:#b91c1c}
+.t3 h1{background:#047857}.t3 h2{color:#047857}
+.t4 h1{background:#7c3aed}.t4 h2{color:#7c3aed}
+.t5 h1{background:#c2410c}.t5 h2{color:#c2410c}
+.t6 h1{background:#374151}.t6 h2{color:#374151}
+.rc h1{background:#000}
+p{margin:0 0 .12em}
+ul{margin:0 0 .1em;padding-left:.9em}li{margin:0}
+.k{font-weight:700}
+.w{color:#b91c1c;font-weight:700}
+.box{border:.6px solid #555;padding:.1em .25em;margin:.1em 0;background:#f3f4f6}
+.r{margin:0 0 .16em;padding-left:.2em;border-left:1.6px solid #888}
+.r b:first-child{display:inline}
+.r .q{font-weight:700;text-decoration:underline}
+sub,sup{font-size:.72em;line-height:0}
+.leg{font-size:.92em;border:.6px solid #000;padding:.1em .3em;margin-bottom:.15em}
+.m{font-family:"DejaVu Sans Mono",monospace;font-size:.95em;letter-spacing:-.2px}
+</style></head><body>
+
+<!-- ======================= PÁGINA 1: FORMULARIO ======================= -->
+<div class="page"><div class="cols p1">
+<div class="leg"><b>Notación:</b> m filas/ecuaciones · n columnas/incógnitas · r = rg = nº pivotes · ν = nulidad = dim N · e<sub>j</sub> canónicos · LI/LD = lin. (in)dependiente · ⚠ = trampa típica. <b>Indica SIEMPRE la operación</b> (F<sub>2</sub>→F<sub>2</sub>−3F<sub>1</sub>) y razona: sin razonar &lt;50 % de nota.</div>
+
+<div class="t1">
+<h1>1 · SISTEMAS LINEALES</h1>
+<p><b>SL</b> m×n: Ax=b · A coeficientes (m×n) · A*=(A|b) ampliada m×(n+1) · x∈ℝ<sup>n</sup>.</p>
+<p><b>Tipos:</b> SCD (1 sol.) · SCI (∞) · SI (ninguna). Compatible = SCD o SCI. ⚠ Nunca exactamente 2 soluciones (si hay 2, hay ∞).</p>
+<h2>Operaciones elementales por filas</h2>
+<p>① F<sub>i</sub>↔F<sub>j</sub> ② F<sub>i</sub>→kF<sub>i</sub> (k≠0) ③ F<sub>i</sub>→F<sub>i</sub>+kF<sub>j</sub>. Dan sistemas <b>equivalentes</b> (mismas soluciones). Se aplican a TODA la fila de (A|b).</p>
+<h2>Escalonada / reducida</h2>
+<p><b>Escalonada:</b> filas nulas abajo · pivote (1er nº ≠0 de la fila) de cada fila más a la derecha que el de la anterior · ceros debajo de cada pivote · (convención del curso: <b>pivote = 1</b>). <b>Reducida</b> (Gauss–Jordan): además pivotes = 1 y únicos no nulos de su columna (ceros encima). Toda matriz es equivalente a una escalonada; la reducida es única.</p>
+<p><b>Gauss:</b> escalonar + sustitución hacia atrás. <b>Gauss–Jordan:</b> hasta la reducida y se lee la solución.</p>
+<h2>Discusión (sin Rouché ni det.)</h2>
+<div class="box">Fila (0 … 0 | c), c≠0 ⇒ <b>SI</b>.<br>Sin esa fila: r = n ⇒ <b>SCD</b> · r &lt; n ⇒ <b>SCI</b> con n−r parámetros (variables sin pivote = libres).<br>Fila (0…0|0) ⇒ ecuación 0=0 redundante (no da nada).</div>
+<p>⚠ (0 0 0 5 | 0) NO es contradicción: pivote en x<sub>4</sub> ⇒ x<sub>4</sub>=0.</p>
+<p><b>Rouché–Frobenius</b> (solo si lo dejan): rgA=rgA*=n SCD; rgA=rgA*&lt;n SCI; rgA≠rgA* SI.</p>
+<p><b>Parámetro:</b> nunca dividir por una expresión con parámetro sin anotar «≠0»; los valores que anulan un pivote se estudian aparte <b>sustituyéndolos en la matriz</b> y re-escalonando. Resumen en tabla (valor → tipo).</p>
+<p><b>Dimensiones:</b> m&lt;n ⇒ nunca SCD (SCI o SI). SCD exige r=n ≤ m. Un sistema de 1 ecuación ax+by=c con (a,b)≠(0,0) siempre es compatible.</p>
+<h2>Homogéneos Ax=0</h2>
+<p>Siempre compatibles (x=0, solución trivial). SCD (solo trivial) ⇔ r=n · SCI ⇔ r&lt;n · si n&gt;m ⇒ SCI seguro. Conjunto solución = <b>N(A)</b>, SEV de ℝ<sup>n</sup>, dim = n−r.</p>
+<p><b>No homogéneo:</b> x = x<sub>p</sub> + x<sub>h</sub> (particular + solución del homogéneo). Si x<sub>1</sub>,x<sub>2</sub> resuelven Ax=b ⇒ x<sub>1</sub>−x<sub>2</sub> resuelve Ax=0 (A(x<sub>1</sub>−x<sub>2</sub>)=b−b=0). x<sub>p</sub>: libres = 0.</p>
+<p><b>Cuadrado n×n:</b> SCD ∀b ⇔ r=n ⇔ |A|≠0 ⇔ A invertible ⇒ x=A<sup>−1</sup>b. Si su escalonada tiene alguna fila nula ⇒ para <b>ningún</b> b hay solución única (SI o SCI según b).</p>
+<p><b>Condiciones sobre b:</b> escalonar (A|b<sub>1</sub>…b<sub>m</sub>) con b genérico; cada fila nula de A da «expresión en b = 0».</p>
+</div>
+
+<div class="t2">
+<h1>2 · MATRICES</h1>
+<p>A=(a<sub>ij</sub>)<sub>m×n</sub>, i fila, j columna. Tipos: fila, columna, cuadrada, nula, diagonal, escalar (kI), identidad I, triangular sup./inf., <b>simétrica</b> A<sup>T</sup>=A (a<sub>ij</sub>=a<sub>ji</sub>), antisimétrica A<sup>T</sup>=−A. Iguales ⇔ mismo tamaño y entradas.</p>
+<h2>Operaciones</h2>
+<p><b>Suma</b> (mismo tamaño): conmutativa, asociativa, A+0=A, A+(−A)=0. <b>Escalar</b> αA entrada a entrada; α(A+B)=αA+αB, (α+β)A=αA+βA, 1·A=A.</p>
+<p><b>Producto</b> A<sub>m×n</sub>B<sub>n×p</sub>=C<sub>m×p</sub>, c<sub>ij</sub>=Σ<sub>k</sub>a<sub>ik</sub>b<sub>kj</sub> (fila i · col j). Asociativo, distributivo, AI=IA=A. ⚠ <b>NO conmutativo</b>; AB=0 ⇏ A=0 o B=0; AB=AC ⇏ B=C (salvo A invertible). (A+B)²=A²+AB+BA+B²; (AB)²=A²B² solo si AB=BA.</p>
+<p><b>3 lecturas del producto:</b> ① fila·columna. ② <b>Ax = x<sub>1</sub>a<sub>1</sub>+…+x<sub>n</sub>a<sub>n</sub></b> (C.L. de columnas) ⇒ Ax=b compatible ⇔ b∈Col(A); columna j de AB = A·(col j de B). ③ fila i de AB = (fila i de A)·B (C.L. de filas de B).</p>
+<p><b>Potencias:</b> A<sup>k</sup>=A·…·A, A<sup>0</sup>=I; diagonal: D<sup>k</sup>=diag(d<sub>i</sub><sup>k</sup>); A=PDP<sup>−1</sup> ⇒ A<sup>k</sup>=PD<sup>k</sup>P<sup>−1</sup>.</p>
+<p><b>Traspuesta:</b> (A<sup>T</sup>)<sup>T</sup>=A, (A+B)<sup>T</sup>=A<sup>T</sup>+B<sup>T</sup>, (αA)<sup>T</sup>=αA<sup>T</sup>, <b>(AB)<sup>T</sup>=B<sup>T</sup>A<sup>T</sup></b>, (A<sup>−1</sup>)<sup>T</sup>=(A<sup>T</sup>)<sup>−1</sup>. AA<sup>T</sup>, A<sup>T</sup>A, A+A<sup>T</sup> simétricas. A simétrica ⇒ A<sup>k</sup> y cualquier polinomio en A (2A²−3A+I) simétricos.</p>
+<p><b>Producto escalar</b> u·v=Σu<sub>i</sub>v<sub>i</sub>=u<sup>T</sup>v (escalar): u·v=v·u, u·(v+w)=u·v+u·w, (αu)·v=α(u·v). ‖v‖=√(v·v). Ortogonales ⇔ u·v=0. Unitario: v/‖v‖.</p>
+<p><b>Conmutar:</b> AX=XA con X de incógnitas; igualar entrada a entrada ⇒ sistema homogéneo.</p>
+<h2>Inversa</h2>
+<p>AA<sup>−1</sup>=A<sup>−1</sup>A=I, única. <b>Existe ⇔</b> cuadrada y rg=n ⇔ |A|≠0 ⇔ reducida = I ⇔ producto de elementales ⇔ Ax=0 solo trivial (regular / no singular / invertible).</p>
+<p>(AB)<sup>−1</sup>=B<sup>−1</sup>A<sup>−1</sup> · (A<sup>−1</sup>)<sup>−1</sup>=A · (kA)<sup>−1</sup>=A<sup>−1</sup>/k · (A<sup>k</sup>)<sup>−1</sup>=(A<sup>−1</sup>)<sup>k</sup> · AB=I (cuadradas) ⇒ B=A<sup>−1</sup>.</p>
+<p class="box"><b>(A | I) → Gauss–Jordan → (I | A<sup>−1</sup>)</b>. Fila nula a la izquierda ⇒ NO invertible.<br>2×2: (a b; c d)<sup>−1</sup> = <sup>1</sup>⁄<sub>ad−bc</sub>·(d −b; −c a). Adjunta: A<sup>−1</sup>=<sup>1</sup>⁄<sub>|A|</sub>(Adj A)<sup>T</sup>.</p>
+<p><b>Ecuaciones:</b> AX=B ⇒ X=A<sup>−1</sup>B · XA=B ⇒ X=BA<sup>−1</sup> (⚠ el lado importa).</p>
+<h2>Matrices elementales</h2>
+<p>E = I tras <b>una</b> operación de fila. Hacer esa operación a A ⇔ <b>E·A</b> (E a la izquierda). Todas invertibles y su inversa es elemental: (F<sub>i</sub>↔F<sub>j</sub>)<sup>−1</sup>=F<sub>i</sub>↔F<sub>j</sub> · (F<sub>i</sub>→kF<sub>i</sub>)<sup>−1</sup>=F<sub>i</sub>→<sup>1</sup>⁄<sub>k</sub>F<sub>i</sub> · (F<sub>i</sub>→F<sub>i</sub>+kF<sub>j</sub>)<sup>−1</sup>=F<sub>i</sub>→F<sub>i</sub>−kF<sub>j</sub>.</p>
+<p><b>Lectura:</b> entrada k en (i,i) ⇒ F<sub>i</sub>→kF<sub>i</sub>; entrada k en (i,j), i≠j ⇒ F<sub>i</sub>→F<sub>i</sub>+kF<sub>j</sub>; filas de I permutadas ⇒ intercambio. I con varios k bajo la diagonal <b>en una misma columna</b> j ⇒ varias F<sub>i</sub>→F<sub>i</sub>+kF<sub>j</sub>; su inversa = mismos sitios con signo cambiado.</p>
+<p>E<sub>k</sub>…E<sub>1</sub>A=U ⇒ <b>A=E<sub>1</sub><sup>−1</sup>…E<sub>k</sub><sup>−1</sup>U</b>; si U=I: A<sup>−1</sup>=E<sub>k</sub>…E<sub>1</sub>. Deshacer: la última operación primero. A y B <b>equivalentes por filas</b> (A∼B) ⇔ A=EB, E producto de elementales.</p>
+<h2>Factorización LU</h2>
+<p>A=LU, L triangular inferior, U triangular sup. (escalonada). Existe sin intercambios si en Gauss nunca hace falta F<sub>i</sub>↔F<sub>j</sub> (ningún pivote 0). <b>Normalizada:</b> L con <b>1 en la diagonal</b> y, bajo ella, l<sub>ij</sub> = multiplicador usado en F<sub>i</sub>→F<sub>i</sub>−l<sub>ij</sub>F<sub>j</sub>; U = escalonada sin escalar filas. (Variante de los boletines: U con 1 en la diagonal y L guarda pivotes; ambas válidas, di cuál usas.) A no singular ⇒ LU normalizada única.</p>
+<p class="box">Ax=b ⇒ L(Ux)=b: <b>① Ly=b</b> (hacia delante) <b>② Ux=y</b> (hacia atrás). Con intercambios: <b>PA=LU</b>, Ly=Pb.</p>
+<p>Con A=LU (L invertible): rgA=rgU · N(A)=N(U) · F(A)=F(U) · |A|=|L||U| · tamaño A = filas L × columnas U.</p>
+<p><b>Rango:</b> nº filas no nulas de una escalonada = nº pivotes = nº filas LI = nº columnas LI = orden del mayor menor ≠0. rgA=rgA<sup>T</sup> ≤ min(m,n).</p>
+<p><b>Número de condición</b> κ(A)=‖A‖·‖A<sup>−1</sup>‖≥1: ≈1 bien condicionada; ≫1 mal condicionada (pequeños cambios en b o A ⇒ grandes cambios en x).</p>
+<h2>Determinantes (sin Sarrus)</h2>
+<p>|a b; c d|=ad−bc. <b>Cofactor</b> C<sub>ij</sub>=(−1)<sup>i+j</sup>M<sub>ij</sub> (M<sub>ij</sub>: det quitando fila i y col j). Signos (+ − +; − + −; + − +). <b>|A|=Σ<sub>j</sub>a<sub>ij</sub>C<sub>ij</sub></b> por cualquier fila (o columna): elige la de más ceros.</p>
+<p><b>Propiedades:</b> |A<sup>T</sup>|=|A| (lo de filas vale para columnas) · F<sub>i</sub>↔F<sub>j</sub> cambia el signo · F<sub>i</sub>→kF<sub>i</sub> multiplica por k · <b>F<sub>i</sub>→F<sub>i</sub>+kF<sub>j</sub> no cambia</b> · fila nula, dos iguales o proporcionales ⇒ 0 · triangular/diagonal = producto de la diagonal · |kA|=k<sup>n</sup>|A| · |AB|=|A||B| · |A<sup>−1</sup>|=1/|A| · |A<sup>k</sup>|=|A|<sup>k</sup> · lineal en cada fila (fila suma ⇒ suma de dets) · factor común de una fila sale fuera.</p>
+<p>Por Gauss: |A| = (−1)<sup>nº intercambios</sup>·(∏ pivotes de U)/(∏ factores k usados en F<sub>i</sub>→kF<sub>i</sub>). Escalonada de A cuadrada con fila nula ⇔ |A|=0.</p>
+<p>|A|=0 ⇔ filas (columnas) LD ⇔ rg&lt;n ⇔ no invertible ⇔ λ=0 autovalor.</p>
+</div>
+
+<div class="t3">
+<h1>3 · ESPACIOS VECTORIALES</h1>
+<p><b>EV</b> (V,+,·) cumple 10 axiomas ∀u,v,w∈V, α,β∈ℝ: ① u+v∈V ② u+v=v+u ③ (u+v)+w=u+(v+w) ④ ∃0: u+0=u ⑤ ∃−u: u+(−u)=0 ⑥ αu∈V ⑦ α(u+v)=αu+αv ⑧ (α+β)u=αu+βu ⑨ α(βu)=(αβ)u ⑩ 1·u=u. Consecuencias: 0·u=0, α0=0, (−1)u=−u, αu=0 ⇒ α=0 o u=0.</p>
+<p><b>Ejemplos:</b> ℝ<sup>n</sup> · M<sub>m×n</sub> · P<sub>n</sub> (polinomios grado ≤n) · C[a,b] (funciones continuas), con suma y escalar habituales.</p>
+<h2>Subespacio (SEV)</h2>
+<div class="box">H⊆V es SEV ⇔ <b>0∈H</b> y <b>αu+βv∈H</b> ∀u,v∈H, ∀α,β (cierre suma + cierre producto).</div>
+<p><b>Atajos:</b> soluciones de un sistema lineal <b>homogéneo</b> ⇒ SEV (es un núcleo) · Gen{v<sub>1</sub>…v<sub>k</sub>} ⇒ SEV · ecuación lineal con término ≠0 (2x+5z=5) ⇒ 0∉H ⇒ NO · ecuación no lineal (xy=0, x², |x|) ⇒ suele ser NO: contraejemplo con vectores <b>de H</b> cuya suma (o múltiplo) sale de H. ⚠ 0∈H es <b>necesario, no suficiente</b>.</p>
+<h2>Combinación lineal, generador, LI</h2>
+<p>v es C.L. de v<sub>1</sub>…v<sub>k</sub> ⇔ <b>(v<sub>1</sub> … v<sub>k</sub> | v) compatible</b> (vectores en columnas); la solución son los coeficientes.</p>
+<p><b>Gen{v<sub>i</sub>}</b>=L(S)=todas sus C.L. · <b>Generador</b> de V ⇔ Gen=V ⇔ rg(v<sub>1</sub>…v<sub>k</sub>)=dimV (pivote en cada fila).</p>
+<p><b>LI</b> ⇔ c<sub>1</sub>v<sub>1</sub>+…+c<sub>k</sub>v<sub>k</sub>=0 solo con c=0 ⇔ rg(v<sub>1</sub>…v<sub>k</sub>)=k (pivote en cada columna) ⇔ (k=n en ℝ<sup>n</sup>) |v<sub>1</sub>…v<sub>n</sub>|≠0. <b>LD</b> ⇔ alguno es C.L. de los demás. 2 vectores LD ⇔ proporcionales. Contiene 0 ⇒ LD. k&gt;n vectores de ℝ<sup>n</sup> ⇒ LD. ≤n LI en ℝ<sup>n</sup> como máximo.</p>
+<h2>Base y dimensión</h2>
+<p><b>Base</b> = LI + generador; cada v tiene coordenadas <b>únicas</b>. Base no única. <b>dim</b> = nº de vectores de cualquier base: dimℝ<sup>n</sup>=n · dimP<sub>n</sub>=n+1 · dimM<sub>m×n</sub>=mn · dim{0}=0 (base ∅). Canónicas: e<sub>i</sub>; {1,x,…,x<sup>n</sup>}; E<sub>ij</sub> (un 1).</p>
+<p>dimV=n: n vectores LI ⇒ base · n generadores ⇒ base · &gt;n ⇒ LD · &lt;n ⇒ no generan. H SEV de V: dimH ≤ dimV, igual ⇒ H=V.</p>
+<p><b>Polinomios/matrices:</b> trabajar con el vector de coeficientes/entradas en la base canónica (orden fijo) y aplicar todo lo de ℝ<sup>n</sup>. p'(x): derivada (a<sub>0</sub>+a<sub>1</sub>x+a<sub>2</sub>x²+a<sub>3</sub>x³)'=a<sub>1</sub>+2a<sub>2</sub>x+3a<sub>3</sub>x².</p>
+<h2>Ecuaciones de un SEV</h2>
+<p><b>Paramétricas</b> (x=αu+βv…) ↔ <b>implícitas/cartesianas</b> (ecuaciones homogéneas). <b>dim = nº parámetros (indep.) = n − nº ecuaciones implícitas indep.</b> (plano de ℝ³: 1 ec., dim 2; recta: 2 ec., dim 1).</p>
+<p><b>Implícitas de Gen{v<sub>i</sub>}:</b> (v<sub>1</sub> … v<sub>k</sub> | x<sub>1</sub>…x<sub>n</sub>) → escalonar → cada fila con la parte izquierda nula da «expresión en x = 0». (Equivale: rg(v<sub>1</sub>…v<sub>r</sub>,x)=r ⇒ menores de orden r+1 = 0.)</p>
+<p><b>Paramétricas/base de implícitas:</b> resolver el sistema homogéneo; base = vector que acompaña a cada parámetro.</p>
+<h2>Coordenadas y cambio de base</h2>
+<p>(v)<sub>B</sub>=(c<sub>1</sub>…c<sub>n</sub>) ⇔ v=c<sub>1</sub>b<sub>1</sub>+…+c<sub>n</sub>b<sub>n</sub> ⇔ <b>B·(v)<sub>B</sub>=v</b> (B = vectores de la base en columnas).</p>
+<div class="box"><b>C<sub>B<sub>1</sub></sub><sup>B<sub>2</sub></sup> = B<sub>2</sub><sup>−1</sup>B<sub>1</sub></b> (pasa coordenadas de B<sub>1</sub> a B<sub>2</sub>): columna j = (b<sub>1j</sub>)<sub>B<sub>2</sub></sub>.  (v)<sub>B<sub>2</sub></sub>=C<sub>B<sub>1</sub></sub><sup>B<sub>2</sub></sup>(v)<sub>B<sub>1</sub></sub>.<br>Cálculo: <b>(B<sub>2</sub> | B<sub>1</sub>) → G–J → (I | C<sub>B<sub>1</sub></sub><sup>B<sub>2</sub></sup>)</b> (destino a la izquierda).<br>C<sub>B<sub>2</sub></sub><sup>B<sub>1</sub></sup>=(C<sub>B<sub>1</sub></sub><sup>B<sub>2</sub></sup>)<sup>−1</sup> · B→canónica: matriz B · canónica→B: B<sup>−1</sup> · <b>C<sub>B<sub>2</sub></sub><sup>B<sub>3</sub></sup>C<sub>B<sub>1</sub></sub><sup>B<sub>2</sub></sup>=C<sub>B<sub>1</sub></sub><sup>B<sub>3</sub></sup></b> (se lee de derecha a izquierda).</div>
+<p>Notación libro: M(B<sub>1</sub>,B<sub>2</sub>)=C<sub>B<sub>1</sub></sub><sup>B<sub>2</sub></sup>. Si dan a<sub>j</sub>=Σ c<sub>ij</sub>b<sub>i</sub>, los coeficientes de a<sub>j</sub> van en la <b>columna j</b> ⇒ matriz de paso A→B. Matriz de cambio siempre invertible.</p>
+<h2>Espacios de una matriz A<sub>m×n</sub></h2>
+<p><b>F(A)</b>=Gen(filas) ⊆ℝ<sup>n</sup> · <b>C(A)</b>=Col(A)=Im(A)=Gen(columnas) ⊆ℝ<sup>m</sup> · <b>N(A)</b>={x: Ax=0} ⊆ℝ<sup>n</sup> (⚠ no ℝ<sup>m</sup>).</p>
+<div class="box">Base F(A): filas no nulas de la escalonada. Base C(A): columnas de la A <b>ORIGINAL</b> en posiciones pivote (⚠ las de la escalonada no). Base N(A): resolver Ax=0, un vector por libre (esa libre=1, otras libres=0).<br><b>dimF = dimC = rgA · ν(A)=dimN(A) · rgA + ν(A) = n</b> (teorema del rango).</div>
+<p>Gauss por filas conserva F(A) y N(A), NO C(A). b∈C(A) ⇔ Ax=b compatible (⚠ C(A) no es el conjunto solución). u∈N(A) ⇔ Au=0. A cuadrada: invertible ⇔ N(A)={0}. Ampliada (A|b) vista como matriz: su C tiene n+1 columnas y b puede ser columna pivote.</p>
+<h2>Ortogonalidad</h2>
+<p><b>Gram–Schmidt:</b> u<sub>1</sub>=v<sub>1</sub> · u<sub>2</sub>=v<sub>2</sub>−<sup>v<sub>2</sub>·u<sub>1</sub></sup>⁄<sub>u<sub>1</sub>·u<sub>1</sub></sub>u<sub>1</sub> · u<sub>3</sub>=v<sub>3</sub>−<sup>v<sub>3</sub>·u<sub>1</sub></sup>⁄<sub>u<sub>1</sub>·u<sub>1</sub></sub>u<sub>1</sub>−<sup>v<sub>3</sub>·u<sub>2</sub></sup>⁄<sub>u<sub>2</sub>·u<sub>2</sub></sub>u<sub>2</sub> · ortonormal: w<sub>i</sub>=u<sub>i</sub>/‖u<sub>i</sub>‖. <b>Q ortogonal</b> ⇔ columnas ortonormales ⇔ Q<sup>T</sup>Q=I ⇔ Q<sup>−1</sup>=Q<sup>T</sup>. Complemento ortogonal de Gen{u<sub>i</sub>}: {x: x·u<sub>i</sub>=0 ∀i}.</p>
+</div>
+
+<div class="t4">
+<h1>4 · TRANSFORMACIONES LINEALES</h1>
+<div class="box">T:V→W lineal ⇔ <b>T(u+v)=T(u)+T(v)</b> y <b>T(αu)=αT(u)</b> ⇔ T(αu+βv)=αT(u)+βT(v). Consecuencias: <b>T(0)=0</b>, T(Σα<sub>i</sub>v<sub>i</sub>)=Σα<sub>i</sub>T(v<sub>i</sub>), T(SEV)=SEV.</div>
+<p>T(0)≠0 ⇒ NO lineal (términos constantes: x+1, f(x)=ax+b con b≠0). Productos/potencias/funciones (xy, x², cos x, e<sup>x</sup>, |x|) ⇒ NO lineal (contraejemplo). Toda T(x)=Ax es lineal. Ejemplos: identidad T(v)=v, nula T(v)=0.</p>
+<p><b>Matriz canónica</b> A<sub>m×n</sub> de T:ℝ<sup>n</sup>→ℝ<sup>m</sup>: <b>columna j = T(e<sub>j</sub>)</b>; fila i = coeficientes de la componente i. T(v)=Av. n = nº columnas = dim partida; m = nº filas = dim llegada. Basta conocer las imágenes de una base.</p>
+<p>Si dan imágenes de una base no canónica {u<sub>j</sub>}: e<sub>j</sub> como C.L. de los u<sub>j</sub> + linealidad, o <b>A = Y·X<sup>−1</sup></b> (X: u<sub>j</sub> en columnas, Y: T(u<sub>j</sub>) en columnas).</p>
+<h2>Núcleo, imagen, dimensiones</h2>
+<p><b>Ker T</b>=nu(T)={v∈V: T(v)=0}=N(A) ⊆ V · <b>Im T</b>={T(v)}=C(A)=Gen{T(b<sub>1</sub>)…T(b<sub>n</sub>)} ⊆ W.</p>
+<div class="box"><b>dim V = dim Ker T + dim Im T</b>  (n = ν + rgA), dim Im T = rgA.</div>
+<p><b>Inyectiva</b> (monomorfismo) ⇔ KerT={0} ⇔ ν=0 ⇔ rgA=n (pivote en cada columna). Imposible si n&gt;m.<br><b>Sobreyectiva</b> (epimorfismo) ⇔ ImT=W ⇔ rgA=m (pivote en cada fila). Imposible si n&lt;m.<br><b>Biyectiva</b> (isomorfismo) ⇔ ambas ⇔ n=m=rgA ⇔ A invertible (T<sup>−1</sup> tiene matriz A<sup>−1</sup>). Si n=m: inyectiva ⇔ sobreyectiva.<br><b>Endomorfismo:</b> V→V · <b>automorfismo:</b> endomorfismo biyectivo. V≅W (isomorfos) ⇔ dimV=dimW (sus bases tienen igual nº de vectores).</p>
+<p>Ax=b compatible ⇔ <b>b∈ImT</b> (b cumple las ecuaciones implícitas de Im). Si lo es: rg=n SCD, rg&lt;n SCI; soluciones = v<sub>p</sub>+KerT. x∈Ker ⇒ T(x+v)=T(v).</p>
+<p><b>Construir rango r:</b> m×n con I<sub>r</sub> en la esquina y ceros (o escalonada con r pivotes).</p>
+<h2>Matriz en otras bases</h2>
+<div class="box"><b>A<sub>B<sub>1</sub></sub><sup>B<sub>2</sub></sup></b>=M(T,B<sub>1</sub>,B<sub>2</sub>): <b>columna j = (T(b<sub>1j</sub>))<sub>B<sub>2</sub></sub></b>. (T(v))<sub>B<sub>2</sub></sub>=A<sub>B<sub>1</sub></sub><sup>B<sub>2</sub></sup>(v)<sub>B<sub>1</sub></sub>.<br><b>A<sub>B<sub>1</sub></sub><sup>B<sub>2</sub></sup>=B<sub>2</sub><sup>−1</sup>·A·B<sub>1</sub></b> (A canónica) ⇔ A=B<sub>2</sub>A<sub>B<sub>1</sub></sub><sup>B<sub>2</sub></sup>B<sub>1</sub><sup>−1</sup>.<br>General: <b>A<sub>D<sub>1</sub></sub><sup>D<sub>2</sub></sup>=C<sub>B<sub>2</sub></sub><sup>D<sub>2</sub></sup>·A<sub>B<sub>1</sub></sub><sup>B<sub>2</sub></sup>·C<sub>D<sub>1</sub></sub><sup>B<sub>1</sub></sup></b> (partida a la derecha, llegada a la izquierda).</div>
+<p>Cálculo: (B<sub>2</sub> | T(b<sub>1</sub>)…T(b<sub>n</sub>)) → G–J → (I | A<sub>B<sub>1</sub></sub><sup>B<sub>2</sub></sup>). Tamaño m×n y rango no cambian con las bases. Endomorfismo con la misma base B: A<sub>B</sub>=B<sup>−1</sup>AB.</p>
+<p><b>Equivalentes:</b> B=Q<sup>−1</sup>AP (misma T, bases distintas en V y W; ⇔ mismo tamaño y rango) · <b>Semejantes:</b> B=P<sup>−1</sup>AP (mismo endomorfismo, misma base en partida y llegada): mismo det, traza, rango, polinomio caract. y autovalores; autovectores v ↦ P<sup>−1</sup>v (⚠ no los mismos) · <b>Congruentes:</b> B=P<sup>T</sup>AP (formas bilineales/cuadráticas).</p>
+</div>
+</div></div>
+
+<!-- ======================= PÁGINA 2 ======================= -->
+<div class="page"><div class="cols p2">
+<div class="t5">
+<h1>5 · AUTOVALORES Y DIAGONALIZACIÓN</h1>
+<div class="box"><b>Av=λv, v≠0</b> ⇔ (A−λI)v=0. λ autovalor (valor propio/característico), v autovector. <b>E<sub>λ</sub>=V(λ)=N(A−λI)</b> = subespacio propio (SEV: autovectores + 0). T(v)=λv: «vectores que se transforman en una versión escalada de sí mismos» = E<sub>λ</sub>, factor de escala = λ.</div>
+<p><b>Polinomio característico</b> p(λ)=|A−λI| (grado n); autovalores = raíces de p(λ)=0 (ec. característica). 2×2: <b>λ²−tr(A)λ+|A|</b>. 3×3: −λ³+tr·λ²−(suma de menores principales 2×2)λ+|A|. Factorizar: desarrollar por fila/col con ceros, sacar factor (λ−c) común, Ruffini con divisores de |A|.</p>
+<p><b>Σλ<sub>i</sub>=tr A · ∏λ<sub>i</sub>=|A|</b> · λ=0 autovalor ⇔ |A|=0 · triangular/diagonal ⇒ autovalores = diagonal (sin determinantes) · A<sup>k</sup>: λ<sup>k</sup>; A<sup>−1</sup>: 1/λ; A+cI: λ+c (mismos autovectores) · A<sup>T</sup>: mismos λ · rg A=1 ⇒ λ=0 (mult. n−1) y λ=trA · todas las filas suman s ⇒ λ=s, v=(1,…,1) · kv (k≠0) también es autovector.</p>
+<p>2×2 autovalores reales ⇔ discriminante <b>tr² − 4|A| ≥ 0</b>; raíces complejas ⇒ no diagonalizable en ℝ.</p>
+<p><b>m<sub>a</sub>(λ)</b> (algebraica/aritmética) = multiplicidad como raíz · <b>m<sub>g</sub>(λ)</b> (geométrica) = dimE<sub>λ</sub> = <b>n − rg(A−λI)</b> · <b>1 ≤ m<sub>g</sub> ≤ m<sub>a</sub></b> (m<sub>a</sub>=1 ⇒ m<sub>g</sub>=1).</p>
+<h2>Diagonalización</h2>
+<div class="box"><b>Diagonalizable</b> ⇔ ∃P invertible: <b>P<sup>−1</sup>AP=D</b> ⇔ n autovectores LI ⇔ todos los λ reales y <b>m<sub>g</sub>(λ)=m<sub>a</sub>(λ) ∀λ</b> (Σm<sub>g</sub>=n).<br><b>P</b>=(v<sub>1</sub>|…|v<sub>n</sub>) autovectores en columnas · <b>D</b>=diag(λ<sub>1</sub>…λ<sub>n</sub>) en el MISMO orden · A=PDP<sup>−1</sup> · A<sup>k</sup>=PD<sup>k</sup>P<sup>−1</sup>. Comprobar: AP=PD.</div>
+<p>n autovalores distintos ⇒ diagonalizable (suficiente, no necesario). Autovectores de λ distintos son LI. Solo hay que mirar los λ repetidos. Único λ con m<sub>a</sub>=n: diagonalizable ⇔ A=λI. ⚠ P y D no únicas (orden, múltiplos, base de E<sub>λ</sub>) · diagonalizable ⇏ invertible (λ=0) ni columnas LI · semejante a diagonalizable ⇒ diagonalizable · semejantes ⇒ mismos λ, mismo det (una singular ⇒ la otra), NO mismos autovectores.</p>
+<p><b>Simétrica</b> (A=A<sup>T</sup>): λ reales, SIEMPRE diagonalizable, autovectores de λ distintos <b>ortogonales</b>; diagonalizable ortogonalmente: <b>Q<sup>T</sup>AQ=D</b>, A=QDQ<sup>T</sup>, Q = autovectores ortonormales (Gram–Schmidt dentro de cada E<sub>λ</sub> con dim&gt;1, luego normalizar todos). Conocidos todos los E<sub>λ</sub> menos uno ⇒ el que falta = complemento ortogonal.</p>
+<p>No diagonalizable 2×2 con λ único: (λ 1; 0 λ) (m<sub>a</sub>=2, m<sub>g</sub>=1, E<sub>λ</sub>=Gen{(1,0)}).</p>
+</div>
+<div class="t6">
+<h1>6 · JUEGOS Y MARKOV (cap. 9 libro)</h1>
+<p><b>Vector de probabilidad:</b> fila p, componentes ≥0 que suman 1. <b>Juego suma cero</b>, matriz de pagos A<sub>m×n</sub> (gana R = filas, pierde C = columnas).</p>
+<p><b>Estrategia pura / punto de silla:</b> a<sub>ij</sub> mínimo de su fila y máximo de su columna (máx de mínimos de fila = mín de máximos de columna) ⇒ juego estrictamente determinado, valor v=a<sub>ij</sub>, R juega fila i, C col j. <b>Dominancia:</b> quitar filas ≤ otra fila (componente a componente) y columnas ≥ otra columna.</p>
+<p><b>Mixta:</b> p (R, fila) y q (C, columna): pago esperado <b>E=pAq</b>. 2×2 sin punto de silla (a<sub>11</sub> a<sub>12</sub>; a<sub>21</sub> a<sub>22</sub>), Δ=a<sub>11</sub>+a<sub>22</sub>−a<sub>12</sub>−a<sub>21</sub>: <b>p<sub>0</sub>=((a<sub>22</sub>−a<sub>21</sub>)/Δ, (a<sub>11</sub>−a<sub>12</sub>)/Δ)</b> · <b>q<sub>0</sub>=((a<sub>22</sub>−a<sub>12</sub>)/Δ, (a<sub>11</sub>−a<sub>21</sub>)/Δ)<sup>T</sup></b> · <b>v=(a<sub>11</sub>a<sub>22</sub>−a<sub>12</sub>a<sub>21</sub>)/Δ</b>. Sumar k a todo A ⇒ v+k.</p>
+<p><b>Markov:</b> T=(p<sub>ij</sub>)=prob. de pasar de estado i a j; filas suman 1. <b>p<sub>n</sub>=p<sub>0</sub>T<sup>n</sup></b>, (T<sup>n</sup>)<sub>ij</sub>=prob. de i a j en n pasos. <b>Regular:</b> alguna potencia T<sup>k</sup> con todas las entradas &gt;0 ⇒ único vector fijo <b>t: tT=t, Σt<sub>i</sub>=1</b> (sistema t(T−I)=0 + suma 1) y T<sup>n</sup>→ matriz con todas las filas = t (largo plazo).</p>
+<p><b>Absorbente:</b> estado con p<sub>ii</sub>=1, alcanzable desde todos. ① quitar filas de absorbentes ② separar columnas: S (absorbentes), R (transitorios) ③ <b>Q=(I−R)<sup>−1</sup></b> (matriz fundamental): q<sub>ij</sub>=nº esperado de veces en j empezando en i; suma de fila i = pasos esperados antes de absorberse ④ <b>A=QS</b>: a<sub>ij</sub>=prob. de acabar en el absorbente j desde i.</p>
+</div>
+
+<div class="rc">
+<h1>★ RECETARIO: SI ME PIDEN… → HAGO</h1>
+<p class="leg">Leer de izquierda a derecha. Las fórmulas están en el formulario (tema indicado). <b>Justifica cada paso con la propiedad que usas.</b></p>
+</div>
+<div class="t1"><h2>T1 Sistemas</h2>
+<p class="r"><span class="q">Resolver por Gauss</span> → (A|b) → ceros bajo cada pivote (anotar F<sub>i</sub>→F<sub>i</sub>−kF<sub>j</sub>) → escalonada → ¿(0…0|c≠0)? SI → si no, r vs n → libres = parámetros (t,s∈ℝ) → sustitución hacia atrás → comprobar en una ecuación original.</p>
+<p class="r"><span class="q">Gauss–Jordan</span> → escalonada → pivotes a 1 → ceros encima (de abajo arriba) → leer x<sub>i</sub>.</p>
+<p class="r"><span class="q">Discutir con parámetro (sin Rouché/det)</span> → (A|b) → pivote sin parámetro arriba (intercambia) → escalonar sin dividir por parámetro → factorizar los pivotes con parámetro → valores críticos (=0) → caso general (todos ≠0): r=n ⇒ SCD → cada valor crítico: sustituir en la matriz → re-escalonar → (0…0|≠0) SI / fila 0=0 y r&lt;n SCI → tabla valor→tipo. Infinitas imposibles si para anular el pivote y el término a la vez hacen falta valores distintos.</p>
+<p class="r"><span class="q">Condiciones sobre b</span> → (A|b<sub>1</sub>…b<sub>m</sub>) → escalonar → filas de A nulas ⇒ «expr(b)=0» → si no hay filas nulas: compatible ∀b.</p>
+<p class="r"><span class="q">Construir escalonada ampliada, m ecuaciones, n incógnitas</span> → tamaño m×(n+1) → <b>SCD:</b> n pivotes en coeficientes + filas nulas (necesita m≥n) → <b>SCI:</b> &lt;n pivotes, sin fila contradictoria → <b>SI:</b> fila (0…0|1) → resto filas nulas abajo → explicar r vs n.</p>
+<p class="r"><span class="q">¿Escalonada / reducida? ¿podría ser ampliada/coef. de…?</span> → filas nulas abajo, escalera, pivote 1 (curso), ceros encima (reducida) → como ampliada: última col = b → (0…0|≠0) ⇒ SI (nunca ∞) → como coeficientes de n×n con fila nula: hay b que da SI y b que da SCI → contar ecuaciones/incógnitas (sobra ecuación ⇒ fila nula vale).</p>
+<p class="r"><span class="q">Escalonada de A (n×n) con k filas nulas</span> → rg=n−k → |U|=producto diagonal=0 ⇒ |A|=0 → no invertible → n−k filas/cols LI (LD) → Ax=b: SI o SCI, nunca única. <b>Sin filas nulas</b> → rg=n, |A|≠0, invertible, LI, SCD ∀b.</p>
+<p class="r"><span class="q">Homogéneo A∈ℝ<sup>m×n</sup>, rg r</span> → m ecuaciones, n incógnitas → solución = N(A), SEV de ℝ<sup>n</sup> → dim=n−r → ejemplo con solución no nula con k ceros exactos: I<sub>r</sub> en las primeras r columnas, resto ceros, filas extra = suma de otras (rg r) ⇒ x<sub>1</sub>…x<sub>r</sub>=0, libres=1 (si k=r) → resolver y mostrarla.</p>
+</div>
+<div class="t2"><h2>T2 Matrices y determinantes</h2>
+<p class="r"><span class="q">Operar</span> → comprobar tamaños → fila·columna → (AB)<sup>T</sup>=B<sup>T</sup>A<sup>T</sup>.</p>
+<p class="r"><span class="q">Matrices que conmutan con A</span> → X=(a b; c d) → AX y XA → igualar entradas → sistema homogéneo en a,b,c,d → resolver → X general con libres ∈ℝ.</p>
+<p class="r"><span class="q">Inversa</span> → (A|I) → G–J → (I|A<sup>−1</sup>) → comprobar AA<sup>−1</sup>=I. (2×2: fórmula.) Fila nula ⇒ no existe.</p>
+<p class="r"><span class="q">Inversa de elemental «sin cálculos»</span> → comparar con I → qué operación es → operación contraria → aplicarla a I.</p>
+<p class="r"><span class="q">Qué transformaciones representa A / A<sup>−1</sup> a partir de ellas</span> → leer cada entrada distinta de I (formulario) → listar F<sub>i</sub>→F<sub>i</sub>+kF<sub>j</sub>… → A<sup>−1</sup>: operaciones contrarias en orden inverso aplicadas a I.</p>
+<p class="r"><span class="q">E con EB=A (E<sub>0</sub>E<sub>1</sub>B=A)</span> → comparar filas de B y A → ¿filas cambiadas de sitio? (P<sub>ij</sub>) ¿fila = fila + k·otra? → primero E<sub>1</sub> (actúa antes), luego E<sub>0</sub> → E = operación aplicada a I → comprobar.</p>
+<p class="r"><span class="q">A como producto de elementales / A=EFGR</span> → reducir A anotando E<sub>1</sub>…E<sub>k</sub> → A=E<sub>1</sub><sup>−1</sup>…E<sub>k</sub><sup>−1</sup>·(I o R escalonada) → A<sup>−1</sup>=E<sub>k</sub>…E<sub>1</sub>.</p>
+<p class="r"><span class="q">LU</span> → Gauss SIN intercambios, solo F<sub>i</sub>→F<sub>i</sub>−l<sub>ij</sub>F<sub>j</sub> (j&lt;i) → U = resultado → L = I + l<sub>ij</sub> en su sitio → comprobar LU=A. Con parámetro: pivote=0 ⇒ habría que intercambiar ⇒ no existe LU (PA=LU).</p>
+<p class="r"><span class="q">Resolver Ax=b con LU</span> → Ly=b (y<sub>1</sub>, y<sub>2</sub>… hacia delante) → Ux=y (hacia atrás).</p>
+<p class="r"><span class="q">Dada A=LU (sin multiplicar)</span> → tamaño = filas L × columnas U → rg = pivotes de U → base F(A) = filas no nulas de U → N(A): resolver Ux=0 → |A|=|L|·|U| = productos de diagonales → Ax=b: rg=n SCD ∀b; rg&lt;n según b.</p>
+<p class="r"><span class="q">Determinante</span> → hacer ceros con F<sub>i</sub>+kF<sub>j</sub> (no cambia) → desarrollar por la fila/col con más ceros (signo (−1)<sup>i+j</sup>) → o triangular y multiplicar diagonal (contar intercambios y factores) → literal: restar filas/cols y sacar factor común.</p>
+<p class="r"><span class="q">Probar |…|=0 sin desarrollar</span> → sumar a una col/fila otras → dos iguales/proporcionales o nula ⇒ 0.</p>
+<p class="r"><span class="q">Parámetro: no invertible / simétrica</span> → pivote nulo en Gauss o |A|=0 → resolver · simétrica: a<sub>ij</sub>=a<sub>ji</sub> → sistema.</p>
+<p class="r"><span class="q">Ax=λx (Ax=x, Ax=4x)</span> → (A−λI)x=0 → homogéneo → Gauss.</p>
+<p class="r"><span class="q">Demostrar A<sup>2</sup> simétrica, (AB)<sup>2</sup>≠A<sup>2</sup>B<sup>2</sup>…</span> → trasponer con (AB)<sup>T</sup>=B<sup>T</sup>A<sup>T</sup> / desarrollar ABAB y usar no conmutatividad.</p>
+</div>
+<div class="t3"><h2>T3 Espacios vectoriales</h2>
+<p class="r"><span class="q">¿H es SEV?</span> → ¿0∈H? (no ⇒ NO) → ¿ecuaciones lineales homogéneas o Gen? ⇒ SÍ → general: u,v∈H, α,β → ¿αu+βv cumple la condición? → no lineal: contraejemplo con u,v∈H y u+v∉H (o αu∉H) → explicar «0∈H no basta».</p>
+<p class="r"><span class="q">Dim/base de H dado por ecuaciones</span> → matriz de coeficientes → rg r → dim=n−r → resolver → paramétricas → base = vector de cada parámetro. Con parámetros a,b: dim=n−rg → imponer rg (filas proporcionales ⇔ rg 1). «=a»: SEV ⇔ a=0.</p>
+<p class="r"><span class="q">¿v C.L. de v<sub>1</sub>…v<sub>k</sub>? coeficientes / valor de k</span> → (v<sub>1</sub>…v<sub>k</sub>|v) → Gauss → compatible ⇒ sí (solución = coef.) / SI ⇒ no → parámetro: condición de compatibilidad.</p>
+<p class="r"><span class="q">¿LI o LD? (sin det)</span> → vectores en columnas → Gauss → nº pivotes = nº vectores ⇒ LI; menos ⇒ LD → parámetro para LD: pivote nulo (o det=0 si se permite).</p>
+<p class="r"><span class="q">Relación de dependencia</span> → resolver (v<sub>1</sub>…v<sub>k</sub>)c=0 → libre=1 → escribir c<sub>1</sub>v<sub>1</sub>+…+c<sub>k</sub>v<sub>k</sub>=0.</p>
+<p class="r"><span class="q">¿Es base de V?</span> → nº vectores = dimV? (no ⇒ NO) → LI por Gauss (n pivotes) ⇒ base (LI+tantos como dim ⇒ generan).</p>
+<p class="r"><span class="q">Coordenadas de u en B</span> → (b<sub>1</sub>…b<sub>n</sub>|u) → G–J → (I|(u)<sub>B</sub>) → comprobar Σc<sub>i</sub>b<sub>i</sub>=u.</p>
+<p class="r"><span class="q">Base/dim de Gen{v<sub>i</sub>} (o L(S) con parámetro)</span> → vectores en columnas → Gauss → columnas pivote ORIGINALES = base, dim=rg → con parámetro: valores que anulan pivotes → dim en cada caso.</p>
+<p class="r"><span class="q">Ecuaciones implícitas de Gen</span> → (v<sub>1</sub>…v<sub>k</sub>|x<sub>1</sub>…x<sub>n</sub>) → escalonar → filas izquierda nula ⇒ ecuaciones (n−dim de ellas).</p>
+<p class="r"><span class="q">SEV de polinomios/matrices (p(1)=0, p'(1)=0…)</span> → p=a<sub>0</sub>+a<sub>1</sub>x+… → imponer condiciones → sistema homogéneo en coeficientes → resolver → base de polinomios → dim = nº parámetros → LI: Σλ<sub>i</sub>p<sub>i</sub>=0 ⇒ coeficientes de cada potencia = 0.</p>
+<p class="r"><span class="q">Matriz de cambio B<sub>1</sub>→B<sub>2</sub></span> → (B<sub>2</sub>|B<sub>1</sub>) → G–J → C<sub>B<sub>1</sub></sub><sup>B<sub>2</sub></sup> → otra dirección: inversa → compuesta: C<sub>B</sub><sup>C</sup>C<sub>A</sub><sup>B</sup> → relaciones dadas: coeficientes en columnas.</p>
+<p class="r"><span class="q">Vector en otra base</span> → (v)<sub>B<sub>2</sub></sub>=C<sub>B<sub>1</sub></sub><sup>B<sub>2</sub></sup>(v)<sub>B<sub>1</sub></sub> → a canónica: B·(v)<sub>B</sub>.</p>
+<p class="r"><span class="q">¿u∈N(A)? ¿u∈C(A)?</span> → Au=0? → (A|u) compatible? → ambos / uno / ninguno.</p>
+<p class="r"><span class="q">Base y dim de F(A), C(A), N(A)</span> → Gauss sobre A → F: filas no nulas · C: columnas pivote de A original · N: resolver Ax=0 → comprobar rg+ν=n.</p>
+<p class="r"><span class="q">Dim de Col de la ampliada con parámetro (1,2,3,4)</span> → escalonar (A|b) completa → casos del parámetro → dim = pivotes de la matriz entera (≤ nº filas) → base: columnas originales pivote en cada caso → decir qué dims son imposibles y por qué.</p>
+<p class="r"><span class="q">u∈Col(C) y coordenadas</span> → base de Col(C) (columnas pivote) → (base|u) → compatible ⇒ coords = solución → si Col=ℝ<sup>n</sup>, sirve la canónica (coords = u).</p>
+</div>
+<div class="t4"><h2>T4 Transformaciones lineales</h2>
+<p class="r"><span class="q">¿Es lineal?</span> → T(0)=0? (no ⇒ NO) → componentes = combinaciones lineales sin constantes/productos ⇒ T(v)=Av ⇒ SÍ (o probar T(u+v) y T(αu)) → si no: contraejemplo numérico.</p>
+<p class="r"><span class="q">Matriz canónica</span> → T(e<sub>1</sub>),…,T(e<sub>n</sub>) en columnas (o coeficientes en filas) → imágenes de otros vectores: escribir e<sub>j</sub> como C.L. de ellos → linealidad → T(e<sub>j</sub>) (o A=YX<sup>−1</sup>) → imagen de v: Av.</p>
+<p class="r"><span class="q">Núcleo</span> → Ax=0 → Gauss → paramétricas → base → dim ν → implícitas = ecuaciones de la escalonada.</p>
+<p class="r"><span class="q">Imagen</span> → columnas de A → Gauss → columnas pivote originales = base, dim=rg → implícitas: (base|y) escalonar.</p>
+<p class="r"><span class="q">Inyectiva / sobreyectiva / biyectiva</span> → rg A → iny ⇔ rg=n (ν=0) → sobre ⇔ rg=m → bi ⇔ ambas → justificar con n=ν+rg. Ampliada m×(n+1) como TL: partida ℝ<sup>n+1</sup>, llegada ℝ<sup>m</sup> → iny imposible si n+1&gt;m → sobre ⇔ rg=m.</p>
+<p class="r"><span class="q">Construir matriz iny/sobre/biy (sin det)</span> → tamaño m×n (filas = llegada) → iny (n≤m): n pivotes (I<sub>n</sub> arriba + filas 0) → sobre (n≥m): m pivotes (I<sub>m</sub>|cols) → sobre no iny: m pivotes con n&gt;m → biy (no I): cuadrada triangular con diagonal ≠0 → contar pivotes → ν=n−rg.</p>
+<p class="r"><span class="q">Clasificar Ax=b conociendo Im</span> → dimIm = n − nº ecuaciones = rgA → ¿b cumple las ecuaciones de Im? no ⇒ SI → sí ⇒ rg=n? SCD : SCI.</p>
+<p class="r"><span class="q">Matriz respecto a B<sub>1</sub>, B<sub>2</sub></span> → T(b<sub>j</sub>) → (B<sub>2</sub>|T(b<sub>1</sub>)…T(b<sub>n</sub>)) → G–J → columnas · o B<sub>2</sub><sup>−1</sup>AB<sub>1</sub> → comprobar una columna.</p>
+<p class="r"><span class="q">Cambiar bases de una matriz dada</span> → nueva = (cambio llegada vieja→nueva)·A·(cambio partida nueva→vieja) → izquierda m×m, derecha n×n → comprobar con una columna.</p>
+<p class="r"><span class="q">TL en M<sub>2×2</sub>, P<sub>n</sub></span> → coordenadas en base canónica → matriz → igual que ℝ<sup>n</sup> → devolver Ker/Im como matrices/polinomios.</p>
+</div>
+<div class="t5"><h2>T5 Autovalores</h2>
+<p class="r"><span class="q">Autovalores (+ multiplicidad)</span> → triangular/diagonal: leer diagonal → si no: p(λ)=|A−λI| → factorizar → raíces, m<sub>a</sub> → comprobar Σλ=tr.</p>
+<p class="r"><span class="q">Autovectores / base E<sub>λ</sub></span> → A−λI → Gauss → (A−λI)v=0 → libres → base (un vector por libre) → m<sub>g</sub>=n−rg(A−λI) → comprobar Av=λv.</p>
+<p class="r"><span class="q">¿Diagonalizable?</span> → λ reales? → λ simples OK → λ repetidos: m<sub>g</sub>=n−rg(A−λI) vs m<sub>a</sub> → todos iguales ⇒ SÍ (P,D) / alguno menor ⇒ NO.</p>
+<p class="r"><span class="q">Diagonalizar / A<sup>k</sup></span> → P = autovectores en columnas, D = λ mismo orden → P<sup>−1</sup> por G–J → A<sup>k</sup>=PD<sup>k</sup>P<sup>−1</sup>.</p>
+<p class="r"><span class="q">Diagonalizar ortogonalmente (simétrica)</span> → λ → bases E<sub>λ</sub> → Gram–Schmidt en E<sub>λ</sub> dim&gt;1 → normalizar → Q → Q<sup>T</sup>AQ=D.</p>
+<p class="r"><span class="q">Construir A con λ y E<sub>λ</sub> dados</span> → P (bases de E<sub>λ</sub>), D → A=PDP<sup>−1</sup> → comprobar Av=λv. Simétrica con un E<sub>λ</sub> desconocido: ortogonal a los demás.</p>
+<p class="r"><span class="q">2×2 no diagonalizable con λ único</span> → (λ 1; 0 λ) → triangular ⇒ λ doble (m<sub>a</sub>=2) → A−λI=(0 1; 0 0), rg 1 ⇒ m<sub>g</sub>=1, base {(1,0)} → m<sub>g</sub>≠m<sub>a</sub> ⇒ no.</p>
+<p class="r"><span class="q">Triangular 3×3: base de E del λ simple, ¿diag?</span> → λ de la diagonal → (A−λI)v=0 del simple → luego rg(A−λI) del doble → m<sub>g</sub> vs 2.</p>
+<p class="r"><span class="q">¿v es autovector?</span> → Av → ¿=λv? → λ = cociente.</p>
+<p class="r"><span class="q">a,b para que v sea autovector de λ<sub>1</sub></span> → Av=λ<sub>1</sub>v → 2 ecuaciones → a,b → otro: λ<sub>2</sub>=trA−λ<sub>1</sub> (o |A|/λ<sub>1</sub>).</p>
+<p class="r"><span class="q">Autovalores reales (parámetro)</span> → p(λ) → tr²−4|A|≥0 → desigualdad en a.</p>
+<p class="r"><span class="q">Autovalor «sin cálculos»</span> → filas/cols LD ⇒ λ=0 → rg 1 ⇒ λ=tr → filas suman s ⇒ λ=s.</p>
+<p class="r"><span class="q">Leer A=PDP<sup>−1</sup> sin multiplicar</span> → λ = diagonal de D → E<sub>λ</sub> = Gen(columnas de P de esa posición).</p>
+<p class="r"><span class="q">Dado λ y su base, ¿de qué matriz es espacio nulo? otros λ</span> → de A−λI → λ<sub>2</sub>+λ<sub>3</sub>=trA−λ<sub>1</sub>, λ<sub>2</sub>λ<sub>3</sub>=|A|/λ<sub>1</sub> (o p(λ)/(λ−λ<sub>1</sub>)).</p>
+<p class="r"><span class="q">TL: «vectores que se escalan»</span> → matriz canónica → λ → E<sub>λ</sub> → «es un SEV; factor = λ».</p>
+<p class="r"><span class="q">Polinomio característico de C (endomorfismo)</span> → |C−λI| desarrollado → factorizar → λ y m<sub>a</sub>.</p>
+</div>
+<div class="t6"><h2>Cap. 9</h2>
+<p class="r"><span class="q">Juego</span> → ¿punto de silla? (mín fila = máx col) ⇒ puro, v=a<sub>ij</sub> → si no: dominancia → 2×2: fórmulas p<sub>0</sub>, q<sub>0</sub>, v → E=pAq.</p>
+<p class="r"><span class="q">Markov</span> → T (filas suman 1) → p<sub>n</sub>=p<sub>0</sub>T<sup>n</sup> → regular: tT=t, Σt=1 → absorbente: R,S → Q=(I−R)<sup>−1</sup> → QS.</p>
+</div>
+</div></div>
+</body></html>
