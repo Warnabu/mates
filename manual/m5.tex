@@ -27,8 +27,9 @@ $f(x)=ax+b$ solo es lineal si $b=0$. Que $T(0)=0$ no basta para que sea lineal: 
 \begin{defi}
 Si $T:\R^n\to\R^m$ es lineal, existe una única matriz $A$ ($m\times n$) con $T(x)=Ax$:
 \[
-\boxed{A=\big(\,T(e_1)\ \big|\ T(e_2)\ \big|\ \cdots\ \big|\ T(e_n)\,\big)}\qquad\text{(columna } j\text{ = imagen del } j\text{-ésimo vector canónico).}
+\boxed{A=\big(\,T(e_1)\ \big|\ T(e_2)\ \big|\ \cdots\ \big|\ T(e_n)\,\big)}
 \]
+(columna $j$ = imagen del $j$-ésimo vector canónico).
 Si $T$ viene dada por una fórmula, la fila $i$ de $A$ son los coeficientes de la componente $i$. Se escribe $A$, $M(f)$, $A_T$ o $M(f,B_c,B'_c)$.
 \end{defi}
 \begin{form}
@@ -52,8 +53,9 @@ Los dos son subespacios vectoriales.
 \end{defi}
 \begin{form}
 \[
-\boxed{\dim V=\dim\Ker T+\dim\Img T}\qquad(n=\nu+\rg A),\qquad \dim\Img T=\rg A .
+\boxed{\dim V=\dim\Ker T+\dim\Img T}
 \]
+es decir, $n=\nu+\rg A$, con $\dim\Img T=\rg A$.
 \end{form}
 \begin{proc}[: núcleo (base, dimensión, ecuaciones)]
 \begin{enumerate}
@@ -75,12 +77,11 @@ Los dos son subespacios vectoriales.
 \subsection{Clasificación: inyectiva, sobreyectiva, biyectiva}\label{clasiftl}
 \begin{form}
 Para $T:\R^n\to\R^m$ con matriz $A$ ($m\times n$):\\[2pt]
-\renewcommand{\arraystretch}{1.2}
-\begin{tabular}{@{}p{0.2\linewidth}p{0.42\linewidth}p{0.32\linewidth}@{}}
-\textbf{Inyectiva} (monomorfismo) & $\Ker T=\{0\}\iff\nu=0\iff\rg A=n$ (pivote en cada \textbf{columna}) & imposible si $n>m$\\
-\textbf{Sobreyectiva} (epimorfismo) & $\Img T=W\iff\rg A=m$ (pivote en cada \textbf{fila}) & imposible si $n<m$\\
-\textbf{Biyectiva} (isomorfismo) & inyectiva y sobreyectiva $\iff n=m=\rg A\iff|A|\ne0$ & $T^{-1}$ tiene matriz $A^{-1}$
-\end{tabular}\\[3pt]
+\begin{itemize}
+\item \textbf{\textbf{Inyectiva} (monomorfismo)}: $\Ker T=\{0\}\iff\nu=0\iff\rg A=n$ (pivote en cada \textbf{columna}); imposible si $n>m$.
+\item \textbf{\textbf{Sobreyectiva} (epimorfismo)}: $\Img T=W\iff\rg A=m$ (pivote en cada \textbf{fila}); imposible si $n<m$.
+\item \textbf{\textbf{Biyectiva} (isomorfismo)}: inyectiva y sobreyectiva $\iff n=m=\rg A\iff|A|\ne0$; $T^{-1}$ tiene matriz $A^{-1}$.
+\end{itemize}
 \textbf{Endomorfismo}: TL de $V$ en sí mismo ($n=m$). \textbf{Automorfismo}: endomorfismo biyectivo. Si $n=m$: inyectiva $\iff$ sobreyectiva $\iff$ biyectiva. Dos espacios son \textbf{isomorfos} $\iff$ tienen la misma dimensión.
 \end{form}
 \begin{proc}[: clasificar una TL]
@@ -116,8 +117,9 @@ Si no es posible (por ejemplo, inyectiva de $\R^4$ en $\R^3$), explícalo con $\
 \begin{defi}
 Sean $B_1=\{b_1,\dots,b_n\}$ una base de $V$ y $B_2$ una base de $W$. La matriz de $T$ en esas bases, $A_{B_1}^{B_2}=M(T,B_1,B_2)$, cumple
 \[
-\big(T(v)\big)_{B_2}=A_{B_1}^{B_2}\,(v)_{B_1},\qquad\boxed{\text{columna } j=\text{coordenadas en } B_2 \text{ de } T(b_j)}.
+\big(T(v)\big)_{B_2}=A_{B_1}^{B_2}\,(v)_{B_1}
 \]
+\textbf{Columna $j$ de $A_{B_1}^{B_2}$} = coordenadas en $B_2$ de $T(b_j)$.
 \end{defi}
 \begin{form}
 Con $A$ la matriz canónica y $B_1,B_2$ las bases como matrices de columnas:

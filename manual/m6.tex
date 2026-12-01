@@ -11,14 +11,13 @@ Sea $A$ cuadrada $n\times n$ (o un endomorfismo $f:\R^n\to\R^n$ con matriz $A$).
 \end{itemize}
 \end{defi}
 \begin{form}[: traducción de frases típicas del enunciado]
-\renewcommand{\arraystretch}{1.15}
-\begin{tabular}{@{}p{0.5\linewidth}p{0.45\linewidth}@{}}
-«Vectores que se transforman en una versión escalada de sí mismos» & autovectores; el factor de escala es $\lambda$.\\
-«Vectores cuya imagen coincide con ellos mismos», «vectores fijos» & $f(v)=v$: $E_1=N(A-I)$ (si $1$ es autovalor).\\
-«Vectores que se transforman en su opuesto» & $f(v)=-v$: $E_{-1}=N(A+I)$.\\
-«Vectores que se transforman en su triple» & $f(v)=3v$: $E_3=N(A-3I)$.\\
-«Vectores que se transforman en el nulo» & $\Ker f=N(A)=E_0$.
-\end{tabular}
+\begin{itemize}
+\item \textbf{«Vectores que se transforman en una versión escalada de sí mismos»}: autovectores; el factor de escala es $\lambda$.
+\item \textbf{«Vectores cuya imagen coincide con ellos mismos», «vectores fijos»}: $f(v)=v$: $E_1=N(A-I)$ (si $1$ es autovalor).
+\item \textbf{«Vectores que se transforman en su opuesto»}: $f(v)=-v$: $E_{-1}=N(A+I)$.
+\item \textbf{«Vectores que se transforman en su triple»}: $f(v)=3v$: $E_3=N(A-3I)$.
+\item \textbf{«Vectores que se transforman en el nulo»}: $\Ker f=N(A)=E_0$.
+\end{itemize}
 \end{form}
 \begin{proc}[: demostrar que $E_\lambda$ es un subespacio vectorial]
 $E_\lambda=N(A-\lambda I)$ es el conjunto de soluciones de un sistema homogéneo, así que es SEV. Directamente: $0\in E_\lambda$ porque $A0=\lambda0$; si $Av=\lambda v$ y $Aw=\lambda w$, entonces $A(\alpha v+\beta w)=\alpha Av+\beta Aw=\lambda(\alpha v+\beta w)$. Con la forma paramétrica también se puede comprobar la suma y el producto por un escalar.

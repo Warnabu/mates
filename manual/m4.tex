@@ -4,7 +4,6 @@
 \subsection{Espacio vectorial}\label{ev}
 \begin{defi}
 Un \textbf{espacio vectorial} (EV) real es un conjunto $V$ con una suma $u+v$ y un producto por escalares $\alpha u$ ($\alpha\in\R$) que cumplen, para todo $u,v,w\in V$ y $\alpha,\beta\in\R$, los \textbf{10 axiomas}:
-\begin{multicols}{2}
 \begin{enumerate}
 \item $u+v\in V$ (cerrado para la suma)
 \item $u+v=v+u$
@@ -17,16 +16,15 @@ Un \textbf{espacio vectorial} (EV) real es un conjunto $V$ con una suma $u+v$ y 
 \item $\alpha(\beta u)=(\alpha\beta)u$
 \item $1\cdot u=u$
 \end{enumerate}
-\end{multicols}
 Consecuencias: $0\cdot u=0$, \ $\alpha\cdot0=0$, \ $(-1)u=-u$, \ $\alpha u=0\Rightarrow\alpha=0$ o $u=0$.
 \end{defi}
 \begin{form}[: espacios vectoriales modelo (con la suma y el producto habituales)]
-\begin{tabular}{@{}lll@{}}
-$\R^n$ & vectores de $n$ componentes & $\dim=n$\\
-$M_{m\times n}$ & matrices $m\times n$ (entrada a entrada) & $\dim=mn$\\
-$P_n$ & polinomios de grado $\le n$ (coeficiente a coeficiente) & $\dim=n+1$\\
-$C[a,b]$ & funciones continuas en $[a,b]$ (punto a punto) & dimensión infinita
-\end{tabular}
+\begin{itemize}
+\item \textbf{$\R^n$}: vectores de $n$ componentes; $\dim=n$.
+\item \textbf{$M_{m\times n}$}: matrices $m\times n$ (entrada a entrada); $\dim=mn$.
+\item \textbf{$P_n$}: polinomios de grado $\le n$ (coeficiente a coeficiente); $\dim=n+1$.
+\item \textbf{$C[a,b]$}: funciones continuas en $[a,b]$ (punto a punto); dimensión infinita.
+\end{itemize}
 \end{form}
 \begin{proc}[: demostrar que $V$ es un espacio vectorial]
 Si $V$ está dentro de uno de los espacios modelo con las mismas operaciones, basta probar que es un \textbf{subespacio} (\S\ref{sev}). Si no, comprueba los 10 axiomas uno a uno con elementos genéricos. Para ver que \textbf{no} lo es, basta con que falle uno (normalmente el 1, el 4 o el 6).
@@ -35,9 +33,11 @@ Si $V$ está dentro de uno de los espacios modelo con las mismas operaciones, ba
 \subsection{Subespacio vectorial (SEV)}\label{sev}
 \begin{defi}
 $H\subseteq V$ es un \textbf{subespacio vectorial} si es a su vez un espacio vectorial con las mismas operaciones. Equivale a:
-\[
-\boxed{\ \text{(i) } 0\in H;\qquad \text{(ii) } u,v\in H\Rightarrow u+v\in H;\qquad \text{(iii) } u\in H,\ \alpha\in\R\Rightarrow \alpha u\in H\ }
-\]
+\begin{enumerate}[label=(\roman*)]
+\item $\mathbf{0\in H}$;
+\item $u,v\in H\Rightarrow u+v\in H$ (cerrado para la suma);
+\item $u\in H,\ \alpha\in\R\Rightarrow\alpha u\in H$ (cerrado para el producto).
+\end{enumerate}
 (ii)+(iii) se puede comprobar de una vez: $u,v\in H\Rightarrow\alpha u+\beta v\in H$ para todo $\alpha,\beta$.
 \end{defi}
 \begin{proc}[: decidir si $H$ es SEV]
@@ -136,9 +136,10 @@ Añade vectores canónicos $e_i$ que no estén en el generado (los de las column
 \textbf{Paramétricas:} $x=\lambda u+\mu w+\dots$ escrito componente a componente ($x=\dots,\ y=\dots,\ z=\dots$). \textbf{Implícitas (cartesianas):} ecuaciones lineales homogéneas que cumplen los vectores de $H$.
 \end{defi}
 \begin{form}
-\[
-\boxed{\dim H=\text{nº de parámetros (independientes)}=n-\text{nº de ecuaciones implícitas independientes}}
-\]
+\begin{align*}
+\dim H&=\text{nº de parámetros (independientes)}\\
+&=n-\text{nº de ecuaciones implícitas indep.}
+\end{align*}
 En $\R^3$: un plano por el origen tiene 1 ecuación (dim 2); una recta por el origen tiene 2 ecuaciones (dim 1).
 \end{form}
 \begin{proc}[: de implícitas a paramétricas y base]
@@ -170,8 +171,9 @@ Si $B$ también denota la matriz con los vectores de la base en columnas: \quad 
 \begin{defi}
 La \textbf{matriz de cambio de base} de $B_1$ a $B_2$, $\C{B_1}{B_2}$ (en el libro, $M(B_1,B_2)$, o $S$), transforma coordenadas en $B_1$ en coordenadas en $B_2$:
 \[
-\boxed{(v)_{B_2}=\C{B_1}{B_2}\,(v)_{B_1}}\qquad\text{columna } j \text{ de } \C{B_1}{B_2}=\text{coordenadas en } B_2 \text{ del vector } j \text{ de } B_1.
+\boxed{(v)_{B_2}=\C{B_1}{B_2}\,(v)_{B_1}}
 \]
+\textbf{Columna $j$ de $\C{B_1}{B_2}$} = coordenadas en $B_2$ del vector $j$ de $B_1$.
 \end{defi}
 \begin{form}
 \begin{itemize}
@@ -201,8 +203,9 @@ Para $A$ de tamaño $m\times n$:
 \end{defi}
 \begin{form}
 \[
-\boxed{\dim\Fil A=\dim\Col A=\rg A,\qquad \rg A+\nu(A)=n\ \ (\text{teorema del rango})}
+\boxed{\dim\Fil A=\dim\Col A=\rg A}\qquad\boxed{\rg A+\nu(A)=n}
 \]
+(la segunda es el \textbf{teorema del rango}; $n$ = nº de columnas).
 \begin{itemize}
 \item Las operaciones de fila conservan $\Fil A$ y $N(A)$, pero \textbf{no} $\Col A$.
 \item $b\in\Col A\iff Ax=b$ es compatible. \quad $u\in N(A)\iff Au=0$.
@@ -242,11 +245,11 @@ Base de $\Col C$ (columnas pivote) $\to$ $(\text{base}\,|\,u)$ $\to$ si es compa
 $u\cdot v=v\cdot u$; \ $u\cdot(v+w)=u\cdot v+u\cdot w$; \ $(\alpha u)\cdot v=\alpha(u\cdot v)$; \ $v\cdot v\ge0$ (y $=0$ solo si $v=0$). Vectores no nulos ortogonales dos a dos son LI.
 \end{form}
 \begin{proc}[: Gram–Schmidt (base ortogonal a partir de una base $v_1,v_2,v_3,\dots$)]
-\[
-u_1=v_1,\qquad
-u_2=v_2-\frac{v_2\cdot u_1}{u_1\cdot u_1}\,u_1,\qquad
-u_3=v_3-\frac{v_3\cdot u_1}{u_1\cdot u_1}\,u_1-\frac{v_3\cdot u_2}{u_2\cdot u_2}\,u_2,\ \dots
-\]
+\begin{align*}
+u_1&=v_1\\
+u_2&=v_2-\frac{v_2\cdot u_1}{u_1\cdot u_1}\,u_1\\
+u_3&=v_3-\frac{v_3\cdot u_1}{u_1\cdot u_1}\,u_1-\frac{v_3\cdot u_2}{u_2\cdot u_2}\,u_2,\ \dots
+\end{align*}
 Para una base ortonormal, $w_i=\dfrac{u_i}{\|u_i\|}$. Puedes multiplicar cada $u_i$ por un número para quitar fracciones antes de seguir (no cambia la ortogonalidad).
 \end{proc}
 \begin{proc}[: complemento ortogonal / vector perpendicular a otros]
@@ -256,10 +259,10 @@ $x\perp u_1,\dots,u_k\iff x\cdot u_i=0$ para todo $i$ $\to$ sistema homogéneo c
 \subsection{Polinomios y matrices como vectores}\label{polmat}
 \begin{form}
 Fija la base canónica y su orden. Así cada objeto pasa a ser un vector de coordenadas:
-\[
-p(x)=a_0+a_1x+\dots+a_nx^n\ \longmapsto\ (a_0,a_1,\dots,a_n)\in\R^{n+1},\qquad
-\begin{pmatrix}a&b\\c&d\end{pmatrix}\longmapsto(a,b,c,d)\in\R^4 .
-\]
+\begin{gather*}
+p(x)=a_0+a_1x+\dots+a_nx^n\ \longmapsto\ (a_0,a_1,\dots,a_n)\in\R^{n+1}\\
+\begin{pmatrix}a&b\\c&d\end{pmatrix}\longmapsto(a,b,c,d)\in\R^4
+\end{gather*}
 Todo lo anterior (C.L., LI, base, dimensión, ecuaciones, cambio de base) se hace con estos vectores, y al final se traduce de vuelta a polinomios o matrices.
 \end{form}
 \begin{proc}[: subespacio de polinomios con condiciones (por ejemplo $p(1)=0,\ p'(1)=0$)]

@@ -17,7 +17,9 @@ Matriz de pagos $A=(a_{ij})$, $m\times n$: el jugador R elige una fila, C elige 
 \item \textbf{Juego $2\times2$ sin punto de silla}, con $\Delta=a_{11}+a_{22}-a_{12}-a_{21}$:
 \[
 p_0=\Big(\tfrac{a_{22}-a_{21}}{\Delta},\ \tfrac{a_{11}-a_{12}}{\Delta}\Big),\qquad
-q_0=\begin{pmatrix}\frac{a_{22}-a_{12}}{\Delta}\\[2pt]\frac{a_{11}-a_{21}}{\Delta}\end{pmatrix},\qquad
+q_0=\begin{pmatrix}\frac{a_{22}-a_{12}}{\Delta}\\[2pt]\frac{a_{11}-a_{21}}{\Delta}\end{pmatrix},
+\]
+\[
 v=\frac{a_{11}a_{22}-a_{12}a_{21}}{\Delta}.
 \]
 \item Sumar $k$ a todas las entradas de $A$ suma $k$ al valor del juego y no cambia las estrategias óptimas. Si todas las entradas son positivas, $v>0$.
@@ -63,6 +65,51 @@ El estado $i$ es \textbf{absorbente} si $p_{ii}=1$ (una vez allí no se sale). L
 \item $A=Q\,S$: la entrada $a_{ij}$ es la probabilidad de acabar en el absorbente $j$ empezando en el transitorio $i$ (cada fila suma 1).
 \end{enumerate}
 \end{proc}
+
+%==================================================================== JUSTIFICAR
+\needspace{10\baselineskip}
+\section*{Cómo justificar en el examen (frases tipo)}\label{justif}
+\addcontentsline{toc}{section}{Cómo justificar en el examen}
+El examen pide razonar cada respuesta. Estas son las justificaciones estándar; completa los huecos con tus datos.
+\begin{form}[: sistemas y matrices]
+\begin{itemize}
+\item «La escalonada de la ampliada tiene la fila $(0\cdots0\,|\,c)$ con $c\ne0$, que corresponde a la ecuación $0=c$: el sistema es incompatible.»
+\item «No hay filas contradictorias y hay $r$ pivotes para $n$ incógnitas: si $r=n$ es SCD; si $r<n$ es SCI con $n-r$ parámetros libres.»
+\item «El rango es el nº de filas no nulas de la escalonada; las operaciones elementales no lo cambian: $\rg A=r$.»
+\item «$A$ es cuadrada de orden $n$ con $\rg A=r<n$, luego no es invertible y $|A|=0$.»
+\item «$U$ triangular con un cero en la diagonal $\Rightarrow|U|=0\Rightarrow|A|=0$, porque $|A|=(-1)^s|U|/\prod k$.»
+\item «$L$ es triangular con diagonal no nula, así que $|L|\ne0$ y $L$ es invertible; por tanto $A=LU$ es equivalente por filas a $U$ y tienen el mismo rango y el mismo núcleo.»
+\item «La inversa de una elemental deshace su operación: $(F_i\to F_i+kF_j)^{-1}=F_i\to F_i-kF_j$.»
+\end{itemize}
+\end{form}
+\begin{form}[: espacios vectoriales]
+\begin{itemize}
+\item «$W$ es el conjunto de soluciones de un sistema lineal homogéneo, luego contiene el $0$ y es cerrado para la suma y el producto por escalares: es un SEV.»
+\item «$0\notin H$ (no cumple la ecuación), así que $H$ no es SEV.» / «$u,v\in H$ pero $u+v\notin H$: no es cerrado para la suma, así que no es SEV, aunque contenga el 0 (condición necesaria, no suficiente).»
+\item «$\dim W=n-(\text{nº de ecuaciones independientes})=\dots$» o «$\dim W$ = nº de parámetros libres.»
+\item «Son $n$ vectores de $\R^n$ y la matriz que forman tiene $n$ pivotes: son LI, y $n$ vectores LI en un espacio de dimensión $n$ forman base.»
+\item «Una base de $\Col A$ la forman las columnas de $A$ en las posiciones pivote de su escalonada.»
+\item «Por el teorema del rango, $\dim N(A)=n-\rg A$.»
+\end{itemize}
+\end{form}
+\begin{form}[: transformaciones lineales]
+\begin{itemize}
+\item «Las columnas de la matriz son las imágenes de los vectores de la base canónica.»
+\item «$T(0)\ne0$, luego $T$ no es lineal.» / «Cada componente es combinación lineal de las variables, así que $T(x)=Ax$ y es lineal.»
+\item «$\dim V=\dim\Ker T+\dim\Img T$, luego $\dim\Ker T=n-\rg A$.»
+\item «Es inyectiva porque $\Ker T=\{0\}$ ($\rg A=n$).» / «Es sobreyectiva porque $\dim\Img T=\rg A=m=\dim W$.»
+\item «$b$ no cumple las ecuaciones de $\Img f$, luego $b\notin\Img f$ y $Ax=b$ es incompatible.»
+\end{itemize}
+\end{form}
+\begin{form}[: autovalores]
+\begin{itemize}
+\item «La matriz es triangular, así que sus autovalores son los elementos de la diagonal.»
+\item «$m_g(\lambda)=n-\rg(A-\lambda I)=\dots$»
+\item «Para cada autovalor $m_g=m_a$, luego $A$ es diagonalizable y $A=PDP^{-1}$, con $P$ = autovectores en columnas y $D$ = autovalores en el mismo orden.»
+\item «$m_g(\lambda)<m_a(\lambda)$ para $\lambda=\dots$, luego no existe una base de autovectores y $A$ no es diagonalizable.»
+\item «$E_\lambda=N(A-\lambda I)$ es el conjunto de soluciones de un sistema homogéneo, así que es un subespacio vectorial.»
+\end{itemize}
+\end{form}
 
 %==================================================================== HECHOS V/F
 \needspace{14\baselineskip}

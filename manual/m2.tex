@@ -6,20 +6,19 @@
 Una \textbf{matriz} $m\times n$ es una tabla $A=(a_{ij})$ de $m$ filas y $n$ columnas; $a_{ij}$ está en la fila $i$ y la columna $j$. $M_{m\times n}$ es el conjunto de todas las matrices $m\times n$. Dos matrices son \textbf{iguales} si tienen el mismo tamaño y las mismas entradas una a una. Si te dan la matriz con una fórmula ($a_{ij}=i+j$, $a_{ij}=i^{j-1}$, «$1$ si $|i-j|>1$\dots»), sustituye en cada posición $i$ = nº de fila y $j$ = nº de columna.
 \end{defi}
 \begin{form}[: tipos]
-\renewcommand{\arraystretch}{1.15}
-\begin{tabular}{@{}p{0.27\linewidth}p{0.66\linewidth}@{}}
-Fila / columna & $1\times n$ / $m\times1$ (vectores).\\
-Cuadrada de orden $n$ & $n\times n$. \textbf{Diagonal principal}: $a_{11},\dots,a_{nn}$. \textbf{Traza}: $\tr A=a_{11}+\dots+a_{nn}$.\\
-Nula $0$ & todas las entradas 0.\\
-Diagonal $\diag(d_1,\dots,d_n)$ & cuadrada, ceros fuera de la diagonal.\\
-Escalar $kI$ & diagonal con todos los $d_i=k$.\\
-Identidad $I_n$ & diagonal con unos: $AI=IA=A$.\\
-Triangular superior / inferior & ceros debajo / encima de la diagonal.\\
-Simétrica & $A^T=A$, es decir $a_{ij}=a_{ji}$ (espejo respecto a la diagonal).\\
-Antisimétrica & $A^T=-A$ (diagonal de ceros).\\
-Ortogonal & $Q^TQ=I$, es decir $Q^{-1}=Q^T$ \ver{ortog}.\\
-Regular / singular & invertible / no invertible \ver{inversa}.
-\end{tabular}
+\begin{itemize}
+\item \textbf{Fila / columna}: $1\times n$ / $m\times1$ (vectores).
+\item \textbf{Cuadrada de orden $n$}: $n\times n$. \textbf{Diagonal principal}: $a_{11},\dots,a_{nn}$. \textbf{Traza}: $\tr A=a_{11}+\dots+a_{nn}$.
+\item \textbf{Nula $0$}: todas las entradas 0.
+\item \textbf{Diagonal $\diag(d_1,\dots,d_n)$}: cuadrada, ceros fuera de la diagonal.
+\item \textbf{Escalar $kI$}: diagonal con todos los $d_i=k$.
+\item \textbf{Identidad $I_n$}: diagonal con unos: $AI=IA=A$.
+\item \textbf{Triangular superior / inferior}: ceros debajo / encima de la diagonal.
+\item \textbf{Simétrica}: $A^T=A$, es decir $a_{ij}=a_{ji}$ (espejo respecto a la diagonal).
+\item \textbf{Antisimétrica}: $A^T=-A$ (diagonal de ceros).
+\item \textbf{Ortogonal}: $Q^TQ=I$, es decir $Q^{-1}=Q^T$ \ver{ortog}.
+\item \textbf{Regular / singular}: invertible / no invertible \ver{inversa}.
+\end{itemize}
 \end{form}
 
 \subsection{Suma y producto por un escalar}\label{suma}
@@ -138,9 +137,11 @@ Una \textbf{matriz elemental} $E$ es la que se obtiene al hacer \textbf{una sola
 \begin{itemize}
 \item Hacer una operación de fila a $A$ es lo mismo que multiplicar \textbf{por la izquierda}: $EA$.
 \item Todas son invertibles y su inversa es elemental del mismo tipo:
-\[
-(F_i\leftrightarrow F_j)^{-1}=F_i\leftrightarrow F_j,\qquad (F_i\to kF_i)^{-1}=F_i\to\tfrac1kF_i,\qquad (F_i\to F_i+kF_j)^{-1}=F_i\to F_i-kF_j.
-\]
+\begin{align*}
+(F_i\leftrightarrow F_j)^{-1}&=F_i\leftrightarrow F_j\\
+(F_i\to kF_i)^{-1}&=F_i\to\tfrac1kF_i\\
+(F_i\to F_i+kF_j)^{-1}&=F_i\to F_i-kF_j
+\end{align*}
 \item Si $E_k\cdots E_2E_1A=U$, entonces $A=E_1^{-1}E_2^{-1}\cdots E_k^{-1}U$ (las inversas en orden contrario).
 \item Si $E_k\cdots E_1A=I$, entonces $A^{-1}=E_k\cdots E_1$ y $A=E_1^{-1}\cdots E_k^{-1}$ (producto de elementales).
 \item $|P_{ij}|=-1$, \ $|E_i(k)|=k$, \ $|E_{ij}(k)|=1$.

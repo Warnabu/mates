@@ -24,11 +24,11 @@ Una \textbf{solución} es un vector $x\in\R^n$ que cumple todas las ecuaciones a
 
 \subsection{Clasificación de un sistema según sus soluciones}\label{clasif}
 \begin{defi}
-\begin{tabular}{@{}lll@{}}
-\textbf{SCD} & Sistema Compatible Determinado & una única solución\\
-\textbf{SCI} & Sistema Compatible Indeterminado & infinitas soluciones (dependen de parámetros)\\
-\textbf{SI}  & Sistema Incompatible & ninguna solución
-\end{tabular}\\[2pt]
+\begin{itemize}
+\item \textbf{SCD} (compatible determinado): una única solución.
+\item \textbf{SCI} (compatible indeterminado): infinitas soluciones, que dependen de parámetros.
+\item \textbf{SI} (incompatible): ninguna solución.
+\end{itemize}
 «Compatible» = tiene solución (SCD o SCI).
 \end{defi}
 \begin{ojo}
@@ -37,6 +37,18 @@ Una \textbf{solución} es un vector $x\in\R^n$ que cumple todas las ecuaciones a
 \item Una sola ecuación $ax+by=c$ con $(a,b)\ne(0,0)$ siempre es compatible.
 \end{itemize}
 \end{ojo}
+
+\begin{form}[: interpretación geométrica]
+Con 2 incógnitas, cada ecuación es una recta del plano. SCD: las rectas se cortan en un punto. SCI: todas son la misma recta. SI: hay rectas paralelas, o tres rectas sin un punto común. Con 3 incógnitas, cada ecuación es un plano. SCD: se cortan en un punto. SCI con 1 parámetro: se cortan en una recta. SCI con 2 parámetros: todos son el mismo plano. SI: no hay ningún punto común a todos.
+\end{form}
+\begin{proc}[: escribir bien la solución de un SCI]
+\begin{enumerate}
+\item Llama a cada variable libre con un parámetro ($x_3=\lambda$, $x_4=\mu$) y di que $\lambda,\mu\in\R$.
+\item Despeja las básicas en función de los parámetros (sustitución hacia atrás).
+\item Escríbela en forma \textbf{paramétrica} (una línea por incógnita) o \textbf{vectorial}: $x=x_p+\lambda u+\mu w$, donde $x_p$ es lo que queda con los parámetros a 0 y $u,w$ son los vectores que los acompañan.
+\item Di cuántos parámetros hay ($=n-r$) y comprueba un caso en las ecuaciones originales.
+\end{enumerate}
+\end{proc}
 
 \subsection{Operaciones elementales por filas}\label{opel}
 \begin{defi}
