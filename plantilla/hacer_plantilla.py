@@ -1,6 +1,6 @@
 import fitz, sys
 src, dst = sys.argv[1], sys.argv[2]
-d = fitz.open(src)
+d = fitz.open(src); orig = fitz.open(src)
 COLS = [(15.59,199.46),(205.70,389.57),(395.81,579.68)]
 GRIS = (0.72,0.72,0.72)      # color de las líneas
 GROSOR = 0.11                # muy finas
@@ -46,14 +46,30 @@ for page in d:
                         if cur: chunks.append(cur); cur = None
             if cur: chunks.append(cur)
     # 1) quitar el texto del cuerpo, dejar títulos
+    sh = page.new_shape()
     for b in raw['blocks']:
         for l in b.get('lines',[]):
             for sp in l['spans']:
                 if ('LMSans' in sp['font']) or sp['color']!=0: continue
                 for ch in sp['chars']:
                     x0,y0,x1,y1 = ch['bbox']; ox,oy = ch['origin']
-                    page.add_redact_annot(fitz.Rect(x0+0.25, oy-sp['size']*0.62, x1-0.25, oy+sp['size']*0.2), fill=(1,1,1))
-    page.apply_redactions(images=fitz.PDF_REDACT_IMAGE_NONE, graphics=fitz.PDF_REDACT_LINE_ART_NONE)
+                    sh.draw_rect(fitz.Rect(x0-0.6, oy-sp['size']*1.15, x1+0.6, oy+sp['size']*0.6))
+    sh.finish(color=None, fill=(1,1,1)); sh.commit()
+    lines = {}
+    for t in keep:
+        k = round(t.y1/2)
+        lines.setdefault(k, []).append(t)
+    keep2 = []
+    for k, ts in lines.items():
+        ts.sort(key=lambda r: r.x0); cur = fitz.Rect(ts[0])
+        for t in ts[1:]:
+            if t.x0 - cur.x1 < 6: cur |= t
+            else: keep2.append(cur); cur = fitz.Rect(t)
+        keep2.append(cur)
+    print(page.number, len(keep), len(keep2), flush=True)
+    for t in keep2:
+        r = fitz.Rect(t.x0-0.3, t.y0+0.8, t.x1+0.3, t.y1-0.6)
+        page.show_pdf_page(r, orig, page.number, clip=r)
     # 2) tapar rayitas de fracciones y las líneas verticales negras
     for dr in page.get_drawings():
         if dr['type'] == 's':
