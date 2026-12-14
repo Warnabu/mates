@@ -1,0 +1,29 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}\usepackage[T1]{fontenc}\usepackage{lmodern}
+\usepackage[spanish,es-noshorthands]{babel}\usepackage[a4paper,margin=15mm]{geometry}
+\usepackage{amsmath,amssymb}\usepackage{xcolor}\newcommand{\rg}{\operatorname{rg}}
+\pagestyle{empty}\setlength{\parindent}{0pt}
+\newcommand{\muestra}[1]{{\fontsize{#1}{\fpeval{#1*1.25}}\selectfont
+\textbf{Inversa.} $A$ cuadrada es invertible $\iff \rg A=n\iff|A|\ne0\iff Ax=0$ solo tiene la solución trivial. $(AB)^{-1}=B^{-1}A^{-1}$. Cálculo: $(A|I)\to(I|A^{-1})$; si a la izquierda sale una fila nula, $A$ no es invertible.\par}}
+\newcommand{\lineas}[2]{{\fontsize{#1}{\fpeval{#1*1.25}}\selectfont\vspace{2pt}\foreach\n in {1,...,#2}{\rule{\linewidth}{0.2pt}\\[\fpeval{#1*1.25-0.4}pt]}}}
+\usepackage{pgffor}
+\begin{document}
+{\sffamily\bfseries\Large Prueba de tamaño de letra para escribir a mano}\\[2pt]
+{\small\color{gray} Imprímela al 100 \% (sin «ajustar a la página»). Copia la muestra de cada tamaño en las líneas de debajo, con el bolígrafo que usarías en la chuleta.}
+
+\bigskip
+\textbf{6,6 pt} {\small (el de la chuleta de 4 caras: letras de $\approx$1 mm)}\par\medskip
+\muestra{6.6}\lineas{6.6}{3}
+
+\bigskip
+\textbf{8 pt} {\small (letras de $\approx$1,2 mm)}\par\medskip
+\muestra{8}\lineas{8}{3}
+
+\bigskip
+\textbf{9 pt} {\small (letras de $\approx$1,4 mm)}\par\medskip
+\muestra{9}\lineas{9}{3}
+
+\bigskip
+\textbf{10 pt} {\small (letras de $\approx$1,5 mm)}\par\medskip
+\muestra{10}\lineas{10}{3}
+\end{document}
