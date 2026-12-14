@@ -1,0 +1,43 @@
+\documentclass[8pt,a4paper]{extarticle}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[spanish,es-noshorthands,es-nolists]{babel}
+\usepackage[a4paper,margin=5.5mm,top=5.5mm,bottom=5.5mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{paralist}
+\usepackage{multicol}
+\usepackage[explicit]{titlesec}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5pt plus 0.3pt}
+\allowdisplaybreaks
+\tolerance=6000\emergencystretch=1.2em\hbadness=10000\hfuzz=2pt
+\definecolor{c1}{HTML}{1D4ED8}\definecolor{c2}{HTML}{B91C1C}\definecolor{c3}{HTML}{047857}
+\definecolor{c4}{HTML}{7C3AED}\definecolor{c5}{HTML}{C2410C}\definecolor{c6}{HTML}{374151}\definecolor{c7}{HTML}{0E7490}
+\newcounter{tn}\def\tc{c1}
+\newcommand{\tema}[1]{\par\stepcounter{tn}\edef\tc{c\thetn}\vspace{1.5pt}\noindent\colorbox{\tc}{\parbox{\dimexpr\linewidth-2\fboxsep}{\color{white}\sffamily\bfseries\footnotesize\strut TEMA \thetn\ · #1}}\par\vspace{0.5pt}}
+\newcommand{\temax}[2]{\par\edef\tc{#1}\vspace{1.5pt}\noindent\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep}{\color{white}\sffamily\bfseries\footnotesize\strut #2}}\par\vspace{0.5pt}}
+\titleformat{\subsection}[runin]{\color{\tc}\sffamily\bfseries}{}{0pt}{#1.}
+\titlespacing*{\subsection}{0pt}{1.2pt}{0.35em}
+\renewcommand{\thesubsection}{}
+\setcounter{secnumdepth}{0}
+\newcommand{\apt}[2]{\par\vspace{0.4pt}\noindent{\color{#1}\sffamily\bfseries #2.}\ \ignorespaces}
+\newenvironment{defi}[1][]{\apt{\tc}{Def#1}}{\par}
+\newenvironment{form}[1][]{\apt{c3}{Fórm#1}}{\par}
+\newenvironment{proc}[1][]{\apt{c5}{Cómo#1}}{\par}
+\newenvironment{uso}[1][]{\apt{c6}{Uso#1}}{\par}
+\newenvironment{ojo}[1][]{\apt{c2}{Ojo#1}}{\par}
+\renewenvironment{enumerate}{\begin{inparaenum}[(1)]}{\end{inparaenum}}
+\renewenvironment{itemize}{\begin{inparaitem}[$\bullet$]}{\end{inparaitem}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\rg}{\operatorname{rg}}\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Gen}{\operatorname{Gen}}\newcommand{\Ker}{\operatorname{Ker}}\newcommand{\Img}{\operatorname{Im}}
+\newcommand{\Col}{\operatorname{Col}}\newcommand{\Fil}{\operatorname{Fil}}\newcommand{\Nul}{\operatorname{Nul}}\newcommand{\Adj}{\operatorname{Adj}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sm}[1]{\left(\begin{smallmatrix}#1\end{smallmatrix}\right)}
+\newcommand{\C}[2]{C_{#1}^{#2}}
+\newcommand{\ml}[1]{{\ttfamily\hyphenchar\font=`\-\relax #1}}
+\newcommand{\ver}[1]{}
+\newcommand{\pg}[1]{}
