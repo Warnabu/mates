@@ -1,0 +1,22 @@
+\tema{c7}{MATLAB · TOP 20 PREGUNTAS (respuesta corta)}
+\rr\q{PageRank}reparto de importancia en la red: prob. 0,85 sigue una arista y 0,15 salta a cualquier nodo; los nodos sin salida reparten por igual; solución única siempre. Se usa tras la DANA porque la red deja de ser fuertemente conexa.
+\rr\q{Cadena de Markov}estados (centros); el paso $i\to j$ depende solo de $i$. Estacionaria: $\pi=P^T\pi$, $\sum\pi_i=1$.
+\rr\q{De $A$ a $P$}$P(i,j)=A(i,j)/\sum_jA(i,j)$: normalizar por filas $\Rightarrow$ cada fila suma 1 (estocástica).
+\rr\q{Cálculo de $\pi$}\ml{eig} (autovector de $P^T$, $\lambda=1$), \ml{null(P'-I)} (dim 1 $\Rightarrow$ único) y potencias; error $\sim10^{-16}$ (redondeo).
+\rr\q{¿Dirigido y ponderado?}rutas con sentido (760 vs 300 t) y con intensidad distinta; $A$ no es simétrica.
+\rr\q{RMSE}$\sqrt{\operatorname{media}((y-\hat y)^2)}$; siempre baja con el grado, no basta: sobreajuste.
+\rr\q{LOOCV}ajustar sin un dato y predecirlo, $N$ veces; mide capacidad predictiva; mínimo en grado 2.
+\rr\q{\ml{polyfit}}mínimos cuadrados con Vandermonde (sistema sobredeterminado, $V^TVc=V^Ty$).
+\rr\q{¿Cuándo hay $\pi$ único?}irreducible (fuertemente conexo) y aperiódica (Perron--Frobenius); $\lambda=1$ siempre es autovalor de $P$.
+\rr\q{Sin Valencia}nodos sin salida (Murcia, Alicante), 3 componentes, equilibrio puro mal definido $\Rightarrow$ PageRank.
+\rr\q{Criterios que no coinciden}tamaño, conectividad, dinámica, paso, PageRank miden cosas distintas.
+\rr\q{Intermediación}nº de caminos mínimos que pasan por el nodo (puentes); Madrid 79.
+\rr\q{Matriz vs tabla}compacta, permite álgebra (sumas de fila/col.), base de Markov; \ml{sparse} solo guarda no nulos.
+\rr\q{$x=\text{año}-2016$}números pequeños, menos mal condicionado.
+\rr\q{Fiabilidad 2028}29,51 mil t (+19 \%); extrapolación a 3 años con 10 datos; depende de la tendencia; es estimación.
+\rr\q{Hipótesis de Markov}proporciones constantes, red cerrada, sin capacidades ni tiempos.
+\rr\q{Verificación}residuos $\sim10^{-16}$, tres métodos, partir de Madrid o Valencia, Python.
+\rr\q{Grado vs flujo}el grado cuenta arcos; el flujo suma pesos (Valencia: 8 conexiones, 3820 t/sem).
+\rr\q{Amortiguamiento 0,85}con prob. 0,15 se salta a cualquier nodo: garantiza solución única.
+\rr\q{Qué reforzar y qué falta}Madrid y Barcelona; faltan datos de capacidad (no están en el Excel); rutas para Murcia y Alicante.
+\rr\q{Ascenso en PageRank}no es capacidad: Madrid 1900 t/sem, Zaragoza 1170, Barcelona 820.

@@ -1,0 +1,40 @@
+\documentclass[8pt,a4paper]{extarticle}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[spanish,es-noshorthands,es-nolists]{babel}
+\usepackage[a4paper,margin=6mm,top=6mm,bottom=6mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{multicol}\usepackage{paralist}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.8pt plus 0.4pt}
+\allowdisplaybreaks
+\tolerance=6000\emergencystretch=1.2em\hbadness=10000\hfuzz=2pt
+\definecolor{c1}{HTML}{1D4ED8}\definecolor{c2}{HTML}{B91C1C}\definecolor{c3}{HTML}{047857}
+\definecolor{c4}{HTML}{7C3AED}\definecolor{c5}{HTML}{C2410C}\definecolor{c6}{HTML}{374151}\definecolor{c7}{HTML}{0E7490}
+\def\tc{c1}
+\newcommand{\tema}[2]{\par\vspace{2pt}\noindent\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep}{\color{white}\sffamily\bfseries\footnotesize\strut #2}}\par\vspace{0.8pt}\def\tc{#1}}
+\newcommand{\ap}[1]{\par\vspace{1pt}\noindent{\color{\tc}\sffamily\bfseries #1.}\ \ignorespaces}
+\newcommand{\w}{{\color{c2}\bfseries\textsf{!}}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\rg}{\operatorname{rg}}\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Gen}{\operatorname{Gen}}\newcommand{\Ker}{\operatorname{Ker}}\newcommand{\Img}{\operatorname{Im}}
+\newcommand{\Col}{\operatorname{Col}}\newcommand{\Fil}{\operatorname{Fil}}\newcommand{\Adj}{\operatorname{Adj}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sm}[1]{\left(\begin{smallmatrix}#1\end{smallmatrix}\right)}
+\newcommand{\C}[2]{C_{#1}^{#2}}
+\newcommand{\ml}[1]{{\ttfamily\hyphenchar\font=`\-\relax #1}}
+
+\newenvironment{proc}[1][]{\par\vspace{0.6pt}\noindent{\color{c5}\sffamily\bfseries Cómo#1.}\ }{\par}
+\newenvironment{ojo}[1][]{\par\vspace{0.6pt}\noindent{\color{c2}\sffamily\bfseries Ojo#1.}\ }{\par}
+\renewenvironment{enumerate}{\begin{inparaenum}[(1)]}{\end{inparaenum}}
+\renewenvironment{itemize}{\begin{inparaitem}[$\bullet$]}{\end{inparaitem}}
+\newcommand{\ver}[1]{}\newcommand{\pg}[1]{}\newcommand{\Nul}{\operatorname{Nul}}
+
+\definecolor{cr}{HTML}{000000}
+\newcommand{\rr}{\par\vspace{0.7pt}\noindent\hangindent=4pt\hangafter=1$\blacktriangleright$\,}
+\newcommand{\q}[1]{{\bfseries\color{\tc}#1}\,$\to$\ }
+\newcommand{\sbx}[1]{\par\vspace{1pt}{\color{\tc}\sffamily\bfseries #1}\par\vspace{0.2pt}}
+

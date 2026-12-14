@@ -1,0 +1,70 @@
+\tema{cr}{$\bigstar$ TIPOS DE PREGUNTA: SI ME PIDEN… $\to$ HAGO}
+\def\tc{c1}\sbx{T1 Sistemas}
+\rr\q{Resolver (Gauss)}$(A|b)\to$ ceros bajo pivotes (anotar op.) $\to$ escalonada $\to$ ¿$(0..0|c{\neq}0)$? SI $\to$ $r$ vs $n$ $\to$ libres $=t,s\in\R$ $\to$ sustitución atrás $\to$ comprobar.
+\rr\q{Gauss–Jordan}escalonada $\to$ pivotes a 1 $\to$ ceros encima (de abajo arriba) $\to$ leer $x_i$.
+\rr\q{Discutir con parámetro}$(A|b)\to$ pivote sin parámetro arriba $\to$ escalonar sin dividir por parámetro $\to$ factorizar pivotes $\to$ valores críticos $\to$ general: $r=n$ SCD $\to$ cada crítico: sustituir, re-escalonar $\to$ $(0..0|{\neq}0)$ SI / $0=0$ y $r<n$ SCI $\to$ tabla. (Infinitas imposibles si anular pivote y término exige valores distintos.)
+\rr\q{Condiciones sobre $b$}$(A|b_1..b_m)\to$ escalonar $\to$ filas nulas de $A\Rightarrow$ «expr$(b)=0$»; sin filas nulas: compatible $\forall b$.
+\rr\q{Construir escalonada ampliada ($m$ ec., $n$ inc.)}tamaño $m\times(n{+}1)\to$ SCD: $n$ pivotes + filas nulas ($m\ge n$) $\to$ SCI: $<n$ pivotes sin contradicción $\to$ SI: fila $(0..0|1)$ $\to$ explicar $r$ vs $n$.
+\rr\q{¿Escalonada/reducida? ¿podría ser ampliada/coef.?}filas nulas abajo, escalera, pivote 1, ceros encima (reducida) $\to$ ampliada: última col $=b$, $(0..0|{\neq}0)\Rightarrow$ SI $\to$ coeficientes $n{\times}n$ con fila nula: según $b$ SI o SCI $\to$ cuadrar ecuaciones/incógnitas.
+\rr\q{Escalonada de $A_{n\times n}$ con $k$ filas nulas}$\rg=n{-}k\to|U|=0\Rightarrow|A|=0\to$ no invertible, filas/cols LD $\to Ax=b$: SI o SCI, nunca única. Sin filas nulas: $\rg=n$, $|A|\neq0$, invertible, LI, SCD $\forall b$.
+\rr\q{Homogéneo $A\in\R^{m\times n}$, rango $r$}$m$ ec., $n$ inc. $\to$ solución $=N(A)$ SEV de $\R^n$ $\to\dim=n-r\to$ ejemplo con $k=r$ ceros exactos: $I_r$ en las $r$ primeras cols, resto 0, filas extra = sumas de otras $\to x_1..x_r=0$, libres $=1$ $\to$ resolver y mostrar.
+\def\tc{c2}\sbx{T2 Matrices y determinantes}
+\rr\q{Operar}tamaños $\to$ fila$\cdot$columna $\to(AB)^T=B^TA^T$.
+\rr\q{Matrices que conmutan con $A$}$X=\sm{a&b\\c&d}\to AX,XA\to$ igualar $\to$ sistema homogéneo $\to X$ general.
+\rr\q{Inversa}$(A|I)\to$ G–J $\to(I|A^{-1})\to$ comprobar $AA^{-1}=I$ ($2{\times}2$: fórmula).
+\rr\q{Inversa de elemental sin cálculos}comparar con $I\to$ qué operación $\to$ la contraria $\to$ aplicarla a $I$.
+\rr\q{Qué transformaciones representa $A$ / $A^{-1}$}leer entradas $\neq I\to$ listar ops $\to A^{-1}$: ops contrarias en orden inverso sobre $I$.
+\rr\q{$E$ con $EB=A$ ($E_0E_1B=A$)}comparar filas de $B$ y $A$ $\to$ ¿intercambio? ¿fila$+k\cdot$otra? $\to E_1$ actúa primero $\to E$ = op. sobre $I\to$ comprobar.
+\rr\q{Producto de elementales / $A=EFGR$}reducir anotando $E_1..E_k\to A=E_1^{-1}\cdots E_k^{-1}(I\text{ o }R)\to A^{-1}=E_k\cdots E_1$.
+\rr\q{LU}Gauss sin intercambios, solo $F_i\to F_i-l_{ij}F_j$ ($j<i$: solo filas de arriba; nunca una de abajo) $\to U\to L=I+l_{ij}\to LU=A$. Pivote 0 (parámetro) $\Rightarrow$ no hay LU (sería $PA=LU$).
+\rr\q{$Ax=b$ con LU}$Ly=b$ (delante) $\to Ux=y$ (atrás).
+\rr\q{Dada $A=LU$ sin multiplicar}tamaño $\to\rg$ = pivotes de $U\to F(A)$: filas no nulas de $U\to N(A)$: $Ux=0\to|A|=|L||U|\to$ clasificar $Ax=b$.
+\rr\q{Determinante}ceros con $F_i+kF_j\to$ desarrollar por la línea con más ceros $\to$ o triangular (intercambios/factores) $\to$ literal: restar líneas, sacar factor.
+\rr\q{$|\cdot|=0$ sin desarrollar}sumar líneas $\to$ dos iguales/proporcionales o nula.
+\rr\q{Parámetro: no invertible / simétrica}pivote nulo o $|A|=0$ / $a_{ij}=a_{ji}\to$ resolver.
+\rr\q{$Ax=\lambda x$}$(A-\lambda I)x=0\to$ homogéneo.
+\rr\q{Demostrar ($A^2$ simétrica, $(AB)^2\ne A^2B^2$)}$(A^2)^T=(A^T)^2$ / $ABAB$ y no conmutatividad.
+\def\tc{c3}\sbx{T3 Espacios vectoriales}
+\rr\q{¿$H$ es SEV?}¿$0\in H$? (no: NO) $\to$ homogéneo o $\Gen$: SÍ $\to$ general: $\alpha u+\beta v$ cumple? $\to$ no lineal: contraejemplo $u,v\in H$, $u+v\notin H$ $\to$ «$0\in H$ no basta».
+\rr\q{Dim/base de $H$ por ecuaciones}coeficientes $\to\rg r\to\dim=n-r\to$ resolver $\to$ base. Parámetros: $\dim=n-\rg$ (rg 1 $\iff$ filas proporcionales). «$=a$»: SEV $\iff a=0$.
+\rr\q{¿$v$ C.L.? coeficientes / valor de $k$}$(v_1..v_k|v)\to$ compatible: sí (solución = coef.) / SI: no $\to$ parámetro: condición de compatibilidad.
+\rr\q{¿LI/LD? (sin det)}columnas $\to$ Gauss $\to$ pivotes = nº vectores: LI $\to$ parámetro LD: pivote nulo.
+\rr\q{Relación de dependencia}$(v_1..v_k)c=0\to$ libre $=1\to\sum c_iv_i=0$.
+\rr\q{¿Base de $V$?}nº vectores $=\dim V$? $\to$ LI (Gauss) $\Rightarrow$ base.
+\rr\q{Coordenadas de $u$ en $B$}$(b_1..b_n|u)\to$ G–J $\to(I|(u)_B)\to$ comprobar.
+\rr\q{Base/dim de $\Gen$ ($L(S)$ con parámetro)}columnas $\to$ Gauss $\to$ cols pivote originales, $\dim=\rg\to$ casos del parámetro.
+\rr\q{Implícitas de $\Gen$}$(v_1..v_k|x)\to$ escalonar $\to$ filas izq. nula $\Rightarrow$ ecuaciones ($n-\dim$).
+\rr\q{SEV de polinomios ($p(1)=p'(1)=0$…)}$p=\sum a_ix^i\to$ imponer $\to$ sistema en $a_i\to$ base de polinomios, $\dim$ = parámetros $\to$ LI: coeficientes de cada potencia $=0$.
+\rr\q{Cambio $B_1\to B_2$}$(B_2|B_1)\to$ G–J $\to\C{B_1}{B_2}$; inversa para volver; compuesta $\C{B}{C}\C{A}{B}$; relaciones dadas: coeficientes en columnas.
+\rr\q{Vector en otra base}$(v)_{B_2}=\C{B_1}{B_2}(v)_{B_1}$; a canónica $B(v)_B$.
+\rr\q{¿$u\in N(A)$? ¿$u\in C(A)$?}$Au=0$? $\to(A|u)$ compatible? $\to$ ambos/uno/ninguno.
+\rr\q{Base/dim de $F,C,N$}Gauss $\to F$: filas no nulas; $C$: cols pivote de $A$; $N$: resolver $\to\rg+\nu=n$.
+\rr\q{Dim de Col de la ampliada con parámetro (1,2,3,4)}escalonar $(A|b)$ entera $\to$ casos $\to\dim$ = pivotes ($\le m$) $\to$ base: cols originales pivote $\to$ dims imposibles y por qué.
+\rr\q{$u\in\Col C$ y coordenadas}base de $\Col C\to(\text{base}|u)\to$ compatible $\Rightarrow$ coordenadas; si $\Col=\R^n$, la canónica sirve.
+\def\tc{c4}\sbx{T4 Transformaciones lineales}
+\rr\q{¿Lineal?}$T(0)=0$? (no: NO) $\to$ combinaciones lineales sin constantes $\Rightarrow T(v)=Av$, SÍ $\to$ si no: contraejemplo.
+\rr\q{Matriz canónica}$T(e_j)$ en columnas $\to$ datos de otros vectores: $e_j$ como C.L. $\to$ linealidad (o $A=YX^{-1}$) $\to T(v)=Av$.
+\rr\q{Núcleo}$Ax=0\to$ Gauss $\to$ paramétricas $\to$ base, $\nu$.
+\rr\q{Imagen}columnas $\to$ Gauss $\to$ cols pivote originales, $\dim=\rg\to$ implícitas: $(\text{base}|y)$.
+\rr\q{Iny/sobre/biy}$\rg A\to$ iny $\rg=n$; sobre $\rg=m$; biy ambas $\to n=\nu+\rg$. Ampliada $m\times(n{+}1)$ como TL: $\R^{n+1}\to\R^m$.
+\rr\q{Construir iny/sobre/biy (sin det)}$m\times n$ (filas = llegada) $\to$ iny: $n$ pivotes ($I_n$ + filas 0) $\to$ sobre: $m$ pivotes $(I_m|\ast)\to$ biy (no $I$): triangular con diagonal $\ne0\to\nu=n-\rg$.
+\rr\q{Clasificar $Ax=b$ conociendo $\Img$}$\dim\Img=n-$nº ec. $=\rg A\to$ ¿$b$ cumple? no: SI $\to$ sí: $\rg=n$? SCD : SCI.
+\rr\q{Matriz en $B_1,B_2$}$T(b_j)\to(B_2|T(b_1)..T(b_n))\to$ G–J (o $B_2^{-1}AB_1$) $\to$ comprobar una columna.
+\rr\q{Cambiar bases de una matriz}(cambio llegada vieja$\to$nueva)$\cdot A\cdot$(cambio partida nueva$\to$vieja).
+\rr\q{TL en $M_{2\times2}$, $P_n$}coordenadas canónicas $\to$ matriz $\to$ como $\R^n$ $\to$ devolver como matrices/polinomios.
+\def\tc{c5}\sbx{T5 Autovalores}
+\rr\q{Autovalores y $m_a$}triangular: diagonal $\to$ si no $|A-\lambda I|\to$ factorizar $\to$ comprobar $\sum\lambda=\tr$.
+\rr\q{Base de $E_\lambda$}$(A-\lambda I)v=0\to$ Gauss $\to$ libres $\to$ base $\to m_g=n-\rg\to Av=\lambda v$.
+\rr\q{¿Diagonalizable?}reales? $\to$ simples OK $\to$ repetidos: $m_g$ vs $m_a\to$ iguales: SÍ ($P,D$) / no: NO.
+\rr\q{Diagonalizar / $A^k$}$P$ autovectores, $D$ mismo orden $\to P^{-1}$ (G–J) $\to A^k=PD^kP^{-1}$.
+\rr\q{Ortogonalmente (simétrica)}$\lambda\to E_\lambda\to$ G–S si dim $>1\to$ normalizar $\to Q\to Q^TAQ=D$.
+\rr\q{Construir $A$ con $\lambda$, $E_\lambda$ dados}$P,D\to A=PDP^{-1}\to$ comprobar.
+\rr\q{$2\times2$ no diag. con $\lambda$ único}$\sm{\lambda&1\\0&\lambda}\to$ triangular: $m_a=2\to A-\lambda I=\sm{0&1\\0&0}$, rg 1, $m_g=1$, base $\{(1,0)\}\to m_g\ne m_a$.
+\rr\q{Triangular $3\times3$}$\lambda$ = diagonal $\to E$ del simple $\to\rg(A-\lambda I)$ del doble $\to m_g$ vs 2.
+\rr\q{¿$v$ autovector?}$Av\to$ ¿$=\lambda v$? $\to\lambda$.
+\rr\q{$a,b$ con autovector dado}$Av=\lambda_1v\to a,b\to\lambda_2=\tr A-\lambda_1$.
+\rr\q{$\lambda$ reales con parámetro}$\tr^2-4|A|\ge0\to$ desigualdad.
+\rr\q{$\lambda$ sin cálculos}LD: $\lambda=0$; rg 1: $\lambda=\tr$; filas suman $s$: $\lambda=s$.
+\rr\q{Leer $A=PDP^{-1}$}$\lambda$ = diag $D\to E_\lambda$ = cols de $P$.
+\rr\q{Dado $\lambda_1$ y su base}es base de $N(A-\lambda_1I)\to\lambda_2+\lambda_3=\tr-\lambda_1$, $\lambda_2\lambda_3=|A|/\lambda_1$.
+\rr\q{«Vectores que se escalan»}matriz canónica $\to\lambda\to E_\lambda$: SEV, factor $\lambda$.
