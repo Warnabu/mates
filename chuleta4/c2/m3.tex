@@ -1,0 +1,9 @@
+\tema{Determinantes}
+\subsection{Dos formas de calcularlo}
+\begin{proc}
+\textbf{(1) Cofactores:} $|A|=\sum_ja_{ij}C_{ij}$ por la fila/columna con más ceros ($C_{ij}=(-1)^{i+j}M_{ij}$, $M_{ij}$ = quitar fila $i$ y col. $j$); si no hay ceros, créalos antes con $F_i+kF_j$. \textbf{(2) Triangulando:} escalona anotando intercambios $s$ y escalados $k$: $|A|=(-1)^s\prod\mathrm{diag}(U)/\prod k$. ($2\times2$: $ad-bc$; $3\times3$ Sarrus, solo para comprobar.)
+\end{proc}
+\subsection{Propiedades}
+\begin{form}
+$|A^T|=|A|$; intercambio de filas cambia el signo; factor $k$ en una fila sale fuera; $F_i+kF_j$ no cambia; fila nula/iguales/proporcionales/C.L. de otras $\Rightarrow0$; triangular: producto de la diagonal; $|AB|=|A||B|$; $|A^k|=|A|^k$; $|A^{-1}|=1/|A|$; $|kA|=k^n|A|$; $|A+B|\ne|A|+|B|$. $|A|\ne0\iff$ invertible $\iff$ filas LI. Con letras: resta líneas y saca factores $(a-b)$; para probar $=0$ suma líneas hasta tener dos iguales/proporcionales o una nula.
+\end{form}

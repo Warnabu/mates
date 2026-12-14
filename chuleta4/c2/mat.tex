@@ -1,0 +1,16 @@
+\temax{c7}{MATLAB · PREGUNTA CORTA $\to$ RESPUESTA}
+\rr\q{¿Qué hace \ml{polyfit(x,y,n)}?}ajuste por mínimos cuadrados con $V$ (Vandermonde): resuelve $V^TVc=V^Ty$; \ml{polyval} evalúa. Grado máx. $N-1$ (interpola).
+\rr\q{RMSE}$\sqrt{\operatorname{media}((y-\hat y)^2)}$; baja siempre con el grado $\Rightarrow$ sobreajuste.
+\rr\q{LOOCV}quitar un dato, ajustar, predecirlo; repetir $N$ veces; elegir el grado de error mínimo.
+\rr\q{¿Por qué restar el primer año?}números pequeños, mejor condicionamiento.
+\rr\q{Fiabilidad de una extrapolación}estimación; depende de que siga la tendencia y de los datos.
+\rr\q{Matriz de adyacencia}$A(i,j)$ = peso de $i\to j$; suma de fila = sale, de columna = llega; \ml{digraph}; \ml{sparse} guarda no nulos. Dirigido = con sentido; ponderado = con peso.
+\rr\q{De $A$ a $P$ (Markov)}$P(i,j)=A(i,j)/\sum_jA(i,j)$: normalizar por filas, estocástica ($P\mathbf1=\mathbf1$, $\lambda=1$).
+\rr\q{Distribución estacionaria}$\pi=P^T\pi$, $\sum\pi_i=1$: autovector de $P^T$ con $\lambda=1$ (\ml{eig}, \ml{null(P'-I)}, o iterar). Residuo $\sim10^{-16}$ = redondeo.
+\rr\q{¿Cuándo es única?}$P$ irreducible (fuertemente conexa) y aperiódica (Perron--Frobenius). Hipótesis: proporciones constantes, red cerrada, sin capacidades.
+\rr\q{Betweenness}nº de caminos mínimos que pasan por el nodo (puentes).
+\rr\q{PageRank}prob. 0,85 sigue una arista, 0,15 salta a cualquier nodo; sin salida reparten por igual; solución única siempre.
+\rr\q{¿Por qué no coinciden los criterios?}miden cosas distintas (volumen, grado, dinámica, paso).
+\rr\q{Grado vs flujo}el grado cuenta aristas; el flujo suma pesos.
+\rr\q{Quitar un nodo}aparecen nodos sin salida y componentes; deja de ser fuertemente conexo $\Rightarrow$ equilibrio mal definido, se usa PageRank; subir en ranking no es capacidad.
+\rr\q{Comandos}\ml{A\textbackslash b}, \ml{inv det rank rref null eig lu}; \ml{sum(A,2)} filas, \ml{sum(A,1)} columnas; \ml{A.*B} elemento a elemento.

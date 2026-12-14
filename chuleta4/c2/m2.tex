@@ -1,0 +1,45 @@
+\tema{Matrices}
+\subsection{Tipos, producto y traspuesta}
+\begin{defi}
+Simétrica $A^T=A$; antisimétrica $A^T=-A$ (diagonal nula); \textbf{ortogonal} $Q^TQ=I\iff Q^{-1}=Q^T\iff$ columnas ortonormales. Traspuesta: $(A^T)_{ij}=a_{ji}$ ($m\times n\to n\times m$). \textbf{Producto:} $A_{m\times n}B_{n\times p}=C_{m\times p}$ (columnas de $A$ = filas de $B$; si no, no existe); $c_{ij}=$ fila $i$ de $A\cdot$ col. $j$ de $B$.
+\end{defi}
+\begin{form}
+No conmutativo. $AB=0\not\Rightarrow A=0$ o $B=0$; $AB=AC\not\Rightarrow B=C$ (sí si $A$ invertible). $(A+B)^2=A^2+AB+BA+B^2$; $(AB)^2=A^2B^2$ solo si $AB=BA$. $(AB)^T=B^TA^T$; $(A^{-1})^T=(A^T)^{-1}$. $AA^T,A^TA,A+A^T$ simétricas; $A-A^T$ antisimétrica; $A$ simétrica $\Rightarrow A^k$ simétrica. Col. $j$ de $AB=A\cdot$(col. $j$ de $B$); fila $i=$ (fila $i$ de $A$)$B$; $Ax=\sum x_ja_j$: $Ax=b$ resoluble $\iff b$ C.L. de las columnas.
+\end{form}
+\begin{proc}[: parámetros para $A$ simétrica / matrices que conmutan con $A$]
+Simétrica: iguala $a_{ij}=a_{ji}$. Conmutan: $X$ genérica, $AX=XA$ entrada a entrada $\to$ homogéneo $\to X$ en función de los libres. $kI$ conmuta con todas.
+\end{proc}
+\subsection{Matriz inversa}
+\begin{form}
+Invertible $\iff\rg=n\iff|A|\ne0\iff$ reducida $=I\iff$ producto de elementales $\iff Ax=0$ solo trivial $\iff$ columnas LI $\iff0$ no es autovalor. $(AB)^{-1}=B^{-1}A^{-1}$; $(kA)^{-1}=\frac1kA^{-1}$; $(A^k)^{-1}=(A^{-1})^k$; $|A^{-1}|=1/|A|$; diagonal: inversos. Si en $(A|I)$ sale fila de ceros, no es invertible.
+\end{form}
+\begin{proc}[: adjuntos y ecuaciones matriciales]
+$A^{-1}=\frac1{|A|}\Adj(A)^T$, $C_{ij}=(-1)^{i+j}M_{ij}$. $AX=B\Rightarrow X=A^{-1}B$; $XA=B\Rightarrow X=BA^{-1}$; $AXB=C\Rightarrow X=A^{-1}CB^{-1}$.
+\end{proc}
+\subsection{Matrices elementales}
+\begin{defi}
+$E$ = identidad con \textbf{una} operación; operar filas de $A$ = $EA$. Inversas: $P_{ij}^{-1}=P_{ij}$, $E_i(k)^{-1}=E_i(1/k)$, $E_{ij}(k)^{-1}=E_{ij}(-k)$. $|P_{ij}|=-1$, $|E_i(k)|=k$, $|E_{ij}(k)|=1$.
+\end{defi}
+\begin{form}
+$E_k\cdots E_1A=I\Rightarrow A^{-1}=E_k\cdots E_1$, $A=E_1^{-1}\cdots E_k^{-1}$ (inversas en orden contrario). Equivalentes por filas: $A=EB$; mismo rango, $\Fil$ y $N$.
+\end{form}
+\begin{proc}[: leer / encontrar $E$ / producto de elementales]
+Leer: $k$ en $(i,i)$: $F_i\to kF_i$; $k$ en $(i,j)$: $F_i+kF_j$; filas cambiadas: intercambio. $EB=A$: compara filas, $E$ = esa operación sobre $I$ (en $E_0E_1B=A$, $E_1$ va primero). $A=E_1^{-1}\cdots E_k^{-1}R$ anotando las operaciones de la reducción.
+\end{proc}
+\subsection{Rango}
+\begin{form}
+$\rg A$ = pivotes = $\dim\Fil A=\dim\Col A=\dim\Img T_A=n-\nu(A)$; $\rg A\le\min(m,n)$; $\rg A^T=\rg A$; $\rg(PAQ)=\rg A$.
+\end{form}
+\subsection{Factorización LU}
+\begin{defi}
+$A=LU$: $L$ triangular inferior, $U$ superior (escalonada). \textbf{Doolittle:} $L$ con unos en la diagonal, $U$ sin dividir. \textbf{Crout} (boletines): $U$ con unos, $L$ guarda los pivotes. Indica cuál usas.
+\end{defi}
+\begin{proc}[: calcular la LU]
+Gauss sin intercambios ni divisiones, solo $F_i\to F_i-l_{ij}F_j$ con $j<i$ (nunca una fila de abajo; usarla rompe la $L$). $l_{ij}=\frac{\text{elemento a anular}}{\text{pivote}}$ (si haces $F_i+cF_j$: $l_{ij}=-c$). $U$ = escalonada; $L=I$ con los $l_{ij}$. Comprueba $LU=A$.
+\end{proc}
+\begin{proc}[: resolver con LU; $PA=LU$]
+$Ly=b$ hacia delante, $Ux=y$ hacia atrás. Si hay pivote 0 y hay que intercambiar: $PA=LU$ ($P$ = intercambios sobre $I$), $Ly=Pb$. Existe LU sin intercambios si ningún pivote es 0; si $A$ invertible y normalizada, es única.
+\end{proc}
+\begin{form}[: información de $A=LU$ sin multiplicar]
+Tamaño = filas de $L\times$ cols. de $U$; $\rg A=\rg U$ (pivotes); $N(A)=N(U)$; $\Fil A=\Fil U$ (filas no nulas); $|A|=|L||U|$ (productos de diagonales); $L$ invertible $\Rightarrow$ $A$ y $U$ equivalentes por filas.
+\end{form}
