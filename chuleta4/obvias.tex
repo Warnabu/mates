@@ -1,0 +1,109 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[spanish,es-noshorthands,es-nolists]{babel}
+\usepackage[a4paper,margin=16mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{enumitem}
+\usepackage{multicol}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}\setlength{\parskip}{3pt}
+\setlist{nosep,leftmargin=1.2em}
+\definecolor{az}{HTML}{1D4ED8}\definecolor{ro}{HTML}{B91C1C}
+\newcommand{\R}{\mathbb{R}}\newcommand{\Gen}{\operatorname{Gen}}\newcommand{\Fil}{\operatorname{Fil}}\newcommand{\Col}{\operatorname{Col}}
+\newcommand{\rg}{\operatorname{rg}}\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\h}[1]{\par\medskip{\color{az}\sffamily\bfseries\large #1}\par\smallskip}
+\begin{document}
+{\sffamily\bfseries\LARGE Lo que NO está en la chuleta de 4 caras}\\[2pt]
+{\color{gray}Cosas obvias que he dejado fuera para ganar espacio, y lo que me pediste excluir}
+
+Todo esto está en el manual de 22 páginas o se da por sabido. Si alguna te parece que \textbf{no} es obvia, dímelo y la meto.
+
+\h{A · Quitado del manual por obvio (estaba en el manual, no en la chuleta)}
+\begin{multicols}{2}
+\textbf{Tema 1}
+\begin{itemize}
+\item Qué es una ecuación lineal (sin productos $x_iy_j$, potencias ni funciones) y la escritura completa del sistema de $m$ ecuaciones.
+\item Qué es «solución» de un sistema y que dos sistemas equivalentes tienen las mismas soluciones (solo queda en una línea).
+\item Interpretación geométrica: 2 incógnitas = rectas; 3 incógnitas = planos.
+\item Cómo comprobar paso a paso si una matriz es escalonada o reducida.
+\item Los pasos del método de Gauss (elegir pivote, hacer ceros, sustituir) y de Gauss–Jordan: queda una sola línea.
+\end{itemize}
+\textbf{Tema 2}
+\begin{itemize}
+\item Suma y producto por un escalar de matrices: conmutativa, asociativa, $A+0=A$, $A+(-A)=0$, $\alpha(A+B)=\alpha A+\alpha B$, $(\alpha+\beta)A=\alpha A+\beta A$, $1A=A$.
+\item Tipos triviales: fila, columna, cuadrada, nula, diagonal, identidad, triangular superior/inferior; igualdad de matrices.
+\item Cómo sacar una sola columna o fila de un producto sin hacerlo entero.
+\item La explicación de la inversa $2\times2$ («intercambias la diagonal, cambias el signo…»).
+\end{itemize}
+\textbf{Tema 5}
+\begin{itemize}
+\item Procedimiento de TL entre espacios de polinomios o matrices (coordenadas canónicas $\to$ matriz $\to$ devolver): está en «Polinomios y matrices como vectores» del Tema 4.
+\end{itemize}
+\textbf{En todos los temas}
+\begin{itemize}
+\item Los apartados «Para qué sirve» (repiten lo que ya dice el resto).
+\item Las frases de enlace («Resuelve…», «Comprueba…», «Escribe…») de los procedimientos y los ejemplos.
+\end{itemize}
+\end{multicols}
+
+\h{B · Hechos evidentes que no aparecen ni en el manual ni en la chuleta}
+\begin{multicols}{2}
+\textbf{Matrices}
+\begin{itemize}
+\item $(A^T)^T=A$; $I^T=I$; $I^{-1}=I$; $|I|=1$; $\rg I_n=n$; $\rg 0=0$.
+\item $0\cdot A=0$; $A\cdot0=0$; $A+B=B+A$ (la suma sí conmuta, el producto no).
+\item La traspuesta de una triangular superior es triangular inferior.
+\item La inversa de una diagonal es la diagonal de los inversos (si ningún $d_i=0$).
+\item El producto de invertibles es invertible; la suma de invertibles \emph{no} tiene por qué serlo.
+\item Una matriz con una fila o columna de ceros no es invertible y su det. es 0.
+\item $\tr(A+B)=\tr A+\tr B$; $\tr(AB)=\tr(BA)$.
+\item Tamaños: $A_{m\times n}$ tiene $m$ filas y $n$ columnas; $A_{m\times n}B_{n\times p}$ existe solo si coinciden los $n$.
+\end{itemize}
+\textbf{Sistemas}
+\begin{itemize}
+\item Una ecuación $0=0$ no aporta nada; $0=c\ne0$ no tiene solución.
+\item Intercambiar el orden de las ecuaciones no cambia la solución.
+\item Con $n$ incógnitas, $r\le\min(m,n)$.
+\end{itemize}
+\textbf{Espacios vectoriales}
+\begin{itemize}
+\item $\dim\R^n=n$; $\dim P_n=n+1$; $\dim M_{m\times n}=mn$; $\dim\{0\}=0$.
+\item $\Gen\{0\}=\{0\}$; $\{0\}$ y $V$ son siempre subespacios de $V$.
+\item El vector nulo es único; $-v=(-1)v$; $0v=0$.
+\item La intersección de subespacios es subespacio; la unión, en general, no.
+\item Un conjunto de un solo vector no nulo es LI.
+\item $\Fil A$ y $\Col A$ tienen la misma dimensión.
+\end{itemize}
+\textbf{Transformaciones lineales}
+\begin{itemize}
+\item La identidad y la aplicación nula son lineales.
+\item Composición de lineales es lineal; la matriz de la composición es el producto de matrices (en orden inverso).
+\item La imagen de un subespacio es un subespacio.
+\end{itemize}
+\textbf{Autovalores}
+\begin{itemize}
+\item Un autovector nunca es el vector nulo (pero el autovalor sí puede ser 0).
+\item $A$ y $A^T$ tienen el mismo polinomio característico.
+\item $A$ de orden $n$ tiene como mucho $n$ autovalores distintos.
+\item Si $A$ es diagonal, sus autovalores son los $d_i$ y los autovectores los $e_i$.
+\end{itemize}
+\end{multicols}
+
+\h{C · Lo que me pediste excluir (no está a propósito)}
+\begin{itemize}
+\item \textbf{Juegos y cadenas de Markov del capítulo 9 del libro} (matriz de pagos, punto de silla, estrategias mixtas, matrices regulares y absorbentes). Ojo: lo que sí hay de Markov en el bloque de MATLAB es solo la parte del proyecto (matriz de transición, equilibrio con \texttt{eig}/\texttt{null}).
+\item «Cómo justificar en el examen» (frases tipo) y los hechos de verdadero/falso.
+\item Notación (lo mismo escrito de formas distintas) y «todo lo que equivale a $A$ invertible» (la lista de equivalencias; en la chuleta solo queda la línea del apartado de la inversa).
+\item La tabla «¿Qué me piden? $\to$ qué secciones combino», el índice de búsqueda y «Fórmulas clave de un vistazo».
+\end{itemize}
+
+\h{D · De MATLAB no he puesto}
+\begin{itemize}
+\item Sintaxis de bucles, condicionales y funciones, y gráficos (\texttt{plot}, \texttt{bar}, \texttt{figure}): en el examen no habrá código.
+\item Los detalles de formato de salida de cada reto (tablas, ordenaciones), salvo \texttt{fprintf} con 8 decimales.
+\item Los comandos de la verificación independiente en Python.
+\end{itemize}
+\end{document}
