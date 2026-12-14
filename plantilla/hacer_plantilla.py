@@ -2,8 +2,8 @@ import fitz, sys
 src, dst = sys.argv[1], sys.argv[2]
 d = fitz.open(src); orig = fitz.open(src)
 COLS = [(15.59,199.46),(205.70,389.57),(395.81,579.68)]
-GRIS = (0.72,0.72,0.72)      # color de las líneas
-GROSOR = 0.11                # muy finas
+GRIS = (0.80,0.80,0.80)      # color de las líneas
+GROSOR = 0.09                # muy finas
 def col_of(x):
     for i,(a,b) in enumerate(COLS):
         if a-3 <= x <= b+3: return i
@@ -57,8 +57,7 @@ for page in d:
     sh.finish(color=None, fill=(1,1,1)); sh.commit()
     lines = {}
     for t in keep:
-        k = round(t.y1/2)
-        lines.setdefault(k, []).append(t)
+        lines.setdefault(round(t.y1/2), []).append(t)
     keep2 = []
     for k, ts in lines.items():
         ts.sort(key=lambda r: r.x0); cur = fitz.Rect(ts[0])
@@ -66,10 +65,13 @@ for page in d:
             if t.x0 - cur.x1 < 6: cur |= t
             else: keep2.append(cur); cur = fitz.Rect(t)
         keep2.append(cur)
-    print(page.number, len(keep), len(keep2), flush=True)
-    for t in keep2:
-        r = fitz.Rect(t.x0-0.3, t.y0+0.8, t.x1+0.3, t.y1-0.6)
-        page.show_pdf_page(r, orig, page.number, clip=r)
+    sh2 = page.new_shape()
+    for t in keep2: sh2.draw_rect(fitz.Rect(t.x0-0.6, t.y0+0.5, t.x1+0.6, t.y1-0.3))
+    sh2.finish(color=None, fill=(1,1,1)); sh2.commit()
+    for dr in page.get_drawings():
+        if dr.get('fill') and dr['rect'].width>150 and dr['rect'].height<22:
+            r = dr['rect']; page.draw_rect(r, color=None, fill=(1,1,1))
+            page.draw_rect(r, color=GRIS, width=GROSOR*1.5)
     # 2) tapar rayitas de fracciones y las líneas verticales negras
     for dr in page.get_drawings():
         if dr['type'] == 's':
@@ -82,6 +84,8 @@ for page in d:
             if not merged or y - merged[-1] > 1.2: merged.append(y)
         for y in merged:
             page.draw_line((a, y+0.6), (b, y+0.6), color=GRIS, width=GROSOR)
+    for t in keep2:
+        if t.height<9: page.draw_rect(fitz.Rect(t.x0-0.8,t.y0-0.2,t.x1+0.8,t.y1+0.4), color=(0.62,0.62,0.62), width=0.12)
     # 4) recuadros de fórmulas largas
     for x0,y0,x1,y1 in chunks:
         if x1 - x0 >= 38:
