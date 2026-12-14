@@ -1,0 +1,85 @@
+\documentclass[9pt,a4paper]{extarticle}
+\usepackage[utf8]{inputenc}\usepackage[T1]{fontenc}\usepackage{lmodern}
+\usepackage[spanish,es-noshorthands,es-nolists]{babel}
+\usepackage[a4paper,margin=12mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}\usepackage[dvipsnames]{xcolor}
+\usepackage{multicol}\usepackage{paralist}
+\pagestyle{plain}\setlength{\parindent}{0pt}\setlength{\parskip}{2pt plus 1pt}
+\setlength{\columnsep}{7mm}\allowdisplaybreaks
+\tolerance=5000\emergencystretch=1.5em\hbadness=10000\hfuzz=2pt
+\definecolor{c1}{HTML}{1D4ED8}\definecolor{c2}{HTML}{B91C1C}\definecolor{c3}{HTML}{047857}
+\definecolor{c4}{HTML}{7C3AED}\definecolor{c5}{HTML}{C2410C}\definecolor{c6}{HTML}{374151}\definecolor{c7}{HTML}{0E7490}\definecolor{cr}{HTML}{111827}
+\def\tc{c1}
+\newcommand{\tema}[2]{\par\vspace{5pt}\noindent\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep}{\color{white}\sffamily\bfseries\small\strut #2}}\par\vspace{2pt}\def\tc{#1}}
+\newcommand{\sbx}[1]{\par\vspace{4pt}{\color{\tc}\sffamily\bfseries #1}\par\vspace{1pt}}
+\newcommand{\rr}{\par\vspace{1.5pt}\noindent\hangindent=8pt\hangafter=1$\blacktriangleright$\,}
+\newcommand{\q}[1]{{\bfseries\color{\tc}#1}\,$\to$\ }
+\newcommand{\df}[1]{\par\vspace{2pt}\noindent\hangindent=8pt\hangafter=1{\color{\tc}\sffamily\bfseries #1.}\ }
+\newcommand{\R}{\mathbb{R}}\newcommand{\rg}{\operatorname{rg}}\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Gen}{\operatorname{Gen}}\newcommand{\Ker}{\operatorname{Ker}}\newcommand{\Img}{\operatorname{Im}}
+\newcommand{\Col}{\operatorname{Col}}\newcommand{\Fil}{\operatorname{Fil}}\newcommand{\Nul}{\operatorname{Nul}}
+\newcommand{\sm}[1]{\left(\begin{smallmatrix}#1\end{smallmatrix}\right)}
+\newcommand{\C}[2]{C_{#1}^{#2}}\newcommand{\ml}[1]{{\ttfamily\hyphenchar\font=`\-\relax #1}}
+\renewenvironment{itemize}{\begin{inparaitem}[$\bullet$]}{\end{inparaitem}}
+\begin{document}
+{\sffamily\bfseries\LARGE Álgebra UFV: lo que te tienes que saber}\\[1pt]
+{\color{gray}Todo lo que NO está en la chuleta (porque la regla del profe solo permite teoría pura) o que se da por sabido. Léelo antes del examen.}
+
+\tema{cr}{PARTE 1 · QUÉ NO ESTÁ EN LA CHULETA Y POR QUÉ}
+\begin{multicols}{2}
+\sbx{1.1 Cosas que tienes que saber hacer (se quitaron por espacio)}
+\rr\q{Autovalores reales de una $2\times2$}$\lambda^2-\tr(A)\lambda+|A|=0$ tiene raíces reales $\iff \tr(A)^2-4|A|\ge0$. Con parámetro: resuelve esa desigualdad.
+\rr\q{Parámetros para que $v$ sea autovector}impón $Av=\lambda v$: cada componente da una ecuación; sale un sistema en $a,b,\lambda$. Con $\lambda_1$ conocido, $\lambda_2=\tr A-\lambda_1$.
+\rr\q{Número de condición $\kappa(A)$}$\kappa(A)=\|A\|\,\|A^{-1}\|$ mide cuánto se amplifica un error; $\kappa$ grande $\Rightarrow$ mal condicionada (casi singular). Siempre $\kappa\ge1$.
+\rr\q{Subespacios de polinomios con condiciones}$p=a_0+a_1x+\dots+a_nx^n$; $p(1)=0$ es $a_0+a_1+\dots+a_n=0$; $p'(1)=0$ es $a_1+2a_2+\dots=0$. Son ecuaciones lineales en los $a_i$ $\Rightarrow$ SEV; $\dim=(n+1)-\rg$.
+\rr\q{$ad-bc\ne0\Rightarrow$ la reducida es $I$}si $a\ne0$: $F_2\to F_2-\frac ca F_1$ deja pivote $d-\frac{bc}a=\frac{ad-bc}a\ne0$; dos pivotes $\Rightarrow I$. Si $a=0$, intercambia filas ($b,c\ne0$).
+\rr\q{Homogéneo de rango $r$ con solución con exactamente $k$ ceros}pon $I_r$ en las $r$ primeras columnas, el resto 0, filas extra = sumas de otras; la solución con las libres $=1$ y las $r$ primeras $=0$ tiene $k=r$ ceros. (Banco 4.34–4.36.)
+\rr\q{Autovalor sin cálculos}filas LD $\Rightarrow\lambda=0$; rango 1 $\Rightarrow\lambda=\tr A$ y el resto 0; todas las filas suman $s\Rightarrow\lambda=s$ con $v=(1,\dots,1)$.
+\rr\q{Conocido $\lambda_1$ y base de $E_{\lambda_1}$}la base es de $N(A-\lambda_1I)$; $\lambda_2+\lambda_3=\tr A-\lambda_1$ y $\lambda_2\lambda_3=|A|/\lambda_1$.
+\rr\q{Usos del determinante}$|A|\ne0\iff$ invertible $\iff$ columnas LI $\iff$ SCD $\forall b$; $|A|=0\iff\lambda=0$ autovalor.
+
+\sbx{1.2 Ejemplos que se quitaron (apréndelos)}
+\rr \textbf{No es SEV:} $\{(x,y):x+y=1\}$ (no contiene 0); $\{x^2=y\}$ (no cerrado para la suma: $(1,1)+(2,4)=(3,5)\notin$); $\{(x,y):xy\ge0\}$.
+\rr \textbf{$0\in H$ no basta:} $H=\{y=x^2\}$ contiene 0 y no es SEV.
+\rr \textbf{Fila $(0\ 0\ 0\,|\,5)$} es contradictoria (SI); \textbf{$(0\ 0\ 0\,|\,0)$} no aporta nada.
+\rr \textbf{$2x+5z=5$} no es SEV (término independiente $\ne0$); $2x+5z=0$ sí.
+\rr \textbf{No diagonalizable:} $\sm{\lambda&1\\0&\lambda}$: $m_a=2$, $A-\lambda I=\sm{0&1\\0&0}$ rango 1, $m_g=1\ne m_a$.
+\rr \textbf{Diagonalizable no invertible:} $\sm{1&0\\0&0}$ (autovalor 0 permitido).
+\rr \textbf{$AB\ne BA$:} $\sm{1&1\\0&0}\sm{1&0\\1&0}=\sm{2&0\\0&0}$ pero al revés $=\sm{1&1\\1&1}$.
+\rr \textbf{$(AB)^2\ne A^2B^2$} en general: $ABAB\ne AABB$.
+\rr \textbf{Suma de invertibles no invertible:} $I+(-I)=0$.
+\end{multicols}
+
+\tema{c6}{PARTE 2 · DEFINICIONES Y HECHOS BÁSICOS (se dan por sabidos)}
+\begin{multicols}{2}
+\def\tc{c1}\sbx{Tema 1 · Sistemas}
+\df{Ecuación lineal}$a_1x_1+\dots+a_nx_n=b$: sin productos entre incógnitas, potencias ni funciones. Un sistema es un conjunto de $m$ ecuaciones con $n$ incógnitas; \textbf{solución} = valores que cumplen todas a la vez. Sistemas equivalentes = mismas soluciones.
+\df{Clasificación}SCD (una solución), SCI (infinitas, $n-r$ libres), SI (ninguna). 2 incógnitas: rectas; 3: planos.
+\df{Escalonada}filas nulas abajo; cada pivote está a la derecha del de arriba. \textbf{Reducida}: además pivotes 1 y ceros encima y debajo.
+\df{Hechos}$0=0$ no aporta; $0=c\ne0$ no tiene solución. Cambiar el orden de las ecuaciones no cambia nada. $r\le\min(m,n)$. Rouché--Frobenius: compatible $\iff\rg A=\rg(A|b)$; SCD si además $=n$.
+\def\tc{c2}\sbx{Tema 2 · Matrices}
+\df{Tamaños}$A_{m\times n}$: $m$ filas, $n$ columnas. $A_{m\times n}B_{n\times p}=C_{m\times p}$ solo si coinciden los $n$ interiores.
+\df{Tipos}cuadrada, fila, columna, nula, diagonal, identidad $I$, triangular superior/inferior, simétrica ($A=A^T$), antisimétrica ($A=-A^T$).
+\df{Suma y escalar}conmutativa y asociativa; $A+0=A$; $\alpha(A+B)=\alpha A+\alpha B$; $(\alpha+\beta)A=\alpha A+\beta A$; $1A=A$.
+\df{Hechos}$(A^T)^T=A$; $(AB)^T=B^TA^T$; $(AB)^{-1}=B^{-1}A^{-1}$; $I^T=I^{-1}=I$; $|I|=1$; $0A=A0=0$. La suma conmuta, el producto no. Traspuesta de triangular superior = inferior. Inversa de diagonal = diagonal de inversos. Producto de invertibles es invertible; la suma no. Fila o columna de ceros $\Rightarrow$ no invertible y $|A|=0$. $\tr(A+B)=\tr A+\tr B$; $\tr(AB)=\tr(BA)$.
+\df{Columna/fila de un producto}$j$-ésima columna de $AB$ = $A\cdot$(columna $j$ de $B$); $i$-ésima fila = (fila $i$ de $A$)$\cdot B$.
+\df{Inversa $2\times2$}$\sm{a&b\\c&d}^{-1}=\frac1{ad-bc}\sm{d&-b\\-c&a}$ (se intercambia la diagonal, se cambia el signo de la otra).
+\df{Determinante}cambia de signo al intercambiar filas; no cambia con $F_i+kF_j$; $|kA|=k^n|A|$; $|AB|=|A||B|$; $|A^T|=|A|$; triangular = producto de la diagonal.
+\def\tc{c3}\sbx{Tema 3 · Espacios vectoriales}
+\df{SEV}subconjunto con $0$, cerrado para suma y producto por escalar. $\{0\}$ y $V$ siempre lo son. Intersección de SEV es SEV; la unión, en general no.
+\df{Dimensiones}$\dim\R^n=n$; $\dim P_n=n+1$; $\dim M_{m\times n}=mn$; $\dim\{0\}=0$. $\Gen\{0\}=\{0\}$.
+\df{Hechos}el vector nulo es único; $-v=(-1)v$; $0v=0$. Un vector no nulo solo es LI. $\dim\Fil A=\dim\Col A=\rg A$. $\rg A+\dim N(A)=n$.
+\df{Base}conjunto LI que genera. Si $\dim V=n$: $n$ vectores LI son base; $n$ generadores son base; más de $n$ son LD.
+\def\tc{c4}\sbx{Tema 4 · Transformaciones lineales}
+\df{TL}$T(u+v)=T(u)+T(v)$ y $T(\alpha u)=\alpha T(u)$. La identidad y la nula son lineales. Composición de lineales es lineal y su matriz es el producto (orden inverso). La imagen de un SEV es SEV. $T(0)=0$ siempre.
+\df{Inyectiva}núcleo $=\{0\}\iff\rg=n$. \textbf{Sobre}: $\Img=$ llegada $\iff\rg=m$. $\dim\Ker+\dim\Img=n$.
+\def\tc{c5}\sbx{Tema 5 · Autovalores}
+\df{Definición}$Av=\lambda v$, $v\ne0$ (el autovector no es nulo; el autovalor sí puede ser 0). $E_\lambda=N(A-\lambda I)$.
+\df{Hechos}$A$ y $A^T$ tienen el mismo polinomio característico; $A$ de orden $n$ tiene $\le n$ autovalores distintos; $\sum\lambda=\tr A$, $\prod\lambda=|A|$. Diagonal: autovalores = $d_i$, autovectores $e_i$. Triangular: autovalores = diagonal. Autovectores de autovalores distintos son LI. Simétrica real $\Rightarrow$ diagonalizable ortogonalmente. Diagonalizable $\iff m_g=m_a$ para todo $\lambda$ (y raíces reales).
+\end{multicols}
+
+\newpage
+\input{rec_est}
+\newpage
+\input{matlab_est}
+\end{document}

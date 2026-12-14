@@ -1,0 +1,31 @@
+\tema{c7}{PARTE 4 · MATLAB: PROYECTO LOGISPAÑA (TOP 20 PREGUNTAS CON SUS NÚMEROS)}
+Red de 6 retos: ajuste polinómico de la demanda, red dirigida y ponderada, cadena de Markov, centralidad y escenario DANA (sin Valencia).
+\begin{multicols}{2}
+\sbx{Datos clave del informe}
+\rr Ajuste grado 2 (LOOCV $=0{,}423$, el mínimo): previsión 2028 $=29{,}51$ mil t (+19,0 \%), rango 27,35--31,26.
+\rr Equilibrio de Markov: Valencia 31,8 \%, Madrid 14,0, Alicante 13,0, Murcia 11,6 (juntos 70,5 \%).
+\rr Intermediación: Madrid 79. PageRank: Barcelona 18,74, Madrid 14,59, Zaragoza 12,99.
+\rr DANA: se pierden 8 de 22 rutas (36,4 \%) y 3820 de 10000 t/sem (38,2 \%); la red queda en 3 componentes.
+\rr Salida de flujo: Madrid 1900, Zaragoza 1170, Barcelona 820 t/sem.
+\def\tc{c7}\sbx{Las 20 preguntas}
+\rr\q{1. ¿Qué es la matriz de adyacencia ponderada?}$A(i,j)$ = toneladas del centro $i$ al $j$. Dirigida (con sentido) y ponderada (con intensidad); no es simétrica. \ml{digraph(A)}, \ml{sparse} guarda solo no nulos.
+\rr\q{2. ¿Por qué polyfit?}ajusta por mínimos cuadrados: resuelve el sistema sobredeterminado con la matriz de Vandermonde, $V^TVc=V^Ty$.
+\rr\q{3. ¿Por qué $x=\text{año}-2016$?}números pequeños $\Rightarrow$ $V$ mejor condicionada (menos error numérico).
+\rr\q{4. ¿Qué es el RMSE y por qué no basta?}$\sqrt{\operatorname{media}((y-\hat y)^2)}$. Baja siempre al subir el grado (con grado $N-1$ vale 0) $\Rightarrow$ sobreajuste.
+\rr\q{5. ¿Qué es LOOCV?}quitar un dato, ajustar con el resto y predecirlo; repetir $N$ veces. Mide capacidad predictiva real; su mínimo fue el grado 2.
+\rr\q{6. ¿Qué fiabilidad tiene la previsión 2028?}29,51 mil t (+19 \%); extrapolar 3 años con 10 datos; depende de que siga la tendencia; es una estimación, no una certeza.
+\rr\q{7. ¿Cómo se pasa de $A$ a $P$?}$P(i,j)=A(i,j)/\sum_jA(i,j)$: normalizar por filas $\Rightarrow$ cada fila suma 1 (estocástica por filas).
+\rr\q{8. ¿Qué es una cadena de Markov?}estados = centros; la probabilidad de pasar de $i$ a $j$ solo depende de $i$ (sin memoria). Distribución estacionaria: $\pi=P^T\pi$, $\sum\pi_i=1$.
+\rr\q{9. ¿Cómo se calcula $\pi$?}(a) \ml{eig}: autovector de $P^T$ con $\lambda=1$, normalizado; (b) \ml{null(P'-eye(n))} (dimensión 1 $\Rightarrow$ único); (c) potencias $P^k$ hasta converger. Error $\sim10^{-16}$ (redondeo).
+\rr\q{10. ¿Cuándo existe $\pi$ único?}$P$ irreducible (red fuertemente conexa) y aperiódica (Perron--Frobenius). $\lambda=1$ es siempre autovalor de una matriz estocástica.
+\rr\q{11. ¿Hipótesis de Markov?}proporciones constantes en el tiempo, red cerrada, sin capacidades ni tiempos de tránsito.
+\rr\q{12. ¿Qué es la intermediación (betweenness)?}nº de caminos mínimos que pasan por un nodo; mide quién hace de puente. Madrid, 79.
+\rr\q{13. ¿Qué es PageRank?}reparto de importancia: con prob. 0,85 se sigue una arista y con 0,15 se salta a cualquier nodo; los nodos sin salida reparten por igual. Solución única siempre.
+\rr\q{14. ¿Por qué amortiguamiento 0,85?}el salto aleatorio hace la matriz positiva $\Rightarrow$ irreducible y aperiódica $\Rightarrow$ solución única.
+\rr\q{15. ¿Qué pasa sin Valencia (DANA)?}8 de 22 rutas perdidas (36,4 \%), 3820 t/sem (38,2 \%), 3 componentes; Murcia y Alicante quedan sin salida: la cadena deja de ser irreducible y el equilibrio puro no está bien definido $\Rightarrow$ se usa PageRank.
+\rr\q{16. ¿Los criterios coinciden?}no: tamaño, conectividad, dinámica de Markov, intermediación y PageRank miden cosas distintas.
+\rr\q{17. ¿Grado vs flujo?}el grado cuenta aristas; el flujo suma pesos. Valencia: 8 conexiones y 3820 t/sem.
+\rr\q{18. ¿Matriz vs tabla?}compacta, permite álgebra (sumas de filas/columnas), es la base de Markov.
+\rr\q{19. ¿Cómo se verificó?}residuos $\sim10^{-16}$, tres métodos para $\pi$, partir de Madrid o Valencia, y comprobación independiente en Python.
+\rr\q{20. ¿Qué reforzar y qué falta?}reforzar Madrid y Barcelona; faltan datos de capacidad (no están en el Excel) y rutas para Murcia y Alicante. Ojo: subir en PageRank no es capacidad (Madrid 1900, Zaragoza 1170, Barcelona 820 t/sem).
+\end{multicols}
