@@ -1,0 +1,60 @@
+\tema{Autovalores y diagonalización}
+\subsection{Definiciones y traducción}
+\begin{form}
+$Av=\lambda v$, $v\ne0$; $E_\lambda=N(A-\lambda I)$. «Se escalan»: autovectores. «Fijos» $f(v)=v$: $E_1$; «a su opuesto»: $E_{-1}$; «a su triple»: $E_3=N(A-3I)$; «al nulo»: $\Ker f=E_0$.
+\end{form}
+\begin{proc}[: $E_\lambda$ es SEV]
+Es $N(A-\lambda I)$ (homogéneo). Directo: $0\in E_\lambda$; $A(\alpha v+\beta w)=\lambda(\alpha v+\beta w)$.
+\end{proc}
+\subsection{Polinomio característico}
+\begin{form}
+$p(\lambda)=|A-\lambda I|$. $2\times2$: $\lambda^2-\tr A\,\lambda+|A|$. $3\times3$: $-\lambda^3+\tr A\lambda^2-c\lambda+|A|$, $c$ = suma de menores principales $2\times2$. $a\lambda^2+b\lambda+c$: $b^2-4ac<0\Rightarrow$ complejas. Reales en $2\times2$: $\tr^2-4|A|\ge0$.
+\end{form}
+\begin{proc}[: calcular y factorizar]
+Triangular/diagonal: diagonal. Línea con dos ceros: desarrolla. Factor común: suma todas las columnas a la primera; resta filas para hacer ceros. Ruffini con divisores del término independiente. Anota $m_a$.
+\end{proc}
+\subsection{Subespacios y multiplicidades}
+\begin{defi}
+$m_a$ = veces que es raíz; $m_g=\dim E_\lambda=n-\rg(A-\lambda I)$; $1\le m_g\le m_a$ ($m_a=1\Rightarrow m_g=1$).
+\end{defi}
+\begin{proc}[: base de $E_\lambda$]
+Gauss en $(A-\lambda I)v=0$ (debe salir fila nula); libres $\to$ base; comprueba $Av=\lambda v$.
+\end{proc}
+\subsection{Propiedades (para no calcular)}
+\begin{form}
+$\sum\lambda_i=\tr A$, $\prod\lambda_i=|A|$; $\lambda=0\iff|A|=0$ ($E_0=\Ker$). $A^k:\lambda^k$; $A^{-1}:1/\lambda$; $A+cI:\lambda+c$; $cA:c\lambda$ (mismos autovectores); $A^T$ mismos autovalores. $\rg A=1$: autovalores $0$ ($n-1$ veces) y $\tr A$. Filas suman $s$: $\lambda=s$, $v=(1,..,1)$. $kv$ también es autovector. Autovectores de autovalores distintos LI. $2\times2$: $\lambda_2=\tr A-\lambda_1$. Conocido $\lambda_1$ y su base: es base de $N(A-\lambda_1I)$; $\lambda_2+\lambda_3=\tr-\lambda_1$, $\lambda_2\lambda_3=|A|/\lambda_1$.
+\end{form}
+\begin{proc}[: ¿$v$ autovector? ¿$a,b$ para que lo sea?]
+Calcula $Av$: ¿todas las componentes en la misma proporción? Ese es $\lambda$. Con parámetros: impón $Av=\lambda v$ (una ecuación por componente) y resuelve en $a,b,\lambda$.
+\end{proc}
+\subsection{Diagonalización}
+\begin{form}
+$A=PDP^{-1}$: $P$ = autovectores LI en columnas, $D$ = autovalores en el mismo orden. Diagonalizable $\iff$ autovalores reales y $m_g=m_a$ para todos ($\sum m_g=n$). Suficiente: $n$ autovalores reales distintos; solo comprobar los repetidos. Un único $\lambda$ con $m_a=n$: diagonalizable $\iff A=\lambda I$. Simétrica $\Rightarrow$ diagonalizable. Complejos $\Rightarrow$ no en $\R$.
+\end{form}
+\begin{proc}[: diagonalizar]
+Autovalores y $m_a$; para cada repetido $m_g=n-\rg(A-\lambda I)$ ($m_g<m_a$: NO, fin); bases de los $E_\lambda$; $P$, $D$; comprueba $AP=PD$ (sin invertir $P$). $P^{-1}$ por G–J o adjuntos.
+\end{proc}
+\begin{proc}[: leer $A=PDP^{-1}$ sin multiplicar]
+Autovalores = diagonal de $D$; $E_\lambda$ = columnas de $P$ en la misma posición. $P^{-1}$ no se usa.
+\end{proc}
+\begin{proc}[: diagonalizable según parámetro]
+Autovalores (a veces sin $b$); para cada repetido: $\rg(A-\lambda I)=n-m_a$; calcula ese rango en función de $b$ (Gauss o menores); estudia aparte los $b$ donde se juntan autovalores.
+\end{proc}
+\begin{ojo}
+$P$ y $D$ no son únicas. Diagonalizable no implica invertible, ni al revés. Semejante a diagonalizable $\Rightarrow$ diagonalizable.
+\end{ojo}
+\subsection{Potencias y largo plazo}
+\begin{form}
+$A^n=PD^nP^{-1}$: primero $PD^n$ (columna $j$ de $P$ por $\lambda_j^n$). $(-1)^n$ alterna. $|\lambda|<1\to0$; $\lambda=1$ se mantiene; $\lambda=-1$ alterna (sin límite); $|\lambda|>1$ crece. $E_1$ = estados fijos.
+\end{form}
+\subsection{Construir $A$ y no diagonalizable}
+\begin{proc}
+Base de cada $E_\lambda$ (paramétrica: parámetro 1, resto 0); $P$, $D$; $A=PDP^{-1}$; comprueba $Av=\lambda v$. $p(\lambda)=\prod(\lambda_i-\lambda)$, $|A|=\prod\lambda_i$. No diagonalizable: basta un $\lambda$ con $m_g<m_a$.
+\end{proc}
+\subsection{Simétricas}
+\begin{form}
+$A=A^T$: autovalores reales, diagonalizable, autovectores de $\lambda$ distintos ortogonales, $A=QDQ^T$ con $Q$ ortogonal.
+\end{form}
+\begin{proc}[: diagonalizar ortogonalmente]
+Bases de $E_\lambda$; Gram–Schmidt en los de $\dim\ge2$; normaliza; $Q$, $D$ (sin invertir). Si falta un $E_\lambda$: es el complemento ortogonal de los demás ($x\cdot u=0$).
+\end{proc}

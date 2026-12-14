@@ -1,0 +1,79 @@
+\tema{Espacios vectoriales}
+\subsection{Espacio vectorial}
+\begin{proc}[: demostrar que $V$ es EV]
+Si está dentro de un modelo ($\R^n$, $M_{m\times n}$, $P_n$) con las mismas operaciones, basta probar que es subespacio. Si no, comprueba los 10 axiomas con elementos genéricos; para negarlo basta que falle uno (suele ser el 1, el 4 o el 6). Consecuencias: $0u=0$, $\alpha0=0$, $(-1)u=-u$.
+\end{proc}
+\subsection{Subespacio (SEV)}
+\begin{proc}[: decidir si $H$ es SEV]
+(1) $0\in H$? si no, NO. (2) Soluciones de un sistema homogéneo o $\Gen$ de vectores: SÍ. (3) General: $u,v\in H$ genéricos, ¿$\alpha u+\beta v\in H$? (4) Condiciones no lineales ($xy=0$, $x^2$, $|x|$, $x\ge0$): \textbf{contraejemplo} con vectores concretos que estén en $H$ y cuya suma (o múltiplo) no.
+\end{proc}
+\begin{ojo}
+$0\in H$ es necesario, no suficiente. Con parámetro, «$=a$» es SEV $\iff a=0$. SEV de $\R^3$: $\{0\}$, rectas y planos por el origen, $\R^3$.
+\end{ojo}
+\subsection{Combinación lineal, generadores, independencia}
+\begin{proc}[: ¿$v$ es C.L. de $v_1..v_k$? ¿coeficientes?]
+$(v_1\cdots v_k|v)$ y escalona: compatible $\Rightarrow$ sí (solución = coeficientes); SI $\Rightarrow$ no. Con parámetro: condición de compatibilidad.
+\end{proc}
+\begin{form}
+$S$ genera $\R^n\iff\rg=n$ (pivote en cada fila). Añadir/quitar un vector que ya es C.L. de los demás no cambia $\Gen$.
+\end{form}
+\begin{proc}[: ¿LI o LD? (sin determinantes)]
+Vectores en columnas $G$, escalona: pivotes $=k$ LI; menos, LD. Con parámetro: valores que quitan un pivote ($|G|=0$) $\to$ LD. \textbf{Relación de dependencia:} resuelve $Gc=0$ con una libre $=1$ (resto 0) y escribe $\sum c_iv_i=0$.
+\end{proc}
+\begin{form}[: atajos]
+Dos vectores LD $\iff$ proporcionales; con el $0$, LD; más de $n$ en dimensión $n$, LD; subconjunto de LI es LI; filas no nulas de una escalonada, LI; autovectores de autovalores distintos, LI.
+\end{form}
+\subsection{Base y dimensión}
+\begin{form}
+Si $\dim V=n$: $n$ vectores LI son base; $n$ generadores son base; más de $n$ son LD; menos no generan. $H\subseteq V$: $\dim H\le\dim V$ e igual $\Rightarrow H=V$. Canónicas: $e_i$; $\{1,x,..,x^n\}$; $M_{2\times2}$: $E_{11},E_{12},E_{21},E_{22}$.
+\end{form}
+\begin{proc}[: ¿base de $V$?]
+¿Hay $\dim V$ vectores? Si sí, LI (un pivote por columna) $\Rightarrow$ base.
+\end{proc}
+\begin{proc}[: base y dim de $\Gen\{v_i\}$]
+Columnas, escalona: base = columnas \textbf{originales} con pivote; $\dim=\rg$. (Con filas: las filas no nulas de la escalonada.) Completar a base: añadir canónicos de las columnas sin pivote de $(v_1..v_k|I)$.
+\end{proc}
+\subsection{Ecuaciones: paramétricas e implícitas}
+\begin{form}
+$\dim H$ = nº de parámetros $=n-$ nº de ecuaciones implícitas independientes (plano por 0 en $\R^3$: 1 ecuación; recta: 2).
+\end{form}
+\begin{proc}[: implícitas $\to$ paramétricas/base]
+Resuelve el homogéneo; libres = parámetros; base = vector de cada parámetro.
+\end{proc}
+\begin{proc}[: generadores/paramétricas $\to$ implícitas]
+$(u_1..u_r|x_1..x_n)$, escalona arrastrando las $x_i$: cada fila con izquierda nula da una ecuación (salen $n-r$). Alternativas: eliminar parámetros; menores ($\rg(u_1..u_r,x)=r$).
+\end{proc}
+\begin{proc}[: subespacio con parámetros]
+$\dim W=n-\rg$(coeficientes de las ecuaciones); impón el rango pedido (rango 1 $\iff$ filas proporcionales) y resuelve.
+\end{proc}
+\subsection{Coordenadas y cambio de base}
+\begin{form}
+$B(v)_B=v$ ($B$ = matriz con la base en columnas). Canónica $\to B$: $(b_1..b_n|v)\to(I|(v)_B)$. Columna $j$ de $\C{B_1}{B_2}$ = coordenadas en $B_2$ del vector $j$ de $B_1$; $(v)_{B_2}=\C{B_1}{B_2}(v)_{B_1}$. $\C{B_1}{B_2}=B_2^{-1}B_1$; $\C{B}{can}=B$; $\C{B_2}{B_1}=(\C{B_1}{B_2})^{-1}$; $\C{B_2}{B_3}\C{B_1}{B_2}=\C{B_1}{B_3}$.
+\end{form}
+\begin{proc}[: calcular $\C{B_1}{B_2}$]
+$(B_2|B_1)\xrightarrow{GJ}(I|\C{B_1}{B_2})$ (destino a la izquierda). Comprueba $B_2\C{B_1}{B_2}=B_1$. Con relaciones abstractas ($a_1=b_1-3b_2+\dots$): coeficientes de $a_j$ = columna $j$ de $\C{A}{B}$.
+\end{proc}
+\subsection{Espacios fila, columna y nulo}
+\begin{form}
+$\Fil A,N(A)\subseteq\R^n$; $\Col A\subseteq\R^m$. $\dim\Fil=\dim\Col=\rg A$; $\rg A+\nu=n$. Operaciones de fila conservan $\Fil$ y $N$, no $\Col$. $b\in\Col A\iff Ax=b$ compatible; $u\in N(A)\iff Au=0$. Soluciones de $Ax=b$: $x_p+N(A)$.
+\end{form}
+\begin{proc}[: bases de los tres]
+Escalona una vez. $\Fil$: filas no nulas. $\Col$: columnas \textbf{originales} con pivote. $N$: resuelve $Ax=0$, un vector por libre (libre $=1$, resto 0).
+\end{proc}
+\begin{ojo}
+$N(A)$ tiene tantas componentes como \textbf{columnas}. Si te dan $(A|b)$ como matriz, su $\Col$ tiene $n+1$ columnas, $b$ puede ser pivote y $\dim\le$ nº de filas.
+\end{ojo}
+\begin{proc}[: «¿$u$ en núcleo, en $\Col$, en ambos o ninguno?»; coordenadas en $\Col C$]
+$Au=0$? \ $(A|u)$ compatible? Para coordenadas en una base de $\Col C$: $(\text{base}|u)$; si compatible, la solución son las coordenadas.
+\end{proc}
+\subsection{Ortogonalidad y Gram–Schmidt}
+\begin{form}
+Ortogonales: $u\cdot v=0$; $\|v\|=\sqrt{v\cdot v}$; normalizar $v/\|v\|$. $Q$ ortogonal $\iff Q^TQ=I\iff Q^{-1}=Q^T\iff$ columnas ortonormales. No nulos ortogonales dos a dos $\Rightarrow$ LI.
+\end{form}
+\begin{proc}[: Gram–Schmidt]
+$u_1=v_1$; $u_2=v_2-\frac{v_2\cdot u_1}{u_1\cdot u_1}u_1$; $u_3=v_3-\frac{v_3\cdot u_1}{u_1\cdot u_1}u_1-\frac{v_3\cdot u_2}{u_2\cdot u_2}u_2$. Normaliza al final; puedes multiplicar cada $u_i$ por un número para quitar fracciones. \textbf{Perpendicular a otros:} $x\cdot u_i=0$ $\to$ sistema homogéneo con los $u_i$ en filas.
+\end{proc}
+\subsection{Polinomios y matrices como vectores}
+\begin{form}
+Coordenadas canónicas: $a_0+a_1x+..+a_nx^n\mapsto(a_0..a_n)$; $\sm{a&b\\c&d}\mapsto(a,b,c,d)$. Todo se hace con esos vectores y se traduce de vuelta.
+\end{form}

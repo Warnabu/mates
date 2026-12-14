@@ -1,0 +1,48 @@
+\tema{Transformaciones lineales}
+\subsection{¿Es lineal?}
+\begin{form}
+$T(u+v)=T(u)+T(v)$, $T(\alpha u)=\alpha T(u)$. $T(0)=0$; $T(\sum\alpha_iv_i)=\sum\alpha_iT(v_i)$; la imagen de un SEV es SEV; $T$ queda determinada por las imágenes de una base.
+\end{form}
+\begin{proc}[: ¿es lineal?]
+(1) $T(0)\ne0$: NO. (2) Cada componente C.L. de las variables (sin constantes, productos, potencias, $\cos$, $e^x$, $|x|$) $\Rightarrow T(x)=Ax$, SÍ (escribe $A$). (3) Si no: contraejemplo numérico. Ojo: $T(0)=0$ no basta; $ax+b$ lineal solo si $b=0$.
+\end{proc}
+\subsection{Matriz asociada}
+\begin{form}
+$A=(T(e_1)|\cdots|T(e_n))$, $m\times n$: $n=\dim$ partida, $m=\dim$ llegada; $T(v)=Av$.
+\end{form}
+\begin{proc}[: matriz cuando te dan imágenes de $u_1..u_n$ no canónicos (base)]
+(1) Cada $e_j$ como C.L. de los $u_i$ y aplica $T$. (2) Despejar los $T(e_j)$. (3) $X=(u_i)$, $Y=(T(u_i))$: $A=YX^{-1}$. Comprueba $Au_i=T(u_i)$. Si no forman base, las imágenes deben respetar las relaciones de dependencia.
+\end{proc}
+\subsection{Núcleo e imagen}
+\begin{form}
+$\Ker T=N(A)$, $\Img T=\Col A$; $n=\dim\Ker+\dim\Img$, $\dim\Img=\rg A$.
+\end{form}
+\begin{proc}[: núcleo]
+$Ax=0$: implícitas = ecuaciones independientes de la escalonada ($\rg A$); paramétricas con las libres; base = vector de cada parámetro; $\dim=n-\rg A$.
+\end{proc}
+\begin{proc}[: imagen]
+Columnas originales con pivote = base; $\dim=\rg A$. Implícitas: $(c_1..c_r|y)$, filas con izquierda nula ($m-\rg A$ ecuaciones). Si $\rg A=m$: $\Img=W$.
+\end{proc}
+\subsection{Clasificación}
+\begin{form}
+Inyectiva: $\Ker=\{0\}\iff\rg A=n$ (pivote por columna; imposible si $n>m$). Sobreyectiva: $\rg A=m$ (pivote por fila; imposible si $n<m$). Biyectiva: $n=m=\rg A\iff|A|\ne0$; $T^{-1}$ tiene matriz $A^{-1}$. Endomorfismo ($V\to V$); automorfismo (endo biyectivo); $n=m$: iny $\iff$ sobre $\iff$ biy. Isomorfos $\iff$ misma dimensión.
+\end{form}
+\subsection{Preimágenes y $Ax=b$ con la imagen}
+\begin{proc}
+«Vector que se transforma en $w$»: resuelve $Av=w$ (SI: $w\notin\Img$; SCI: $v_p+\Ker$). \textbf{Clasificar $Ax=b$ sin $A$:} $\rg A=\dim\Img=m-$ nº de ecuaciones de $\Img$; ¿$b$ las cumple? no: SI; sí: SCD si $\rg=n$, SCI si $<n$.
+\end{proc}
+\subsection{Construir una TL}
+\begin{proc}
+$m\times n$ (filas = llegada). Inyectiva: $n$ pivotes ($I_n$ y filas 0). Sobreyectiva: $m$ pivotes $(I_m|\ast)$. Sobre y no iny: $m$ pivotes con $n>m$. Biyectiva (no $I$): triangular con diagonal $\ne0$. Justifica contando pivotes sin determinantes; si no es posible, $\rg\le\min(m,n)$.
+\end{proc}
+\subsection{Matriz en otras bases}
+\begin{form}
+$(T(v))_{B_2}=A_{B_1}^{B_2}(v)_{B_1}$; columna $j$ = coordenadas en $B_2$ de $T(b_j)$. $A_{B_1}^{B_2}=B_2^{-1}AB_1$. Cambio general: $A_{D_1}^{D_2}=\C{B_2}{D_2}\,A_{B_1}^{B_2}\,\C{D_1}{B_1}$ (partida a la derecha, llegada a la izquierda). Endomorfismo: $A_B=B^{-1}AB$. Núcleo calculado con $A_{B_1}^{B_2}$ sale en coordenadas de $B_1$; imagen en $B_2$ (multiplica por $B_i$ para pasar a canónica).
+\end{form}
+\begin{proc}[: calcular $A_{B_1}^{B_2}$]
+$T(b_j)$ y $(B_2|T(b_1)..T(b_n))\xrightarrow{GJ}(I|A_{B_1}^{B_2})$. Bases abstractas: coeficientes de $f(e_j)$ en $B'$ = columna $j$; «$e_1\in\Ker f$» = columna 1 nula.
+\end{proc}
+\subsection{Equivalentes y semejantes}
+\begin{form}
+Equivalentes: $B=Q^{-1}AP$ $\iff$ mismo rango. Semejantes: $B=P^{-1}AP$ (mismo det., traza, rango, $p(\lambda)$, autovalores; autovectores $P^{-1}v$).
+\end{form}

@@ -1,0 +1,70 @@
+\tema{Matrices}
+\subsection{Producto: propiedades}
+\begin{form}
+No conmutativo ($AB\ne BA$). $AB=0\not\Rightarrow A=0$ o $B=0$; $AB=AC\not\Rightarrow B=C$ (sí si $A$ invertible). $(A+B)^2=A^2+AB+BA+B^2$; $(AB)^2=A^2B^2$ solo si $AB=BA$. Columna $j$ de $AB$ = $A\cdot$(col. $j$ de $B$); fila $i$ = (fila $i$ de $A$)$B$. $Ax=x_1a_1+\dots+x_na_n$ (C.L. de las columnas): $Ax=b$ tiene solución $\iff b$ C.L. de las columnas de $A$.
+\end{form}
+\subsection{Potencias}
+\begin{form}
+$D^k=\diag(d_i^k)$; $A=PDP^{-1}\Rightarrow A^k=PD^kP^{-1}$. Sin diagonalizar: calcula $A^2,A^3,\dots$ hasta ver patrón ($A^2=I$: par $=I$, impar $=A$).
+\end{form}
+\subsection{Traspuesta y simétricas}
+\begin{form}
+$(AB)^T=B^TA^T$; $(A^{-1})^T=(A^T)^{-1}$; $\rg A^T=\rg A$. $AA^T$, $A^TA$, $A+A^T$ simétricas; $A-A^T$ antisimétrica. $A$ simétrica $\Rightarrow A^k$ simétrica: $(A^2)^T=A^TA^T=A^2$.
+\end{form}
+\begin{proc}[: parámetros para que $A$ sea simétrica]
+Iguala $a_{ij}=a_{ji}$ $\to$ sistema en los parámetros.
+\end{proc}
+\subsection{Matrices que conmutan}
+\begin{proc}[: todas las que conmutan con $A$]
+$X$ genérica, calcula $AX$ y $XA$, iguala entrada a entrada $\to$ sistema homogéneo $\to X$ en función de los libres. $kI$ conmuta con todas; toda matriz conmuta con sus potencias y su inversa.
+\end{proc}
+\subsection{Inversa}
+\begin{form}
+$A$ invertible $\iff\rg A=n\iff|A|\ne0\iff$ reducida $=I\iff$ producto de elementales $\iff Ax=0$ solo trivial $\iff$ columnas LI $\iff0$ no es autovalor. $(AB)^{-1}=B^{-1}A^{-1}$; $(kA)^{-1}=\frac1kA^{-1}$; $(A^k)^{-1}=(A^{-1})^k$; $|A^{-1}|=1/|A|$; diagonal: inversos.
+\end{form}
+\begin{proc}[: por adjuntos (útil si $|A|$ sencillo)]
+$A^{-1}=\frac1{|A|}\Adj(A)^T$, $\Adj(A)=(C_{ij})$, $C_{ij}=(-1)^{i+j}M_{ij}$.
+\end{proc}
+\begin{proc}[: ecuaciones matriciales]
+$AX=B\Rightarrow X=A^{-1}B$ (izquierda); $XA=B\Rightarrow X=BA^{-1}$; $AXB=C\Rightarrow X=A^{-1}CB^{-1}$. Comprueba que la matriz es invertible.
+\end{proc}
+\subsection{Matrices elementales}
+\begin{defi}
+$E$ = identidad con \textbf{una} operación: $P_{ij}$, $E_i(k)$, $E_{ij}(k)$. Operar filas de $A$ = $EA$ (por la izquierda). Inversas: $P_{ij}^{-1}=P_{ij}$, $E_i(k)^{-1}=E_i(1/k)$, $E_{ij}(k)^{-1}=E_{ij}(-k)$. $|P_{ij}|=-1$, $|E_i(k)|=k$, $|E_{ij}(k)|=1$.
+\end{defi}
+\begin{form}
+$E_k\cdots E_1A=U\Rightarrow A=E_1^{-1}\cdots E_k^{-1}U$ (inversas en orden contrario). $E_k\cdots E_1A=I\Rightarrow A^{-1}=E_k\cdots E_1$, $A=E_1^{-1}\cdots E_k^{-1}$. Equivalentes por filas: $A=EB$, mismo rango, espacio fila y núcleo.
+\end{form}
+\begin{proc}[: leer qué operación representa una matriz parecida a $I$]
+Número $k$ en $(i,i)$: $F_i\to kF_i$; $k$ en $(i,j)$: $F_i\to F_i+kF_j$; filas cambiadas: intercambio. Varios números en la misma columna $j$: su inversa = esos números con signo cambiado; si no es simple, G–J.
+\end{proc}
+\begin{proc}[: $E$ (o $E_0E_1$) con $EB=A$]
+Compara filas de $B$ y $A$ (¿intercambio? ¿fila$+k\cdot$otra? ¿escalada?); $E$ = esa operación sobre $I$. En $E_0E_1B=A$, $E_1$ actúa primero. Comprueba multiplicando.
+\end{proc}
+\begin{proc}[: $A$ (o $A^{-1}$) como producto de elementales]
+Reduce $A$ anotando $E_1,\dots,E_k$: $A=E_1^{-1}\cdots E_k^{-1}R$; si $R=I$, $A^{-1}=E_k\cdots E_1$.
+\end{proc}
+\subsection{Rango}
+\begin{form}
+$\rg A+\dim N(A)=n$. $\rg(PAQ)=\rg A$ ($P,Q$ invertibles). Por menores: menor de orden $r$ no nulo y todos los orlados de orden $r+1$ nulos. Con parámetro: valores que anulan pivotes (menores) $\to$ cada caso.
+\end{form}
+\subsection{Factorización LU}
+\begin{defi}
+$A=LU$, $L$ triangular inferior, $U$ superior (escalonada). \textbf{Doolittle:} $L$ con unos en la diagonal, $U$ sin dividir filas. \textbf{Crout} (boletines): $U$ con unos (divides cada fila por su pivote), $L$ guarda los pivotes. Indica cuál usas.
+\end{defi}
+\begin{proc}[: calcular la LU normalizada]
+Gauss sin intercambios ni divisiones, solo $F_i\to F_i-l_{ij}F_j$ con $j<i$ (nunca una fila de abajo). $l_{ij}=\dfrac{\text{elemento a anular}}{\text{pivote}}$; si haces $F_i+cF_j$, $l_{ij}=-c$. $U$ = escalonada; $L=I$ con los $l_{ij}$ (0 si ya había 0). Comprueba $LU=A$.
+\end{proc}
+\begin{proc}[: $Ax=b$ con $A=LU$]
+$Ly=b$ hacia delante; $Ux=y$ hacia atrás. Con intercambios: $PA=LU$, $Ly=Pb$.
+\end{proc}
+\begin{form}[: leer una LU sin multiplicar]
+Tamaño = (filas de $L$)$\times$(cols. de $U$); $\rg A=\rg U$ = pivotes de $U$; $N(A)=N(U)$; $\Fil A=\Fil U$ (filas no nulas de $U$); $|A|=|L||U|$. LU sin intercambios existe si ningún pivote es 0 por el camino. $A$ invertible y LU normalizada: $L,U$ únicas.
+\end{form}
+\subsection{Determinantes}
+\begin{form}
+$3\times3$ Sarrus: tres diagonales $\searrow$ suman, tres $\swarrow$ restan. Cofactor $C_{ij}=(-1)^{i+j}M_{ij}$; desarrollo $|A|=\sum_ja_{ij}C_{ij}$ por la línea con más ceros (créalos con $F_i+kF_j$). $|A^T|=|A|$; intercambio: cambia el signo; factor $k$ en una fila: sale fuera; $F_i+kF_j$: no cambia; fila nula/iguales/proporcionales/C.L. de otras: $0$; triangular: producto de la diagonal; lineal por filas; $|AB|=|A||B|$; $|kA|=k^n|A|$; $|A+B|\ne|A|+|B|$.
+\end{form}
+\begin{proc}[: por triangulación y con letras]
+Triangulariza anotando intercambios $s$ y escalados $k$: $|A|=(-1)^s\prod\text{diag}(U)/\prod k$. Con letras: resta líneas, saca factores comunes $(a-b)$. Probar $|\cdot|=0$ sin desarrollar: suma líneas hasta tener dos iguales/proporcionales o una nula.
+\end{proc}

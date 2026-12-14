@@ -1,0 +1,40 @@
+\tema{Sistemas de ecuaciones lineales}
+\subsection{Gauss vs Gauss–Jordan}
+Gauss = escalonar y sustituir hacia atrás (libres $\to$ parámetros). Gauss–Jordan = seguir hasta la reducida y leer: $(A|I)\to(I|A^{-1})$; $(B_2|B_1)\to(I|\C{B_1}{B_2})$; $(\text{base}|u)\to(I|\text{coord})$.
+\subsection{Operaciones elementales: inversas}
+\begin{form}
+$(F_i\leftrightarrow F_j)^{-1}=F_i\leftrightarrow F_j$; \ $(F_i\to kF_i)^{-1}=F_i\to\tfrac1kF_i$; \ $(F_i\to F_i+kF_j)^{-1}=F_i\to F_i-kF_j$. Se aplican a la fila entera (incluida $b$ o la parte derecha de $(A|I)$).
+\end{form}
+\subsection{Discutir un sistema}
+\begin{form}
+Fila $(0\cdots0|c\ne0)$ $\Rightarrow$ SI. Si no: $r=n$ SCD; $r<n$ SCI con $n-r$ parámetros. Rouché: $\rg A=\rg A^*=n$ SCD, $<n$ SCI, $\rg A\ne\rg A^*$ SI. $n>m$ $\Rightarrow$ nunca SCD. Cuadrada: SCD $\forall b\iff|A|\ne0\iff r=n$; con fila nula en la escalonada de $A$, nunca solución única (según $b$, SI o SCI). Solo es contradictoria $(0\cdots0|c\neq0)$.
+\end{form}
+\begin{ojo}
+Nunca hay exactamente 2 (ni $k$) soluciones: 0, 1 o infinitas.
+\end{ojo}
+\subsection{Sistema con parámetro}
+\begin{proc}
+(1) Reordena para que el primer pivote no dependa del parámetro. (2) Escalona sin dividir por expresiones con parámetro; si lo haces, apunta «$E(a)\ne0$». (3) Factoriza la diagonal; \textbf{críticos} = valores que anulan un pivote. (4) Caso general: todos $\ne0$. (5) Cada crítico: sustituye, re-escalona y clasifica. (6) Tabla valores $\to$ SCD/SCI/SI.
+\end{proc}
+\begin{ojo}
+Si para infinitas soluciones habría que anular un pivote ($a=a_1$) y el término de esa fila ($a=a_2\ne a_1$), \textbf{nunca} hay infinitas.
+\end{ojo}
+\subsection{Homogéneos y estructura}
+\begin{form}
+$Ax=0$ siempre compatible. Solo la trivial $\iff\rg A=n$; no triviales $\iff\rg A<n$ (seguro si $n>m$; cuadrada: $|A|=0$). Soluciones $=N(A)$, $\dim=n-\rg A$. $Ax=\lambda x\iff(A-\lambda I)x=0$. \textbf{Particular + homogénea:} $x=x_p+x_h$, $x_h\in N(A)$; $x_1,x_2$ soluciones de $Ax=b\Rightarrow x_1-x_2\in N(A)$; $x_p$ = parámetros a 0.
+\end{form}
+\begin{proc}[: «¿para qué valores hay soluciones no triviales?»]
+Escalona $A$ (o $|A|$ si es cuadrada) y busca los valores que dan $\rg A<n$ ($|A|=0$).
+\end{proc}
+\subsection{Condiciones sobre $b$ (términos literales)}
+\begin{proc}
+$(A|b_1..b_m)$, escalona arrastrando las letras; cada fila que se anula en $A$ da una condición «expr$(b)=0$» para ser compatible; si no hay filas nulas, compatible $\forall b$.
+\end{proc}
+\subsection{Construir sistemas / escalonadas}
+\begin{proc}
+Ampliada $m\times(n+1)$. SCD: $n$ pivotes en coeficientes ($m\ge n$, resto filas nulas). SCI: $<n$ pivotes sin contradicción. SI: fila $(0\cdots0|1)$.
+\end{proc}
+\subsection{Cramer}
+\begin{form}
+$A$ $n\times n$, $|A|\ne0$: $x_j=|A_j|/|A|$, con $A_j$ = $A$ con la columna $j$ sustituida por $b$.
+\end{form}

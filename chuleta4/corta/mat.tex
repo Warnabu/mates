@@ -1,0 +1,11 @@
+\temax{c7}{MATLAB · TEORÍA}
+\subsection{Ajuste y validación}
+\ml{polyfit(x,y,n)}: $Vc\approx y$ ($V$ Vandermonde) sin solución exacta; mínimos cuadrados, $V^TVc=V^Ty$; \ml{polyval} evalúa; grado máx. $N-1$ (interpola). Se resta el primer año para números pequeños (condicionamiento). RMSE $=\sqrt{\operatorname{media}((y-\hat y)^2)}$ baja siempre con el grado (sobreajuste). \textbf{LOOCV:} ajustar sin un dato, predecirlo, repetir $N$ veces y promediar; mide capacidad predictiva; se elige el grado de error mínimo (parsimonia). Extrapolar es una estimación.
+\subsection{Grafo y matriz de adyacencia}
+Dirigido (sentido) y ponderado (peso); \ml{digraph}. $A(i,j)$ = peso $i\to j$; suma de fila = sale, de columna = llega; simétrica solo si no dirigido; \ml{sparse} guarda no nulos. \ml{indegree}/\ml{outdegree}: aristas, no pesos. Fuertemente conexo: se llega de cualquier nodo a cualquier otro.
+\subsection{Cadena de Markov}
+$P(i,j)=A(i,j)/\sum_jA(i,j)$: estocástica por filas, $P\mathbf1=\mathbf1$, $\lambda=1$ autovalor; $x_{k+1}=P^Tx_k$. Estacionaria: $\pi=P^T\pi$, $\pi\ge0$, $\sum\pi_i=1$ (\ml{eig}, \ml{null(P'-I)} dim 1, o iterar); residuo $\sim10^{-16}$ = redondeo. Única si irreducible y aperiódica (Perron--Frobenius). Hipótesis: proporciones constantes, red cerrada, sin capacidades ni tiempos.
+\subsection{Centralidad y fallo de un nodo}
+\ml{centrality}: \emph{betweenness} = nº de caminos mínimos que pasan por el nodo (puentes); \emph{pagerank}: con prob. 0,85 sigue una arista y con 0,15 salta a cualquier nodo (nodos sin salida reparten por igual); suma 1, solución única aunque no sea fuertemente conexo. Cada criterio mide algo distinto. Quitar un nodo (\ml{find} y reconstruir, o \ml{rmnode}): nodos sin salida, varias componentes, equilibrio mal definido $\Rightarrow$ PageRank; subir en ranking no es capacidad.
+\subsection{Comandos}
+\ml{A\textbackslash b}; \ml{inv det rank rref null orth trace norm cond}; \ml{[V,D]=eig(A)}; \ml{[L,U,P]=lu(A)}; \ml{sum(A,2)} filas, \ml{sum(A,1)} columnas; \ml{A.*B} elemento a elemento.
