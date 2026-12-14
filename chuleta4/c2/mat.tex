@@ -14,3 +14,27 @@
 \rr\q{Grado vs flujo}el grado cuenta aristas; el flujo suma pesos.
 \rr\q{Quitar un nodo}aparecen nodos sin salida y componentes; deja de ser fuertemente conexo $\Rightarrow$ equilibrio mal definido, se usa PageRank; subir en ranking no es capacidad.
 \rr\q{Comandos}\ml{A\textbackslash b}, \ml{inv det rank rref null eig lu}; \ml{sum(A,2)} filas, \ml{sum(A,1)} columnas; \ml{A.*B} elemento a elemento.
+\rr\q{¿Qué es un grafo?}$G=(V,E)$: vértices y aristas. Dirigido si las aristas tienen sentido (pares ordenados); ponderado si cada una lleva un peso. \ml{digraph(orig,dest,pesos)}.
+\rr\q{Grado de entrada / salida}\ml{indegree}, \ml{outdegree}: número de aristas que llegan / salen (no suman pesos).
+\rr\q{Fuertemente conexo}desde cada nodo se llega a cualquier otro siguiendo el sentido de las aristas.
+\rr\q{¿Por qué una matriz y no una tabla?}es compacta, permite aplicar álgebra lineal (sumas de filas y columnas, productos) y es la base de la cadena de Markov.
+\rr\q{Cadena de Markov}estados + probabilidad de pasar de $i$ a $j$ que solo depende de $i$ (sin memoria). Tras $k$ pasos: $x_{k+1}=P^Tx_k$.
+\rr\q{¿Por qué $\lambda=1$ siempre es autovalor de $P$?}porque cada fila suma 1: $P\mathbf1=\mathbf1$.
+\rr\q{¿Por qué da igual el reparto inicial?}si $P$ es irreducible y aperiódica, $x_k\to\pi$ sea cual sea $x_0$: cambia el transitorio, no el límite.
+\rr\q{Tres formas de hallar $\pi$}autovector de $P^T$ con \ml{eig} (normalizar a suma 1); espacio nulo de $P^T-I$ (\ml{null}, dim 1 $\Rightarrow$ única); potencias $P^k$ hasta que no cambie.
+\rr\q{¿Qué mide el residuo $\|P^T\pi-\pi\|$?}cuánto falla $\pi$ en ser estacionaria; $\sim10^{-16}$ es redondeo, no error del método.
+\rr\q{Sistema sobredeterminado}más ecuaciones que incógnitas: no tiene solución exacta; se busca la que minimiza $\|Vc-y\|^2$ (ecuaciones normales).
+\rr\q{Sobreajuste}el polinomio memoriza el ruido: error muy bajo en los datos, oscila y extrapola mal. Se detecta con LOOCV.
+\rr\q{¿Por qué se prefiere el modelo más simple?}parsimonia: a igual error de validación, menos coeficientes generalizan mejor.
+\rr\q{PageRank vs Markov}PageRank es Markov con salto aleatorio ($0{,}15$): positiva $\Rightarrow$ irreducible y aperiódica $\Rightarrow$ solución única; sirve cuando el grafo no es fuertemente conexo.
+\rr\q{Nodo sin salida}su fila de $A$ es nula: no se puede normalizar; PageRank lo reparte por igual entre todos los nodos.
+\rr\q{Fallo de un nodo}se eliminan el nodo y sus aristas; mirar conexidad (componentes), flujo perdido y nuevo ranking; robustez = la red sigue conectada.
+\rr\q{Cuello de botella}nodo con intermediación alta: si falla, muchos caminos mínimos se rompen.
+\rr\q{Volumen vs importancia}un nodo pequeño puede ser importante si recibe de nodos muy importantes (PageRank).
+\rr\q{Álgebra en MATLAB}\ml{[V,D]=eig(A)} (autovectores en columnas de \ml{V}); \ml{[L,U,P]=lu(A)} ($PA=LU$); \ml{rank}, \ml{null} (base ortonormal), \ml{cond} ($\kappa$); \ml{fprintf('\%.8f')}; \ml{readtable} importa el Excel.
+\rr\q{¿Qué es una matriz estocástica por filas?}entradas $\ge0$ y cada fila suma 1; el producto de estocásticas es estocástico.
+\rr\q{Periodicidad}una cadena es periódica si solo vuelve a un estado en múltiplos de $d>1$ pasos; entonces $P^k$ no converge. Aperiódica: $d=1$.
+\rr\q{Irreducible}desde cualquier estado se llega a cualquier otro (grafo fuertemente conexo); si no, hay estados absorbentes o componentes aisladas.
+\rr\q{Mínimos cuadrados vs interpolación}mínimos cuadrados no pasa por todos los puntos (grado $<N-1$); interpolar sí (grado $N-1$) y suele sobreajustar.
+\rr\q{Diferencia entre \ml{eig} y \ml{null}}\ml{eig} da todos los autovalores y autovectores; \ml{null(P'-eye(n))} da solo el espacio propio de $\lambda=1$.
+\rr\q{Interpretar $\pi_i$}fracción de tiempo (o de flujo) que a largo plazo pasa por el nodo $i$.
