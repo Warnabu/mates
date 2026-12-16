@@ -1,0 +1,62 @@
+\documentclass[8.5pt,a4paper]{extarticle}
+\usepackage[utf8]{inputenc}\usepackage[T1]{fontenc}\usepackage{lmodern}
+\usepackage[spanish,es-noshorthands,es-nolists]{babel}
+\usepackage[a4paper,margin=9mm]{geometry}
+\usepackage{amsmath,amssymb}\usepackage[dvipsnames]{xcolor}\usepackage{multicol}
+\pagestyle{empty}\setlength{\parindent}{0pt}\setlength{\parskip}{1.5pt}
+\setlength{\columnsep}{6mm}\setlength{\columnseprule}{0.2pt}
+\definecolor{c3}{HTML}{047857}\definecolor{c4}{HTML}{7C3AED}\definecolor{c5}{HTML}{C2410C}\definecolor{c2}{HTML}{B91C1C}
+\newcommand{\T}[2]{\par\vspace{3pt}\noindent\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep}{\color{white}\sffamily\bfseries\small\strut #2}}\par\vspace{1pt}}
+\newcommand{\h}[1]{\par\vspace{1.5pt}{\sffamily\bfseries\color{black!70} #1}\ }
+\newcommand{\R}{\mathbb{R}}\newcommand{\rg}{\operatorname{rg}}\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Gen}{\operatorname{Gen}}\newcommand{\Ker}{\operatorname{Ker}}\newcommand{\Img}{\operatorname{Im}}
+\newcommand{\Col}{\operatorname{Col}}\newcommand{\Fil}{\operatorname{Fil}}\newcommand{\sm}[1]{\left(\begin{smallmatrix}#1\end{smallmatrix}\right)}
+\newcommand{\C}[2]{C_{#1}^{#2}}
+\begin{document}
+{\sffamily\bfseries\large Fórmulas clave: espacios vectoriales, TL y autovalores}\hfill{\small\color{gray}Apoyo para estudiar (no es la chuleta manuscrita)}
+\begin{multicols}{2}
+\T{c3}{ESPACIOS VECTORIALES}
+\h{Subespacio.} $H$ es SEV si (i) $0\in H$; (ii) $u,v\in H\Rightarrow u+v\in H$; (iii) $\alpha u\in H$. Sistema homogéneo o $\Gen$: siempre SEV. «$=a$» $\Rightarrow a=0$. Condición no lineal: contraejemplo.
+\h{Núcleo.} $N(A)=\{x:\ Ax=0\}\subseteq\R^n$ ($n$ = nº de columnas). $\Col A=\Gen$(columnas)$\subseteq\R^m$. $\Fil A=\Gen$(filas).
+\h{Rango.} $\rg A$ = nº de pivotes $=\dim\Fil=\dim\Col=\dim\Img$. \quad $\boxed{\rg A+\dim N(A)=n}$
+\h{Base} = LI + generadores. $\dim\R^n=n$, $\dim P_n=n+1$, $\dim M_{m\times n}=mn$. En $\dim=n$: $n$ LI $\Rightarrow$ base.
+\h{LI / LD sin det.} Vectores en columnas $\to$ escalona: pivotes $=$ nº de vectores $\Rightarrow$ LI. Relación de dependencia: $Gc=0$, libre $=1$.
+\h{Bases:} $\Fil$: filas no nulas de la escalonada. $\Col$: columnas \textbf{originales} con pivote. $N$: resolver $Ax=0$, un vector por variable libre.
+\h{¿$u\in N(A)$?} $Au=0$. \ \h{¿$u\in\Col A$?} $(A|u)$ compatible.
+\h{Coordenadas.} $B\,(u)_B=u$: $(b_1\cdots b_n|u)\to(I|(u)_B)$.
+\h{Cambio de base.} $(B_2|B_1)\to(I|\C{B_1}{B_2})$; $(u)_{B_2}=\C{B_1}{B_2}(u)_{B_1}$; $\C{B_2}{B_1}=(\C{B_1}{B_2})^{-1}$.
+\h{Implícitas.} De generadores: $(u_1..u_r|x)$, filas con izquierda nula $\Rightarrow$ ecuaciones (salen $n-r$). $\dim=n-$ nº ecuaciones.
+\h{Polinomios/matrices:} coordenadas canónicas ($a_0..a_n$); $p(1)=0$, $p'(1)=0$ son ecuaciones en los $a_i$.
+
+\T{c4}{TRANSFORMACIONES LINEALES}
+\h{Lineal:} $T(u+v)=T(u)+T(v)$, $T(\alpha u)=\alpha T(u)$; $T(0)=0$. Fórmula con constantes/productos/potencias: no lineal.
+\h{Matriz canónica} $A=(T(e_1)|\cdots|T(e_n))$, tamaño $m\times n$ ($n$ = partida, $m$ = llegada). $T(v)=Av$. Si te dan $T(u_i)$ con $u_i$ base: $A=YX^{-1}$ ($X=(u_i)$, $Y=(T(u_i))$) o escribir $e_j$ como C.L. de los $u_i$.
+\h{Núcleo / imagen.} $\Ker T=N(A)$, $\Img T=\Col A$. $\boxed{n=\dim\Ker T+\dim\Img T}$, $\dim\Img=\rg A$.
+\h{Clasificación.} Inyectiva $\iff\rg A=n\iff\Ker=\{0\}$. Sobreyectiva $\iff\rg A=m$. Biyectiva $\iff n=m=\rg A\iff|A|\ne0$.
+\h{$Ax=b$ con la imagen:} $\rg A=\dim\Img$ (= $m-$ nº de ecuaciones de $\Img$). ¿$b$ cumple las ecuaciones de $\Img$? No: SI. Sí: SCD si $\rg=n$, SCI si $<n$.
+\h{Construir:} inyectiva $\to n$ pivotes ($I_n$ + filas 0); sobreyectiva $\to m$ pivotes $(I_m|\ast)$.
+\h{Otras bases.} Columna $j$ de $A_{B_1}^{B_2}$ = coord. en $B_2$ de $T(b_j)$: $\ (B_2|T(b_1)\cdots T(b_n))\to(I|A_{B_1}^{B_2})$. \quad $A_{B_1}^{B_2}=B_2^{-1}AB_1$; endomorfismo: $A_B=B^{-1}AB$.
+
+\columnbreak
+\T{c5}{AUTOVALORES Y DIAGONALIZACIÓN}
+\h{Definición.} $Av=\lambda v$ con $v\ne0$. $E_\lambda=N(A-\lambda I)$ (SEV). El autovalor puede ser 0; el autovector, no.
+\h{Cálculo.} $p(\lambda)=|A-\lambda I|=0$. $2\times2$: $\lambda^2-\tr(A)\lambda+|A|=0$. Triangular/diagonal: autovalores = diagonal. Raíces enteras: divisores del término independiente (Ruffini).
+\h{Propiedades.} $\sum\lambda_i=\tr A$; $\prod\lambda_i=|A|$; $\lambda=0\iff|A|=0$; $\rg A=1$: autovalores $0$ y $\tr A$; filas suman $s$: $\lambda=s$; $A,A^T$ mismos autovalores; autovectores de $\lambda$ distintos son LI.
+\h{Reales ($2\times2$):} $\tr(A)^2-4|A|\ge0$.
+\h{Parámetros} si $v$ es autovector: imponer $Av=\lambda v$ (una ecuación por componente); el otro $\lambda_2=\tr A-\lambda_1$.
+\h{Multiplicidades.} $m_a$ = veces que es raíz. $m_g=\dim E_\lambda=n-\rg(A-\lambda I)$. \quad $\boxed{1\le m_g\le m_a}$; $m_a=1\Rightarrow m_g=1$.
+\h{Base de $E_\lambda$:} Gauss en $(A-\lambda I)v=0$ (debe salir fila nula); libres $\to$ vectores; comprueba $Av=\lambda v$.
+\h{Diagonalizable} $\iff$ raíces reales y $m_g=m_a$ para todo $\lambda$ ($\sum m_g=n$). $n$ autovalores distintos $\Rightarrow$ sí. Solo hay que mirar los repetidos. $2\times2$ con un único $\lambda$: diagonalizable $\iff A=\lambda I$ (p. ej. $\sm{\lambda&1\\0&\lambda}$ no).
+\h{Diagonalizar.} $A=PDP^{-1}$: $P$ = autovectores en columnas, $D$ = autovalores \textbf{en el mismo orden}. Comprueba $AP=PD$. $P,D$ no son únicas. Leer $A=PDP^{-1}$: autovalores = diag $D$; $E_\lambda$ = columnas de $P$.
+\h{Potencias.} $A^k=PD^kP^{-1}$, $D^k=\mathrm{diag}(\lambda_i^k)$. $|\lambda|<1\to0$; $\lambda=1$ fijo; $\lambda=-1$ alterna.
+\h{Con parámetro:} para cada $\lambda$ repetido exigir $\rg(A-\lambda I)=n-m_a$; estudiar aparte los valores donde se juntan autovalores.
+\h{Construir $A$:} $A=PDP^{-1}$ con los $E_\lambda$ dados.
+\h{Simétrica} $A=A^T$: reales, siempre diagonalizable, $A=QDQ^T$ ($Q$ ortogonal: Gram--Schmidt en cada $E_\lambda$ y normalizar).
+
+\T{c2}{MATRICES, INVERSA, DET}
+\h{Producto:} $A_{m\times n}B_{n\times p}=C_{m\times p}$; $(AB)^T=B^TA^T$; $(AB)^{-1}=B^{-1}A^{-1}$; no conmuta. $|AB|=|A||B|$; $|A^{-1}|=1/|A|$; $|kA|=k^n|A|$; $F_i+kF_j$ no cambia $|A|$; intercambio cambia el signo.
+\h{Inversa:} $(A|I)\to(I|A^{-1})$; $A^{-1}=\frac1{|A|}\mathrm{Adj}(A)^T$. Invertible $\iff|A|\ne0\iff\rg=n\iff0$ no es autovalor.
+\h{Elementales:} inversas: $F_i\leftrightarrow F_j$; $F_i\to\frac1kF_i$; $F_i\to F_i-kF_j$. $E_k\cdots E_1A=I\Rightarrow A^{-1}=E_k\cdots E_1$.
+\h{LU:} $F_i\to F_i-l_{ij}F_j$ con $j<i$; $L=I$ con los $l_{ij}$. $PA=LU$ si hay que intercambiar. De $A=LU$: $\rg A=\rg U$, $N(A)=N(U)$, $|A|=|L||U|$.
+\end{multicols}
+\end{document}
