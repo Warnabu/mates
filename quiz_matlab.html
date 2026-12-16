@@ -1,0 +1,135 @@
+<title>Test de MATLAB</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Test interactivo tipo test de MATLAB para un examen de álgebra: comandos básicos, ajuste polinómico, grafos, cadenas de Markov y centralidad, de fácil a difícil, con explicación de cada respuesta.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root{
+  --bg:#f6f7f9; --card:#ffffff; --fg:#16202e; --muted:#5b6778; --line:#dde2ea;
+  --accent:#2457d6; --accent-soft:#e6edfc;
+  --ok:#0f7a4a; --ok-soft:#dcf3e8; --bad:#b4281f; --bad-soft:#fbe4e1;
+  --code:#eef1f6;
+  --font:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif; --mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1520; --card:#18202e; --fg:#e8edf5; --muted:#9aa6b8; --line:#2a3447;
+  --accent:#7ea2ff; --accent-soft:#1e2b4a;
+  --ok:#5ed39a; --ok-soft:#14352a; --bad:#ff8f86; --bad-soft:#3d1c1a; --code:#222c3d; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1520; --card:#18202e; --fg:#e8edf5; --muted:#9aa6b8; --line:#2a3447;
+  --accent:#7ea2ff; --accent-soft:#1e2b4a;
+  --ok:#5ed39a; --ok-soft:#14352a; --bad:#ff8f86; --bad-soft:#3d1c1a; --code:#222c3d; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:16px;line-height:1.5;
+  padding-block:20px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:680px;margin:0 auto}
+h1{font-size:1.5rem;margin:0 0 4px;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:0 0 18px}
+.top{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:10px}
+.level{font-size:.78rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);padding:4px 10px;border-radius:999px}
+.count{color:var(--muted);font-size:.9rem;font-variant-numeric:tabular-nums}
+.bar{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:18px}
+.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .25s}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.q{font-size:1.1rem;font-weight:600;margin:0 0 14px;text-wrap:balance}
+code{font-family:var(--mono);font-size:.92em;background:var(--code);padding:1px 6px;border-radius:5px}
+.opts{display:grid;gap:10px}
+.opt{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;min-height:48px}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt:focus-visible,.btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--ok);background:var(--ok-soft)}
+.opt.bad{border-color:var(--bad);background:var(--bad-soft)}
+.opt.dim{opacity:.6}
+.fb{margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--code)}
+.fb b.ok{color:var(--ok)} .fb b.bad{color:var(--bad)}
+.fb p{margin:4px 0 0}
+.btn{font:inherit;font-weight:600;background:var(--accent);color:#fff;border:0;border-radius:10px;padding:12px 20px;cursor:pointer;margin-top:14px}
+:root[data-theme="dark"] .btn{color:#0f1520}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .btn{color:#0f1520}}
+.btn.ghost{background:transparent;color:var(--accent);border:1.5px solid var(--accent);margin-right:8px}
+.res h2{margin:0 0 6px;font-size:1.3rem}
+.big{font-size:2.4rem;font-weight:700;font-variant-numeric:tabular-nums}
+table{border-collapse:collapse;width:100%;margin:12px 0}
+td{padding:8px 4px;border-top:1px solid var(--line)} td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+</style>
+<main>
+  <h1>Test de MATLAB</h1>
+  <p class="sub">De fácil a difícil. Empieza desde cero: no hace falta saber MATLAB. Cada respuesta trae su explicación.</p>
+  <div id="app"></div>
+</main>
+<script>
+const L=['Nivel 1 · MATLAB desde cero','Nivel 2 · Ajuste de datos','Nivel 3 · Grafos y matrices','Nivel 4 · Markov y centralidad'];
+const Q=[
+// Nivel 1
+[0,"En MATLAB, ¿qué crea <code>A = [1 2; 3 4]</code>?",["Una matriz de 2 filas y 2 columnas","Un vector de 4 números en una fila","Una lista de dos vectores sin forma de matriz","Un error, los corchetes no se usan"],0,"Los corchetes crean matrices; el <code>;</code> dentro marca el salto de fila. Aquí la fila 1 es (1, 2) y la fila 2 es (3, 4)."],
+[0,"¿Qué hace el <code>;</code> al final de una línea, por ejemplo <code>x = 5;</code>?",["Ejecuta la línea pero no muestra el resultado","Detiene el programa","Convierte x en vector","Comenta la línea"],0,"Sin <code>;</code> MATLAB imprime el resultado; con <code>;</code> lo calcula en silencio. Un comentario se escribe con <code>%</code>."],
+[0,"¿Qué diferencia hay entre <code>A*B</code> y <code>A.*B</code>?",["<code>A*B</code> es el producto de matrices y <code>A.*B</code> multiplica elemento a elemento","Ninguna, son lo mismo","<code>A.*B</code> es el producto de matrices y <code>A*B</code> elemento a elemento","<code>A.*B</code> calcula el determinante"],0,"El punto antes del operador significa «elemento a elemento». Lo mismo con <code>.^2</code> (elevar cada elemento al cuadrado)."],
+[0,"¿Qué devuelve <code>A'</code>?",["La traspuesta de A","La inversa de A","El determinante","A multiplicada por sí misma"],0,"La comilla simple traspone: filas por columnas. La inversa es <code>inv(A)</code>."],
+[0,"¿Para qué sirve <code>x = A\\b</code>?",["Para resolver el sistema A·x = b","Para dividir cada elemento de A entre b","Para calcular la traspuesta","Para comparar A con b"],0,"La barra invertida resuelve el sistema lineal Ax = b. Es lo que se usa en lugar de calcular <code>inv(A)*b</code>."],
+[0,"¿Qué devuelve <code>eye(3)</code>?",["La matriz identidad 3×3","Una matriz 3×3 llena de unos","Una matriz 3×3 llena de ceros","Un vector (1, 2, 3)"],0,"<code>eye</code> es la identidad; <code>ones(3)</code> son unos y <code>zeros(3)</code> ceros."],
+[0,"¿Qué calcula <code>rank(A)</code>?",["El rango de A (nº de pivotes)","La traza de A","El determinante","El tamaño de A"],0,"Otros comandos: <code>det</code> determinante, <code>trace</code> traza, <code>size</code> tamaño, <code>rref</code> escalonada reducida."],
+[0,"¿Qué hace <code>sum(A,2)</code>?",["Suma cada fila y da un número por fila","Suma cada columna","Suma toda la matriz","Suma A consigo misma"],0,"El segundo argumento es la dimensión: <code>2</code> suma a lo largo de las columnas (una suma por fila) y <code>1</code> suma cada columna. Se usa para ver cuánto sale de cada nodo."],
+[0,"En <code>[V,D] = eig(A)</code>, ¿qué contiene cada salida?",["V: autovectores en columnas; D: autovalores en la diagonal","V: autovalores; D: autovectores","V: la inversa; D: el determinante","V: filas de A; D: columnas de A"],0,"Es justo la diagonalización: <code>A*V = V*D</code>, es decir A = P·D·P⁻¹ con P = V."],
+[0,"¿Para qué sirve <code>readtable('datos.xlsx')</code>?",["Importar los datos de un Excel como tabla","Guardar una tabla en Excel","Dibujar una tabla","Ordenar los datos"],0,"Permite trabajar con los datos reales sin teclearlos a mano, y el mismo código sirve si cambian o hay más datos."],
+// Nivel 2
+[1,"¿Qué devuelve <code>p = polyfit(x,y,2)</code>?",["Los coeficientes del polinomio de grado 2 que mejor se ajusta a los datos","El valor de y en x = 2","La derivada de y","Dos puntos de la gráfica"],0,"Ajusta por mínimos cuadrados. Luego <code>polyval(p,x)</code> evalúa ese polinomio en los puntos que quieras."],
+[1,"¿Qué hace <code>polyval(p,x)</code>?",["Evalúa el polinomio de coeficientes p en x","Calcula los coeficientes","Calcula las raíces","Dibuja el polinomio"],0,"<code>polyfit</code> calcula el polinomio; <code>polyval</code> lo usa para predecir. Las raíces serían <code>roots(p)</code>."],
+[1,"¿Qué significa ajustar «por mínimos cuadrados»?",["Elegir la curva que hace mínima la suma de los errores al cuadrado","Hacer que pase exactamente por todos los puntos","Elegir la curva más baja","Quitar los datos que fallan"],0,"Hay más ecuaciones que incógnitas y no existe solución exacta; se busca la que minimiza Σ(yᵢ − ŷᵢ)². Matemáticamente: VᵀV c = Vᵀ y."],
+[1,"¿Por qué el RMSE no basta para elegir el grado del polinomio?",["Porque siempre baja al subir el grado, aunque sobreajuste","Porque es siempre cero","Porque solo vale para rectas","Porque no se puede calcular en MATLAB"],0,"Un grado más alto siempre se pega más a los datos, pero acaba memorizando el ruido (sobreajuste) y predice mal. Por eso se usa también validación cruzada."],
+[1,"¿Qué es la validación cruzada dejar-uno-fuera (LOOCV)?",["Quitar un dato, ajustar con el resto y predecirlo; repetirlo con todos","Dividir los datos en dos mitades iguales","Repetir el ajuste con ruido añadido","Borrar el dato más raro"],0,"Mide la capacidad de predecir datos que el modelo no ha visto. Se elige el grado con menor error LOOCV, y a igualdad, el más simple."],
+[1,"¿Por qué se suele restar el primer año a los datos del eje x?",["Para trabajar con números pequeños y evitar mal condicionamiento","Para que el ajuste pase por el origen","Porque MATLAB no admite años","Para cambiar las unidades de y"],0,"Con años grandes (2016, 2017…) la matriz de Vandermonde sale muy mal condicionada y se pierde precisión. Con x = 0, 1, 2… los números son pequeños."],
+[1,"Con N datos, ¿cuál es el grado máximo del polinomio que ajusta?",["N − 1, y entonces pasa por todos los puntos","N + 1","2N","No hay límite"],0,"Con grado N − 1 hay tantas incógnitas como datos: el polinomio interpola (error 0), pero es el caso típico de sobreajuste."],
+[1,"Al predecir un año futuro con el ajuste, ¿qué hay que decir sobre su fiabilidad?",["Es una estimación: depende de que siga la tendencia y del número de datos","Es exacta si el RMSE es pequeño","Es exacta porque el polinomio es de grado 2","No se puede decir nada"],0,"Predecir fuera del rango de datos es extrapolar. Cuanto más lejos y menos datos, más incertidumbre; conviene comparar varios modelos."],
+// Nivel 3
+[2,"¿Qué significa que un grafo sea <em>dirigido</em> y <em>ponderado</em>?",["Las aristas tienen sentido y cada una lleva un peso","Todos los nodos tienen el mismo grado","No tiene ciclos","Es un grafo con dos nodos"],0,"Dirigido: la arista i→j no implica j→i. Ponderado: el peso mide la intensidad (por ejemplo, toneladas). En MATLAB: <code>digraph(origen,destino,pesos)</code>."],
+[2,"En una matriz de adyacencia ponderada, ¿qué indica el elemento <code>A(i,j)</code>?",["El peso de la arista de i a j (0 si no hay)","El número de nodos entre i y j","La distancia entre i y j","El grado de i"],0,"Fila = origen, columna = destino. Solo es simétrica si el grafo no es dirigido."],
+[2,"¿Qué suma la fila i de la matriz de adyacencia?",["Todo lo que sale del nodo i","Todo lo que llega al nodo i","El número de nodos del grafo","El peso medio"],0,"La suma de la fila i es lo que sale de i; la suma de la columna j es lo que llega a j."],
+[2,"¿Qué hace <code>indegree(G)</code> y qué NO hace?",["Cuenta aristas de entrada de cada nodo; no suma los pesos","Suma los pesos de salida","Calcula el PageRank","Cuenta los nodos de G"],0,"Grado cuenta aristas; flujo suma pesos. Un nodo con pocas conexiones puede mover mucho volumen."],
+[2,"¿Qué ventaja tiene guardar la red como matriz y no solo como tabla?",["Permite aplicar álgebra lineal (sumas de filas, productos, autovalores)","Ocupa menos memoria siempre","Es la única forma de dibujar el grafo","Evita errores de datos"],0,"Con la matriz se construye la cadena de Markov y se calculan autovalores. Si hay pocas aristas, <code>sparse</code> guarda solo los elementos no nulos."],
+[2,"¿Cuándo es un grafo dirigido <em>fuertemente conexo</em>?",["Cuando desde cualquier nodo se llega a cualquier otro siguiendo el sentido","Cuando todos los nodos tienen el mismo grado","Cuando no hay aristas repetidas","Cuando tiene un solo nodo central"],0,"Es la condición clave para que la cadena de Markov asociada sea irreducible."],
+// Nivel 4
+[3,"¿Cómo se pasa de la matriz de adyacencia A a la matriz de transición P?",["Dividiendo cada fila entre su suma","Dividiendo cada columna entre su suma","Trasponiendo A","Elevando A al cuadrado"],0,"<code>P(i,j) = A(i,j) / suma de la fila i</code>. Así cada fila suma 1 y P es estocástica por filas."],
+[3,"Si cada fila de P suma 1, ¿qué autovalor tiene P siempre?",["λ = 1","λ = 0","λ = −1","Ninguno fijo"],0,"Como P·(1,…,1)ᵀ = (1,…,1)ᵀ, el vector de unos es autovector de autovalor 1."],
+[3,"¿Qué es la distribución estacionaria π?",["Un reparto que no cambia al avanzar un paso: π = Pᵀπ, con suma 1","El estado inicial de la cadena","La fila más grande de P","La media de los pesos"],0,"Si empiezas con ese reparto de probabilidad, sigues igual tras cada paso. Es el autovector de Pᵀ de autovalor 1, normalizado para que sume 1."],
+[3,"¿Cómo se puede calcular π en MATLAB?",["Con <code>eig</code> sobre Pᵀ (autovalor 1), con <code>null(P'-eye(n))</code> o iterando potencias","Con <code>polyfit</code>","Con <code>rank(P)</code>","Con <code>sum(P)</code>"],0,"Son tres caminos que deben dar lo mismo, y comprobarlo sirve de verificación. Hay que normalizar para que la suma sea 1."],
+[3,"¿Cuándo existe una única distribución estacionaria y no depende del reparto inicial?",["Cuando la cadena es irreducible y aperiódica","Cuando P es simétrica","Cuando hay pocos nodos","Siempre"],0,"Es el teorema de Perron–Frobenius. Con un grafo no fuertemente conexo puede haber varias o no estar bien definida."],
+[3,"Compruebas π y el residuo ‖Pᵀπ − π‖ sale del orden de 10⁻¹⁶. ¿Qué significa?",["Que es error de redondeo del ordenador: π es correcta","Que el método falla","Que π no es única","Que hay que repetir con otro grado"],0,"10⁻¹⁶ es el límite de precisión de un número en MATLAB; equivale a cero a efectos prácticos."],
+[3,"¿Qué mide la <em>intermediación</em> (betweenness) de un nodo?",["Cuántos caminos mínimos entre pares de nodos pasan por él","Cuántas aristas tiene","Cuánto volumen mueve","Su probabilidad en el equilibrio"],0,"Detecta puentes y cuellos de botella: un nodo con alta intermediación es crítico para la conexión de la red."],
+[3,"¿Cómo funciona PageRank con amortiguamiento 0,85?",["Con prob. 0,85 sigue una arista y con 0,15 salta a un nodo cualquiera","Con prob. 0,85 se queda quieto","Elimina el 15 % de los nodos","Multiplica cada peso por 0,85"],0,"El salto aleatorio hace que la matriz sea positiva, así que siempre hay solución única aunque el grafo no sea fuertemente conexo. Los nodos sin salida reparten por igual."],
+[3,"Eliminas un nodo (un fallo en la red). ¿Qué puede ocurrir y por qué se usa entonces PageRank?",["Aparecen nodos sin salida o componentes separadas y el equilibrio puro deja de estar bien definido; PageRank sigue teniendo solución única","El grafo se hace simétrico","Desaparece el ruido","El rango de A sube"],0,"Si la red deja de ser fuertemente conexa, la cadena de Markov pura puede no tener equilibrio único; PageRank lo arregla con el salto aleatorio."],
+[3,"¿Por qué pueden no coincidir los nodos «más importantes» según distintos criterios?",["Porque miden cosas distintas: volumen, conexiones, paso, dinámica","Porque MATLAB tiene errores","Porque hay que usar el mismo grado","Porque unos usan pesos y otros no siempre"],0,"Un nodo puede mover mucho volumen y no ser un puente, o ser pequeño pero conectar zonas clave. Por eso se comparan varios criterios."],
+[3,"¿Qué supone el modelo de Markov sobre la red real?",["Proporciones constantes, red cerrada y sin capacidades ni tiempos","Que hay capacidad ilimitada y reloj","Que los pesos cambian cada paso","Que es aleatorio sin estructura"],0,"Es una referencia estructural de largo plazo, no una predicción temporal."]
+];
+let order=[],i=0,answers=[],tries=0;
+const app=document.getElementById('app');
+const shuffle=a=>{a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
+function start(list){order=list;i=0;answers=[];render()}
+function render(){
+  if(i>=order.length)return result();
+  const q=Q[order[i]];
+  const opts=shuffle(q[2].map((t,idx)=>({t,ok:idx===q[3]})));
+  app.innerHTML=`<div class="top"><span class="level">${L[q[0]]}</span><span class="count">${i+1} / ${order.length}</span></div>
+  <div class="bar"><i style="width:${i/order.length*100}%"></i></div>
+  <div class="card"><p class="q">${q[1]}</p><div class="opts" role="group" aria-label="Respuestas">${opts.map((o,k)=>`<button class="opt" data-ok="${o.ok?1:0}">${o.t}</button>`).join('')}</div><div id="fb"></div></div>`;
+  app.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>pick(b,q)));
+}
+function pick(b,q){
+  const ok=b.dataset.ok==='1';
+  app.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(x.dataset.ok==='1')x.classList.add('ok');else if(x!==b)x.classList.add('dim')});
+  if(!ok)b.classList.add('bad');
+  answers.push({id:order[i],ok});
+  const last=i===order.length-1;
+  document.getElementById('fb').innerHTML=`<div class="fb" role="status"><b class="${ok?'ok':'bad'}">${ok?'¡Correcto!':'No exactamente'}</b><p>${q[4]}</p></div><button class="btn" id="nx">${last?'Ver resultado':'Siguiente'}</button>`;
+  const nx=document.getElementById('nx');nx.addEventListener('click',()=>{i++;render()});nx.focus();
+}
+function result(){
+  const good=answers.filter(a=>a.ok).length,tot=answers.length;
+  const by=L.map((n,lv)=>{const a=answers.filter(x=>Q[x.id][0]===lv);return a.length?`<tr><td>${n}</td><td>${a.filter(x=>x.ok).length} / ${a.length}</td></tr>`:''}).join('');
+  const fails=answers.filter(a=>!a.ok).map(a=>a.id);
+  app.innerHTML=`<div class="card res"><h2>Resultado</h2><div class="big">${good} / ${tot}</div><table>${by}</table>
+  ${fails.length?`<p>Te has equivocado en ${fails.length}. Repásalas ahora:</p><button class="btn ghost" id="rf">Repetir solo las falladas</button>`:'<p>¡Sin fallos!</p>'}<button class="btn" id="ra">Empezar de nuevo</button></div>`;
+  const rf=document.getElementById('rf');if(rf)rf.addEventListener('click',()=>start(fails));
+  document.getElementById('ra').addEventListener('click',()=>start(Q.map((_,k)=>k)));
+}
+start(Q.map((_,k)=>k));
+</script>
