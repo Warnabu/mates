@@ -1,0 +1,65 @@
+\documentclass[9pt,a4paper]{extarticle}
+\usepackage[utf8]{inputenc}\usepackage[T1]{fontenc}\usepackage{lmodern}
+\usepackage[spanish,es-noshorthands,es-nolists]{babel}
+\usepackage[a4paper,margin=9mm]{geometry}
+\usepackage{amsmath,amssymb}\usepackage[dvipsnames]{xcolor}\usepackage{multicol}
+\pagestyle{empty}\setlength{\parindent}{0pt}\setlength{\parskip}{1.8pt}
+\setlength{\columnsep}{6mm}\setlength{\columnseprule}{0.2pt}
+\definecolor{c1}{HTML}{1D4ED8}\definecolor{c2}{HTML}{B91C1C}\definecolor{c3}{HTML}{047857}\definecolor{c4}{HTML}{7C3AED}\definecolor{c5}{HTML}{C2410C}\definecolor{c6}{HTML}{374151}
+\newcommand{\T}[2]{\par\vspace{2.5pt}\noindent\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep}{\color{white}\sffamily\bfseries\small\strut #2}}\par\vspace{0.5pt}}
+\newcommand{\h}[1]{\par\vspace{0.8pt}{\sffamily\bfseries\color{black!75} #1}\ }
+\newcommand{\R}{\mathbb{R}}\newcommand{\rg}{\operatorname{rg}}\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Ker}{\operatorname{Ker}}\newcommand{\Img}{\operatorname{Im}}\newcommand{\Col}{\operatorname{Col}}\newcommand{\Fil}{\operatorname{Fil}}
+\newcommand{\sm}[1]{\left(\begin{smallmatrix}#1\end{smallmatrix}\right)}\newcommand{\C}[2]{C_{#1}^{#2}}
+\begin{document}
+\begin{multicols}{2}
+\T{c1}{1 · SISTEMAS $Ax=b$}
+\h{Pivote} = primer número no nulo de cada fila al escalonar (convención: pivote $=1$). \textbf{Rango} $=$ nº de pivotes. \textbf{Libres} = incógnitas sin pivote.
+\h{Clasificar:} escalona $(A|b)$. Fila $(0\cdots0|c\neq0)$: incompatible. Si no: $\rg=n$ (incógnitas) $\to$ una solución; $\rg<n\to$ infinitas, con $n-\rg$ parámetros (las libres).
+\h{Con parámetro:} escalona sin dividir por el parámetro; los valores que anulan un pivote son los críticos; sustituye cada uno y vuelve a clasificar.
+\h{Homogéneo} $Ax=0$: siempre compatible; solución no trivial $\iff\rg<n$.
+\h{Solución general} $=$ una particular $+$ solución del homogéneo.
+
+\T{c2}{2 · MATRICES}
+\h{Producto:} $A_{m\times n}B_{n\times p}=C_{m\times p}$ (columnas de $A$ = filas de $B$). No conmuta. $(AB)^T=B^TA^T$; $(AB)^{-1}=B^{-1}A^{-1}$.
+\h{Inversa:} escribe $(A|I)$ y haz Gauss--Jordan hasta $(I|A^{-1})$. Si sale fila de ceros, no es invertible.
+\h{Elementales} (la identidad con una operación de fila): operar filas de $A$ equivale a multiplicar $EA$. Inversas: intercambio $\to$ el mismo; $kF_i\to\frac1kF_i$; $F_i+kF_j\to F_i-kF_j$.
+\h{LU} ($A=LU$, $U$ = escalonada sin dividir, $L$ triangular inferior con unos): solo usas $F_i-l_{ij}F_j$ con $j<i$; $L$ guarda los $l_{ij}=\frac{\text{lo que anulas}}{\text{pivote}}$. Resolver $Ax=b$: $Ly=b$ y luego $Ux=y$. Si hay que intercambiar filas: $PA=LU$ y $Ly=Pb$. De la LU: $\rg A=\rg U$, $N(A)=N(U)$, $|A|=|L||U|$.
+\h{Simétrica} $A^T=A$; \textbf{antisimétrica} $A^T=-A$; \textbf{ortogonal} $Q^TQ=I$ ($Q^{-1}=Q^T$).
+
+\T{c6}{3 · DETERMINANTES}
+\h{Calcular:} (1) \textbf{cofactores:} elige la fila/columna con más ceros y suma $a_{ij}\cdot(-1)^{i+j}\cdot$(det. sin esa fila y columna). (2) \textbf{triangulando:} escalona; el det. es el producto de la diagonal, cambiando de signo por cada intercambio de filas y dividiendo por cada factor $k$ con que multiplicaste una fila. ($2\times2$: $ad-bc$.)
+\h{Propiedades:} $F_i+kF_j$ no cambia $|A|$; fila de ceros o dos filas iguales/proporcionales $\to0$; $|AB|=|A||B|$; $|A^T|=|A|$; $|kA|=k^n|A|$. $|A|\ne0\iff$ invertible.
+
+\T{c3}{4 · ESPACIOS VECTORIALES}
+\h{Subespacio:} contiene el $0$, y la suma y los múltiplos de sus elementos siguen dentro. Si no contiene el 0 (o una ecuación $=a$ con $a\ne0$): no. Ecuaciones lineales $=0$: sí. Algo no lineal: contraejemplo.
+\h{Combinación lineal} de $v_1..v_k$: $c_1v_1+\dots+c_kv_k$. \textbf{Independientes (LI):} ponlos en columnas y escalona; un pivote por vector $\Rightarrow$ LI, si no, dependientes.
+\h{Base} = vectores LI que generan; \textbf{dimensión} = cuántos tiene. En $\R^n$, $n$ vectores LI ya son base.
+\h{Núcleo} $N(A)=\{x:Ax=0\}$ (en $\R^n$, $n$ = columnas); \textbf{espacio columna} = combinaciones de las columnas; \textbf{fila} = de las filas. $\rg A=\dim\Col=\dim\Fil$ y $\rg A+\dim N(A)=n$.
+\h{Bases:} escalona $A$. \textbf{Columna:} columnas \textbf{originales} con pivote. \textbf{Fila:} filas no nulas. \textbf{Núcleo:} resuelve $Ax=0$, un vector por libre.
+\h{¿$u\in N(A)$?} $Au=0$. \ \textbf{¿$u\in\Col A$?} $(A|u)$ compatible.
+\h{Coordenadas de $u$ en $B$:} $(b_1\cdots b_n|u)\to(I|\text{coord.})$.
+\h{Cambio de base $B_1\to B_2$:} $(B_2|B_1)\to(I|\C{B_1}{B_2})$; $(u)_{B_2}=\C{B_1}{B_2}(u)_{B_1}$.
+\h{Ecuaciones implícitas} de un generado: $(u_1..u_r|x_1..x_n)$, escalona; las filas con ceros a la izquierda son las ecuaciones.
+\h{Polinomios:} usa coordenadas $(a_0,a_1,..)$; $p(1)=\sum a_i$, $p'(1)=\sum ia_i$.
+
+\T{c4}{5 · TRANSFORMACIONES LINEALES}
+\h{Lineal:} $T(u+v)=T(u)+T(v)$ y $T(\alpha u)=\alpha T(u)$. Constantes, productos o potencias en la fórmula: no lineal.
+\h{Matriz canónica} $A$: columnas $=T(e_1),..,T(e_n)$; tamaño = (dim. llegada)$\times$(dim. partida); $T(v)=Av$. Si te dan imágenes de otra base $u_i$: $A=YX^{-1}$ ($X$ = $u_i$ en columnas, $Y$ = $T(u_i)$ en columnas).
+\h{Núcleo} $\Ker T$ = vectores que van a 0: resuelve $Ax=0$. \textbf{Imagen} $\Img T$ = resultados posibles = $\Col A$: columnas originales con pivote. $n=\dim\Ker+\dim\Img$.
+\h{Inyectiva} (no repite resultados) $\iff\rg A=n$. \textbf{Sobreyectiva} (llega a todo el espacio de llegada) $\iff\rg A=m$. \textbf{Biyectiva} $\iff$ cuadrada con $|A|\ne0$.
+\h{$Ax=b$ conociendo $\Img$:} $\rg A=\dim\Img$; si $b$ no cumple las ecuaciones de $\Img$, incompatible.
+\h{Matriz en bases $B_1$ (partida), $B_2$ (llegada):} $(B_2|T(b_1)\cdots T(b_n))\to(I|A_{B_1}^{B_2})$; con la canónica, $A_{B_1}^{B_2}=B_2^{-1}AB_1$.
+
+\T{c5}{6 · AUTOVALORES Y DIAGONALIZACIÓN}
+\h{Autovector} $v\ne0$ con $Av=\lambda v$ (la matriz solo lo estira); $\lambda$ = su \textbf{autovalor}.
+\h{Autovalores:} resuelve $|A-\lambda I|=0$ (resta $\lambda$ en la diagonal, haz el det., iguala a 0 y factoriza). Triangular: los de la diagonal. $2\times2$: $\lambda^2-\tr(A)\lambda+|A|=0$.
+\h{Multiplicidad algebraica} $m_a$ = cuántas veces aparece esa raíz $\lambda$ en el polinomio (si sale $(\lambda-3)^2$, $m_a(3)=2$).
+\h{Autovectores de $\lambda$:} resuelve $(A-\lambda I)v=0$ por Gauss; los vectores que acompañan a cada libre forman la base del \textbf{espacio propio} $E_\lambda$.
+\h{Multiplicidad geométrica} $m_g$ = nº de vectores de esa base $=n-\rg(A-\lambda I)$. Siempre $1\le m_g\le m_a$.
+\h{Diagonalizable} $\iff$ autovalores reales y $m_g=m_a$ en cada uno (basta mirar los repetidos; si hay $n$ autovalores distintos, sí).
+\h{Diagonalizar:} $A=PDP^{-1}$, $P$ = autovectores en columnas, $D$ = autovalores en el mismo orden. Prueba: $AP=PD$. $A^k=PD^kP^{-1}$.
+\h{Atajos:} suma de autovalores $=\tr A$; producto $=|A|$; $\lambda=0\iff|A|=0$; $2\times2$: $\lambda_2=\tr A-\lambda_1$. $v$ autovector con parámetros: plantea $Av=\lambda v$. Reales ($2\times2$): $\tr^2-4|A|\ge0$. Con parámetro: en cada $\lambda$ repetido exige $\rg(A-\lambda I)=n-m_a$.
+\h{No diagonalizable $2\times2$:} $\sm{\lambda&1\\0&\lambda}$. \textbf{Simétrica:} siempre diagonalizable, $Q$ ortogonal (Gram--Schmidt en cada $E_\lambda$ y normalizar).
+\end{multicols}
+\end{document}
