@@ -1,0 +1,56 @@
+\documentclass[10pt,a4paper]{extarticle}
+\usepackage[utf8]{inputenc}\usepackage[T1]{fontenc}\usepackage{lmodern}
+\usepackage[spanish,es-noshorthands,es-nolists]{babel}
+\usepackage[a4paper,margin=9mm]{geometry}
+\usepackage{amsmath,amssymb}\usepackage[dvipsnames]{xcolor}\usepackage{multicol}
+\pagestyle{empty}\setlength{\parindent}{0pt}\setlength{\parskip}{2.2pt}
+\setlength{\columnsep}{6mm}\setlength{\columnseprule}{0.2pt}
+\definecolor{c3}{HTML}{047857}\definecolor{c4}{HTML}{7C3AED}\definecolor{c5}{HTML}{C2410C}
+\newcommand{\T}[2]{\par\vspace{3pt}\noindent\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep}{\color{white}\sffamily\bfseries\small\strut #2}}\par\vspace{1pt}}
+\newcommand{\h}[1]{\par\vspace{1.2pt}{\sffamily\bfseries\color{black!75} #1}\ }
+\newcommand{\R}{\mathbb{R}}\newcommand{\rg}{\operatorname{rg}}\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Gen}{\operatorname{Gen}}\newcommand{\Ker}{\operatorname{Ker}}\newcommand{\Img}{\operatorname{Im}}\newcommand{\Col}{\operatorname{Col}}\newcommand{\Fil}{\operatorname{Fil}}
+\newcommand{\sm}[1]{\left(\begin{smallmatrix}#1\end{smallmatrix}\right)}\newcommand{\C}[2]{C_{#1}^{#2}}
+\begin{document}
+{\sffamily\bfseries\large Cómo se hace cada cosa}
+\begin{multicols}{2}
+\T{c5}{AUTOVALORES, AUTOVECTORES Y DIAGONALIZACIÓN}
+\h{Qué es.} Un autovector $v\ne0$ es un vector que la matriz solo estira: $Av=\lambda v$. $\lambda$ es su autovalor.
+\h{Sacar los autovalores.} Resuelve $|A-\lambda I|=0$ (restas $\lambda$ a la diagonal, haces el determinante, igualas a 0 y factorizas). Las raíces son los autovalores; las veces que se repite una raíz es su multiplicidad algebraica $m_a$. Triangular: son los de la diagonal. $2\times2$: $\lambda^2-\tr(A)\lambda+|A|=0$.
+\h{Sacar los autovectores de un $\lambda$.} Resuelve $(A-\lambda I)v=0$ por Gauss (es un homogéneo). Las variables libres son parámetros; el conjunto de soluciones es el espacio propio $E_\lambda$ y los vectores que acompañan a cada parámetro forman su base. Tiene que salir al menos una fila de ceros; si no, te has equivocado.
+\h{Multiplicidad geométrica.} $m_g=$ nº de vectores de la base de $E_\lambda$ $=n-\rg(A-\lambda I)$. Siempre $1\le m_g\le m_a$.
+\h{¿Es diagonalizable?} Sí si todos los autovalores son reales y $m_g=m_a$ en cada uno. Si hay $n$ autovalores distintos, sí directamente. Solo hace falta mirar los repetidos. Si algún $m_g<m_a$: no.
+\h{Diagonalizar.} $A=PDP^{-1}$: $P$ = autovectores en columnas; $D$ = autovalores en la diagonal \textbf{en el mismo orden}. Compruébalo con $AP=PD$. No es única.
+\h{Potencias.} $A^k=PD^kP^{-1}$, con $D^k$ = cada $\lambda$ elevado a $k$.
+\h{Atajos.} Suma de autovalores $=\tr A$; producto $=|A|$; $\lambda=0\iff|A|=0$. Dado un autovalor de una $2\times2$, el otro es $\tr A-\lambda_1$.
+\h{Parámetros desde un autovector.} Si $v$ es autovector con $\lambda$: plantea $Av=\lambda v$, una ecuación por componente, y despeja.
+\h{Autovalores reales ($2\times2$).} Pide discriminante $\ge0$: $\tr(A)^2-4|A|\ge0$.
+\h{Con parámetro: ¿diagonalizable?} Saca los autovalores; en cada repetido exige $\rg(A-\lambda I)=n-m_a$; resuelve para el parámetro.
+\h{Construir una no diagonalizable $2\times2$.} Triangular con diagonal repetida y un 1 arriba: $\sm{\lambda&1\\0&\lambda}$ ($m_a=2$, $m_g=1$).
+\h{Simétrica.} Siempre diagonalizable con $Q$ ortogonal: Gram--Schmidt dentro de cada $E_\lambda$ y normaliza; entonces $Q^{-1}=Q^T$.
+
+
+\T{c4}{TRANSFORMACIONES LINEALES}
+\h{Qué es.} $T$ es lineal si $T(u+v)=T(u)+T(v)$ y $T(\alpha u)=\alpha T(u)$. Si la fórmula lleva constantes, productos o potencias, no lo es ($T(0)\ne0$).
+\h{Matriz canónica.} Calcula $T(e_1),\dots,T(e_n)$ y ponlos como \textbf{columnas}. Tamaño: filas = dimensión de llegada, columnas = de partida. $T(v)=Av$. Si te dan imágenes de otra base $u_i$: escribe cada $e_j$ como combinación de los $u_i$ y aplica linealidad, o usa $A=YX^{-1}$ ($X$ = $u_i$ en columnas, $Y$ = $T(u_i)$ en columnas).
+\h{Núcleo} (vectores que van a 0): resuelve $Ax=0$ y saca la base de las libres. $\dim\Ker=n-\rg A$.
+\h{Imagen} (todos los resultados): son las columnas de $A$. Escalona y quédate con las columnas \textbf{originales} que tienen pivote; $\dim\Img=\rg A$. Ecuaciones de la imagen: $(\text{base}|y)$ y las filas con ceros a la izquierda.
+\h{Relación.} $n=\dim\Ker+\dim\Img$.
+\h{Clasificar.} Inyectiva: $\rg A=n$ (pivote en cada columna). Sobreyectiva: $\rg A=m$ (pivote en cada fila). Biyectiva: cuadrada con $|A|\ne0$.
+\h{Clasificar $Ax=b$ conociendo la imagen.} $\rg A=\dim\Img$. Mira si $b$ cumple las ecuaciones de la imagen: no, incompatible; sí, compatible (determinado si $\rg A=n$, indeterminado si no).
+\h{Construir una inyectiva / sobreyectiva.} Inyectiva: $I_n$ arriba y ceros debajo. Sobreyectiva: $(I_m\,|\,\ast)$.
+\h{Matriz en otras bases.} Columna $j$ = coordenadas en la base de llegada $B_2$ de $T(b_j)$: $(B_2\,|\,T(b_1)\cdots T(b_n))\to(I\,|\,A_{B_1}^{B_2})$. Con la canónica: $A_{B_1}^{B_2}=B_2^{-1}AB_1$.
+
+\T{c3}{ESPACIOS VECTORIALES}
+\h{¿Es subespacio?} Tres cosas: contiene el 0, suma de dos elementos sigue dentro, y un múltiplo sigue dentro. Rápido: ¿contiene el 0? Si no, no lo es (una ecuación $=a$ obliga a $a=0$). Si son ecuaciones homogéneas lineales, sí. Si hay algo no lineal, busca un contraejemplo.
+\h{Núcleo de $A$:} $N(A)=\{x: Ax=0\}$. \ \textbf{Espacio columna:} combinaciones de las columnas. \textbf{Fila:} de las filas.
+\h{Rango} = nº de pivotes tras escalonar $=\dim\Col=\dim\Fil$. $\rg A+\dim N(A)=n$.
+\h{¿Son LI?} Ponlos en columnas y escalona: si hay un pivote por vector, LI; si no, LD (relación: resuelve $Gc=0$ con una libre $=1$).
+\h{Base y dimensión de un generado.} Columnas, escalona, quédate con las columnas originales con pivote; $\dim$ = nº de pivotes. $n$ vectores LI en $\R^n$ ya son base.
+\h{¿$u\in N(A)$? ¿$u\in\Col A$?} $Au=0$? \ $(A|u)$ es compatible?
+\h{Coordenadas de $u$ en $B$.} $(b_1\cdots b_n|u)\to(I|\text{coordenadas})$.
+\h{Cambio de base $B_1\to B_2$.} $(B_2|B_1)\to(I|\C{B_1}{B_2})$; el inverso, $(\C{B_1}{B_2})^{-1}$.
+\h{Implícitas de un generado.} $(u_1\cdots u_r|x_1\dots x_n)$ y escalona: las filas con la izquierda a 0 dan las ecuaciones.
+\h{Polinomios.} Usa coordenadas ($a_0,a_1,\dots$); $p(1)=0$ es $\sum a_i=0$ y $p'(1)=0$ es $\sum ia_i=0$.
+\end{multicols}
+\end{document}
